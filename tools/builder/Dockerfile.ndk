@@ -1,0 +1,7 @@
+# Immagine di build del fork di Nuvio: quella di ron1n-tv (JDK 17, SDK 36) più NDK e CMake per il codice nativo.
+FROM ron1n/android-builder:36
+USER root
+RUN yes | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/opt/android-sdk "ndk;29.0.14206865" "cmake;3.22.1" >/dev/null && chmod -R a+rX /opt/android-sdk
+# Go per il trasporto HTTP della VPN (vpn-android, toolchain go1.27.3 scaricata da Go stesso).
+RUN curl -fsSL https://go.dev/dl/go1.27.5.linux-amd64.tar.gz | tar -C /usr/local -xz
+ENV PATH=$PATH:/usr/local/go/bin

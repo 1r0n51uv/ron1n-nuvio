@@ -446,7 +446,9 @@ if (livetvIsTestBuild) {
 androidComponents {
     onVariants(selector().withBuildType("debug")) { variant ->
         val isPlaystore = variant.productFlavors.any { it.second == "playstore" }
-        variant.applicationId.set(if (isPlaystore) "com.nuvio.appdebug" else "com.nuvio.livetv")
+        // ron1n-tv: id proprio (-PronAppId=it.ron1n.tv.fork), per installare accanto a Nuvio e a ron1n-tv.
+        val ronAppId = (findProperty("ronAppId") as String?)?.takeIf { it.isNotBlank() }
+        variant.applicationId.set(ronAppId ?: if (isPlaystore) "com.nuvio.appdebug" else "com.nuvio.livetv")
     }
     // Live TV fork: release builds get their own app ID too, so they install next to official
     // Nuvio and update the fork's earlier builds in place.
@@ -455,7 +457,8 @@ androidComponents {
         // Test builds (-PlivetvTestBuild=true) get their own ID, so they install next to the
         // real app instead of replacing it.
         val testBuild = (findProperty("livetvTestBuild") as String?)?.toBoolean() == true
-        if (!isPlaystore) variant.applicationId.set(if (testBuild) "com.nuvio.livetv.test" else "com.nuvio.livetv")
+        val ronAppId = (findProperty("ronAppId") as String?)?.takeIf { it.isNotBlank() }
+        if (!isPlaystore) variant.applicationId.set(ronAppId ?: if (testBuild) "com.nuvio.livetv.test" else "com.nuvio.livetv")
     }
     // Only the full flavor ships the in-app updater.
     onVariants(selector().withFlavor("distribution" to "full")) { variant ->
