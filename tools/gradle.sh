@@ -9,11 +9,16 @@ docker image inspect "$IMAGE" >/dev/null 2>&1 || docker build -t "$IMAGE" -f too
 docker volume create ron1n-gradle >/dev/null
 KEYSTORE="${RON1N_DEBUG_KEYSTORE:-$HOME/.android/debug.keystore}"
 KEY_ARGS=()
-[ -f "$KEYSTORE" ] && KEY_ARGS=(-v "$KEYSTORE":/keys/debug.keystore:ro)
+# La stessa chiave di debug di ron1n-tv (non se ne crea una nuova): il fork firma con quella.
+[ -f "$KEYSTORE" ] && KEY_ARGS=(-v "$KEYSTORE":/keys/debug.keystore:ro \
+  -e NUVIO_RELEASE_STORE_FILE=/keys/debug.keystore -e NUVIO_RELEASE_KEY_ALIAS=androiddebugkey \
+  -e NUVIO_RELEASE_KEY_PASSWORD=android -e NUVIO_RELEASE_STORE_PASSWORD=android)
 INIT=$(mktemp --suffix=.gradle)
 cat > "$INIT" <<'GRADLE'
 allprojects { layout.buildDirectory.set(new File("/gradle/fork-build/" + (project.path == ":" ? "root" : project.path.replace(":", "_")))) }
 GRADLE
 trap 'rm -f "$INIT"' EXIT
 exec docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp "${KEY_ARGS[@]}" \
-  -v "$PWD":/work -v ron1n-gradle:/gradle -v "$INIT":/init.gradle:ro -w /work "$IMAGE" ./gradlew --no-daemon -I /init.gradle "$@"
+  -v "$PWD":/work -v ron1n-gradle:/gradle -v "$INIT":/init.gradle:ro -w /work "$IMAGE" ./gradlew --no-daemon -I /init.gradle \
+  -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" \
+  -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.workers.max=2 "$@"
