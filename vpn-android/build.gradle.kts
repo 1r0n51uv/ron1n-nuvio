@@ -55,11 +55,9 @@ val vpnGoCache = providers.environmentVariable("GOCACHE")
     .orElse(File(gradle.gradleUserHomeDir, "caches/nuvio-vpn-go/build").path)
 val vpnGoModules = providers.environmentVariable("GOMODCACHE")
     .orElse(File(gradle.gradleUserHomeDir, "caches/nuvio-vpn-go/modules").path)
+// ron1n-tv: solo armeabi-v7a (la TV è a 32 bit): niente tunnel Go per arm64, x86 e x86_64.
 val vpnNativeTasks = listOf(
-    Triple("arm64-v8a", "arm64", "aarch64-linux-android"),
-    Triple("armeabi-v7a", "arm", "armv7a-linux-androideabi"),
-    Triple("x86_64", "amd64", "x86_64-linux-android"),
-    Triple("x86", "386", "i686-linux-android")
+    Triple("armeabi-v7a", "arm", "armv7a-linux-androideabi")
 ).map { (abi, goArch, compiler) ->
     val nativeOutput = layout.buildDirectory.file("http-tunnel/jniLibs/$abi/libnuvio-http-vpn.so")
     tasks.register<Exec>("compileHttpTunnel${goArch.replaceFirstChar { it.uppercase() }}") {

@@ -6,7 +6,6 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.sentry.android.gradle)
 }
 
 import com.android.build.gradle.internal.tasks.CompileArtProfileTask
@@ -137,6 +136,10 @@ android {
     ndkVersion = "29.0.14206865"
 
     defaultConfig {
+        // ron1n-tv: la TV Xiaomi è a 32 bit; niente arm64/x86 (build più veloce, APK più piccolo).
+        ndk { abiFilters += listOf("armeabi-v7a") }
+        // Solo italiano e inglese: le altre traduzioni di Nuvio non servono.
+        androidResources { localeFilters += listOf("it", "en") }
         applicationId = "com.nuvio.tv"
         testInstrumentationRunner = providers.gradleProperty("nuvioTestInstrumentationRunner")
             .orElse("androidx.test.runner.AndroidJUnitRunner")
@@ -517,27 +520,6 @@ baselineProfile {
     }
 }
 
-sentry {
-    includeProguardMapping.set(true)
-    autoUploadProguardMapping.set(sentryMappingUploadEnabled)
-    uploadNativeSymbols.set(false)
-    autoUploadNativeSymbols.set(false)
-    includeNativeSources.set(false)
-    includeSourceContext.set(false)
-    autoUploadSourceContext.set(false)
-    includeDependenciesReport.set(false)
-    telemetry.set(false)
-    sentryAuthToken?.let(authToken::set)
-    sentryOrg?.let(org::set)
-    sentryProject?.let(projectName::set)
-    ignoredBuildTypes.set(setOf("debug"))
-    autoInstallation {
-        enabled.set(false)
-    }
-    tracingInstrumentation {
-        enabled.set(false)
-    }
-}
 
 // Same pinned speech runtime as Reshaped tester. Download only during a build, never at
 // configuration time, and verify the upstream release before adding it to the classpath.
@@ -727,7 +709,6 @@ dependencies {
     implementation(libs.supabase.storage)
     implementation(libs.supabase.realtime)
     implementation(libs.ktor.client.okhttp)
-    implementation(libs.sentry.android)
 
     // Kotlinx Serialization
     implementation(libs.kotlinx.serialization.json)

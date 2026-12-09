@@ -17,7 +17,8 @@ val suffix = if (windows) ".exe" else ""
 val cmakeBin = File(sdk, "cmake/3.22.1/bin")
 val toolchain = File(ndk, "toolchains/llvm/prebuilt/$host/bin")
 val goBinary = providers.gradleProperty("usenetGo").orElse(providers.environmentVariable("GO_EXECUTABLE")).orElse("go")
-val abis = mapOf("arm64-v8a" to Pair("arm64", "aarch64-linux-android"), "armeabi-v7a" to Pair("arm", "armv7a-linux-androideabi"), "x86_64" to Pair("amd64", "x86_64-linux-android"), "x86" to Pair("386", "i686-linux-android"))
+// ron1n-tv: solo armeabi-v7a (la TV è a 32 bit).
+val abis = mapOf("armeabi-v7a" to Pair("arm", "armv7a-linux-androideabi"))
 val buildFromSource = providers.gradleProperty("buildUsenetFromSource")
     .map { it.equals("true", ignoreCase = true) || it == "1" }
     .orElse(false)
