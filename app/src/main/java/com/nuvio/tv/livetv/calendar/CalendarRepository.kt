@@ -1691,7 +1691,12 @@ class CalendarRepository @Inject constructor(
         val upcoming = if (!s.calendarUpcomingRow) emptyList() else entries
             // ron1n-tv: anche la puntata dalla guida in onda adesso, finché non finisce.
             .filter { (whenOf(it) > now || ronOnAirFromGuide(it, now)) && !it.day.isAfter(today.plusDays(7)) }
-            .groupBy { it.contentId }.map { (_, l) -> l.minBy { whenOf(it) } }
+            .groupBy { it.contentId }.map { (_, l) -> l.minBy { whenOf(it) } } +
+            // ron1n-tv: le partite delle squadre che segui, in diretta o nei prossimi 7 giorni.
+            (if (!s.calendarUpcomingRow) emptyList() else _state.value.entries
+                .filter { it.kind == CalendarKind.GAME && CalendarReason.TEAM in it.reasons && it.airMs != null }
+                .filter { (it.airMs!! > now || it.live) && !it.day.isAfter(today.plusDays(7)) }
+                .groupBy { it.contentId }.map { (_, l) -> l.minBy { it.airMs!! } })
         // Movies whose bell is rung, out to watch at home in the last two weeks (and not watched).
         val movies = if (!s.calendarNewEpisodeCards) emptyList() else _state.value.entries
             .filter { it.kind == CalendarKind.MOVIE && it.followed && CalendarTag.AT_HOME in it.tags && !it.watched &&

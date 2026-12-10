@@ -57,19 +57,6 @@ class RonItalianCatalogs @Inject constructor(
                 prefs.edit().putBoolean(FAV_CHANNELS_KEY, true).apply()
             }
         }
-        // Riga delle partite delle squadre che segui (questa settimana), una volta sola.
-        if (!prefs.getBoolean(MY_GAMES_KEY, false)) scope.launch {
-            runCatching {
-                delay(3_000) // dopo la riga dei canali preferiti: così sta sopra
-                val rows = homeLiveRows.get()
-                val has = rows.rows.first().any {
-                    it.kind == com.nuvio.tv.livetv.home.HomeLiveRow.KIND_SPORTS &&
-                        it.source == com.nuvio.tv.livetv.home.HomeLiveRow.SPORTS_MINE
-                }
-                if (!has) rows.add(com.nuvio.tv.livetv.home.HomeLiveRow.sports(com.nuvio.tv.livetv.home.HomeLiveRow.SPORTS_MINE))
-                prefs.edit().putBoolean(MY_GAMES_KEY, true).apply()
-            }
-        }
         // Riga "In arrivo" separata in Home, una volta sola.
         if (!prefs.getBoolean(UPCOMING_KEY, false)) scope.launch {
             runCatching {

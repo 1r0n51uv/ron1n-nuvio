@@ -11,6 +11,8 @@ object RonCalendarClick {
     sealed interface Result {
         data object Played : Result
         data class Search(val title: String) : Result
+        /** Una partita: la sua pagina nello Sport, con i canali che la trasmettono. */
+        data class Game(val eventId: String) : Result
     }
 
     /** Null quando la scheda non ha messe in onda in TV: allora si cercano le fonti come sempre. */
@@ -19,9 +21,10 @@ object RonCalendarClick {
             dagger.hilt.android.EntryPointAccessors.fromApplication(context.applicationContext, CalendarEntryPoint::class.java)
         }.getOrNull() ?: return null
         val repo = ep.liveCalendarRepository()
-        val entry = repo.state.value.entries.firstOrNull { it.contentId == contentId && (videoId == null || it.videoId == videoId) }
+        val entry = repo.state.value.entries.firstOrNull { it.contentId == contentId && (videoId == null || it.videoId == videoId || it.key == videoId) }
             ?: repo.state.value.entries.firstOrNull { it.contentId == contentId && it.guide != null }
             ?: return null
+        if (entry.kind == CalendarKind.GAME) return entry.eventId?.let { Result.Game(it) }
         val hits = repo.channelsOf(entry)
         if (hits.isEmpty()) return null
         val now = System.currentTimeMillis()

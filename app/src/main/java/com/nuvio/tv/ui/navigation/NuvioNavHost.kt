@@ -475,6 +475,13 @@ private fun PlaybackNavHost(
                                 navController.navigate(Screen.Search.route)
                                 return@onContinueWatchingClick
                             }
+                            is com.nuvio.tv.livetv.calendar.RonCalendarClick.Result.Game -> {
+                                com.nuvio.tv.livetv.sports.SportsLaunch.openEvent(
+                                    r.eventId, com.nuvio.tv.livetv.sports.SportsLaunch.Origin(Screen.Home.route, "Home")
+                                )
+                                navController.navigate(Screen.Sports.route) { launchSingleTop = true }
+                                return@onContinueWatchingClick
+                            }
                             null -> Unit
                         }
                     }

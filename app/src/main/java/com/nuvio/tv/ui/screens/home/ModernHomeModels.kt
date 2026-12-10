@@ -398,7 +398,9 @@ internal fun buildContinueWatchingItem(
                 item.info.episode
             )
             val episodeTitle = item.info.episodeTitle?.takeIf { it.isNotBlank() }?.localizeEpisodeTitle(context)
-            val episodeLabel = if (episodeTitle != null) "$episodeCode · $episodeTitle" else episodeCode
+            // ron1n-tv: le partite in In arrivo non hanno stagione ed episodio.
+            val ronGame = item.info.season == 0 && item.info.episode == 0
+            val episodeLabel = if (ronGame) episodeTitle.orEmpty() else if (episodeTitle != null) "$episodeCode · $episodeTitle" else episodeCode
             HeroPreview(
                 title = item.info.name,
                 logo = item.info.logo,

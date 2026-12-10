@@ -100,6 +100,7 @@ object CalendarHomeFeed {
     private fun key(contentId: String, season: Int?, episode: Int?) = "$contentId|$season|$episode"
 
     private fun toNextUp(e: CalendarEntry, aired: Boolean): ContinueWatchingItem.NextUp? {
+        if (e.kind == CalendarKind.GAME) return ronGameCard(e)
         val videoId = e.videoId ?: return null
         val season = e.season ?: return null
         val episode = e.episode ?: return null
@@ -227,5 +228,43 @@ object CalendarHomeFeed {
         upcoming = upcoming.filter { it.info.contentId != contentId }
         _version.value++
         return true
+    }
+
+    /** ron1n-tv: una partita delle tue squadre come scheda di In arrivo (senza stagione ed episodio). */
+    private fun ronGameCard(e: CalendarEntry): ContinueWatchingItem.NextUp? {
+        val at = e.airMs ?: return null
+        val now = System.currentTimeMillis()
+        val label = DateTimeFormatter.ofPattern("EEE HH:mm").format(Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault()))
+        val where = e.guide?.channelName ?: e.network
+        val note = listOfNotNull(
+            e.league,
+            when {
+                e.live || now >= at -> where?.let { "Su $it ora" } ?: "In diretta"
+                else -> where?.let { "Su $it" }
+            }
+        ).joinToString(" · ").ifBlank { null }
+        return ContinueWatchingItem.NextUp(
+            info = NextUpInfo(
+                contentId = e.contentId,
+                contentType = "series",
+                name = e.title,
+                poster = e.poster,
+                backdrop = e.background,
+                logo = null,
+                videoId = e.key,
+                season = 0,
+                episode = 0,
+                episodeTitle = note,
+                thumbnail = null,
+                released = Instant.ofEpochMilli(at).toString(),
+                hasAired = false,
+                airDateLabel = label,
+                lastWatched = at,
+                sortTimestamp = at,
+                releaseTimestamp = at,
+                isReleaseAlert = false,
+                fromCalendar = true
+            )
+        )
     }
 }

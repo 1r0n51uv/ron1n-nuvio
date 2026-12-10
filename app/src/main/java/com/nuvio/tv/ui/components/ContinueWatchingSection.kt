@@ -496,7 +496,7 @@ fun ContinueWatchingCard(
     val episodeStr = remember(progress, nextUp, cardContext) {
         val season = progress?.season ?: nextUp?.season
         val episode = progress?.episode ?: nextUp?.episode
-        if (season != null && episode != null) {
+        if (season != null && episode != null && !(season == 0 && episode == 0)) { // ron1n-tv: partite senza S/E
             cardContext.getString(R.string.season_episode_format, season, episode)
         } else {
             null
