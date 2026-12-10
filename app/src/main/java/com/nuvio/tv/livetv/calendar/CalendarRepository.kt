@@ -465,8 +465,15 @@ class CalendarRepository @Inject constructor(
                     liveRepo.searchAirings(name, channelKeys, nowMs - 2 * CalendarSources.HOUR, nowMs + 7 * CalendarSources.DAY, 40)
                 } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { emptyList() }
                 val p = hits.map { it.second }.filter { it.startMs > nowMs && ronSameShow(it.title, name) }.minByOrNull { it.startMs } ?: continue
+                // Stagione ed episodio dalla guida ("S16E5", "S16 Ep5", XMLTV "15.4."), altrimenti
+                // l'ultima stagione nota da TVmaze: senza, Home non mostra la scheda in In arrivo.
+                val (gs, ge) = ronEpisodeOf(p.episode)
+                    ?: ((tvmId?.let { sources.cachedShow(it) }?.episodes?.maxOfOrNull { it.season }?.plus(1) ?: 1) to 1)
                 entries += CalendarEntry(
                     key = "guide|$id|${p.startMs}",
+                    season = gs,
+                    episode = ge,
+                    episodeTitle = "Nuova puntata",
                     kind = CalendarKind.EPISODE,
                     contentId = id,
                     type = "series",
@@ -1797,4 +1804,18 @@ private fun ronSameShow(guideTitle: String, show: String): Boolean {
     val w = n(show)
     if (w.length < 4 || g.isEmpty()) return false
     return g.startsWith(w) || (g.length >= 6 && w.startsWith(g))
+}
+
+/** ron1n-tv: stagione ed episodio scritti nella guida, se ci sono. */
+private fun ronEpisodeOf(raw: String?): Pair<Int, Int>? {
+    val t = raw?.trim().orEmpty()
+    if (t.isEmpty()) return null
+    Regex("(?i)s\\s*(\\d{1,3})\\s*[ex.]?\\s*(?:p|ep)?\\s*(\\d{1,4})").find(t)?.let { m ->
+        return m.groupValues[1].toInt() to m.groupValues[2].toInt()
+    }
+    // XMLTV xmltv_ns: "stagione.episodio.parte", da zero.
+    Regex("^(\\d{1,3})\\s*\\.\\s*(\\d{1,4})").find(t)?.let { m ->
+        return (m.groupValues[1].toInt() + 1) to (m.groupValues[2].toInt() + 1)
+    }
+    return null
 }
