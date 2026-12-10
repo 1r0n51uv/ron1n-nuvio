@@ -14,7 +14,15 @@ object SportsCatalog {
     private val NA = setOf("US", "CA")
     private val EVERYWHERE = League.ALL_REGIONS
 
-    val leagues: List<League> = listOf(
+    /** ron1n-tv: solo calcio europeo (campionati europei, coppe UEFA, nazionali europee). */
+    private fun ronEuropeanFootball(id: String): Boolean =
+        id.startsWith("soccer/") && listOf("eng.", "sco.", "esp.", "ita.", "ger.", "fra.", "uefa.", "fifa.worldq.uefa")
+            .any { id.removePrefix("soccer/").startsWith(it) }
+
+    val leagues: List<League> get() = ronLeagues
+    private val ronLeagues: List<League> by lazy { allLeagues.filter { ronEuropeanFootball(it.id) } }
+
+    private val allLeagues: List<League> = listOf(
         // ---- American football
         // NFL and NBA: on by default in the US and Canada only (elsewhere, add them in Leagues or follow a team).
         League("football/nfl", Sport.AMERICAN_FOOTBALL, "NFL", "NFL", "football/nfl", guideWords = listOf("NFL"),

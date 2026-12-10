@@ -311,7 +311,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     }
 
     val focusedPosterBackdropTrailerEnabled: Flow<Boolean> = profileFlow { prefs ->
-        prefs[focusedPosterBackdropTrailerEnabledKey] ?: true // ron1n-tv: trailer nella card estesa
+        prefs[focusedPosterBackdropTrailerEnabledKey] ?: true // ron1n-tv: trailer attivo
     }
 
     val focusedPosterBackdropTrailerMuted: Flow<Boolean> = profileFlow { prefs ->
@@ -325,9 +325,9 @@ class LayoutPreferenceDataStore @Inject constructor(
     val focusedPosterBackdropTrailerPlaybackTarget: Flow<FocusedPosterTrailerPlaybackTarget> =
         profileFlow { prefs ->
             val stored = prefs[focusedPosterBackdropTrailerPlaybackTargetKey]
-                ?: FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD.name
+                ?: FocusedPosterTrailerPlaybackTarget.HERO_MEDIA.name // ron1n-tv: trailer nello sfondo in alto
             runCatching { FocusedPosterTrailerPlaybackTarget.valueOf(stored) }
-                .getOrDefault(FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD)
+                .getOrDefault(FocusedPosterTrailerPlaybackTarget.HERO_MEDIA)
         }
 
     val posterCardWidthDp: Flow<Int> = profileFlow { prefs ->
@@ -546,7 +546,7 @@ class LayoutPreferenceDataStore @Inject constructor(
                 prefs[focusedPosterBackdropTrailerPlaybackTargetKey] == null
             ) {
                 prefs[focusedPosterBackdropTrailerPlaybackTargetKey] =
-                    FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD.name
+                    FocusedPosterTrailerPlaybackTarget.HERO_MEDIA.name
             }
             prefs[hasChosenKey] = true
         }

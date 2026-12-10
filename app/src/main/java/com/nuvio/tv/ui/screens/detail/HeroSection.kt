@@ -749,7 +749,7 @@ private fun MetaInfoRow(
             "continuing", "returning series" -> strStatusContinuing.uppercase()
             "current" -> strStatusCurrent.uppercase()
             "cancelled", "canceled" -> strStatusCancelled.uppercase()
-            "released" -> strStatusReleased.uppercase()
+            "released" -> (com.nuvio.tv.ui.components.ronReleaseDateText(meta.released) ?: strStatusReleased).uppercase() // ron1n-tv
             "planned" -> strStatusPlanned.uppercase()
             "rumored" -> strStatusRumored.uppercase()
             "in production" -> strStatusInProduction.uppercase()

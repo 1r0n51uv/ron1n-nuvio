@@ -36,7 +36,7 @@ internal fun heroAgeRatingBadgeText(ageRating: String?): String? =
  * hero badge label, or null when blank. Unknown statuses are shown as-is, upper-cased.
  */
 @Composable
-internal fun rememberHeroStatusBadgeText(status: String?, isSeries: Boolean): String? {
+internal fun rememberHeroStatusBadgeText(status: String?, isSeries: Boolean, released: String? = null): String? {
     val strEnded = stringResource(if (isSeries) R.string.series_status_ended else R.string.movie_status_ended)
     val strContinuing = stringResource(if (isSeries) R.string.series_status_continuing else R.string.movie_status_continuing)
     val strCurrent = stringResource(if (isSeries) R.string.series_status_current else R.string.movie_status_current)
@@ -46,13 +46,14 @@ internal fun rememberHeroStatusBadgeText(status: String?, isSeries: Boolean): St
     val strRumored = stringResource(if (isSeries) R.string.series_status_rumored else R.string.movie_status_rumored)
     val strInProduction = stringResource(if (isSeries) R.string.series_status_in_production else R.string.movie_status_in_production)
     val strPostProduction = stringResource(if (isSeries) R.string.series_status_post_production else R.string.movie_status_post_production)
-    return remember(status, isSeries, strEnded, strContinuing, strCurrent, strCancelled, strReleased, strPlanned, strRumored, strInProduction, strPostProduction) {
+    return remember(status, isSeries, released, strEnded, strContinuing, strCurrent, strCancelled, strReleased, strPlanned, strRumored, strInProduction, strPostProduction) {
         when (status?.trim()?.lowercase()) {
             "ended" -> strEnded.uppercase()
             "continuing", "returning series" -> strContinuing.uppercase()
             "current" -> strCurrent.uppercase()
             "cancelled", "canceled" -> strCancelled.uppercase()
-            "released" -> strReleased.uppercase()
+            // ron1n-tv: al posto di "Uscito" la data di uscita.
+            "released" -> (ronReleaseDateText(released) ?: strReleased).uppercase()
             "planned" -> strPlanned.uppercase()
             "rumored" -> strRumored.uppercase()
             "in production" -> strInProduction.uppercase()
@@ -153,4 +154,14 @@ internal fun HeroMetaBadge(
             overflow = TextOverflow.Ellipsis
         )
     }
+}
+
+/** ron1n-tv: "2026-07-16…" → "16 lug 2026" nella lingua dell'app; null se non è una data. */
+internal fun ronReleaseDateText(released: String?): String? {
+    val raw = released?.trim()?.take(10) ?: return null
+    return runCatching {
+        java.time.LocalDate.parse(raw).format(
+            java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale.getDefault())
+        ).replace(".", "")
+    }.getOrNull()
 }

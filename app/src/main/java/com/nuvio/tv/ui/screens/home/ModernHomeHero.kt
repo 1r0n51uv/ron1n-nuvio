@@ -470,7 +470,7 @@ private fun HeroTitleContent(
             )
         }
 
-        val localizedStatus = rememberHeroStatusBadgeText(preview.statusText, preview.isSeries)
+        val localizedStatus = rememberHeroStatusBadgeText(preview.statusText, preview.isSeries, preview.releasedText)
         val secondaryMeta = remember(
             preview.secondaryHighlightText,
             preview.ageRatingText,

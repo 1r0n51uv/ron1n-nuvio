@@ -301,7 +301,8 @@ private fun HeroCarouselSlide(
     val ageRatingBadge = remember(item.ageRating) { heroAgeRatingBadgeText(item.ageRating) }
     val statusBadge = rememberHeroStatusBadgeText(
         status = item.status,
-        isSeries = item.apiType.equals("series", ignoreCase = true) || item.apiType.equals("tv", ignoreCase = true)
+        isSeries = item.apiType.equals("series", ignoreCase = true) || item.apiType.equals("tv", ignoreCase = true),
+        released = item.released
     )
     val ratingText = remember(item.imdbRating, showImdbRatings) {
         item.imdbRating

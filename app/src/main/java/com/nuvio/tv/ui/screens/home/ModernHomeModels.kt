@@ -55,6 +55,8 @@ data class HeroPreview(
     val imdbText: String?,
     val ageRatingText: String? = null,
     val statusText: String? = null,
+    /** ron1n-tv: data di uscita, al posto di "Uscito". */
+    val releasedText: String? = null,
     val countryText: String? = null,
     val languageText: String? = null,
     val genres: StableList<String>,
@@ -525,6 +527,7 @@ internal fun buildCatalogItem(
             ?.let { String.format("%.1f", it) },
         ageRatingText = item.ageRating,
         statusText = item.status,
+        releasedText = item.released,
         countryText = item.country,
         languageText = item.language?.uppercase(),
         genres = item.genres.take(3).asStable(),

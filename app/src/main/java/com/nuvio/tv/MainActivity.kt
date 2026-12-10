@@ -264,6 +264,14 @@ private const val MAX_SUPPORTED_FONT_SCALE = 1.15f
 /** ron1n-tv: la nostra barra in alto invece del menu laterale di Nuvio. */
 private const val RON_TOP_BAR = false
 
+/** ron1n-tv: Indietro non esce mai dall'app, riporta alla Home. */
+private const val RON_BACK_NEVER_EXITS = true
+
+/** ron1n-tv: icone della barra laterale a questa distanza dal bordo; sfumatura a destra quando è aperta. */
+private val RON_SIDEBAR_ICON_X = 18.dp
+private val RON_SIDEBAR_FADE = 110.dp
+private const val RON_SIDEBAR_FOCUS_NAV_MS = 450L
+
 data class DrawerItem(
     val route: String,
     val label: String,
@@ -1416,7 +1424,20 @@ open class MainActivity : ComponentActivity(), com.nuvio.tv.remote.RemoteInputOw
                             backPressedOnce = false
                         }
                     }
-                    val handleExitApp: () -> Unit = {
+                    val handleExitApp: () -> Unit = handleExit@{
+                        // ron1n-tv: Indietro non chiude mai l'app (chiuderla la faceva ripartire da
+                        // zero alla riapertura): riporta solo alla Home. Si esce col tasto Home.
+                        if (RON_BACK_NEVER_EXITS) {
+                            if (currentRoute != Screen.Home.route) {
+                                runCatching {
+                                    navController.navigate(Screen.Home.route) {
+                                        popUpTo(navController.graph.startDestinationId) { saveState = false }
+                                        launchSingleTop = true
+                                    }
+                                }
+                            }
+                            return@handleExit
+                        }
                         if (!confirmExitEnabled || backPressedOnce) {
                             finishAffinity()
                             finishAndRemoveTask()
@@ -1815,7 +1836,24 @@ private fun LegacySidebarScaffold(
     val showSidebar = currentRoute in rootRoutes && !liveTvFullscreen &&
         !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending
 
+    // ron1n-tv: nella barra aperta basta spostarsi su/giù per cambiare pagina (dopo una breve pausa).
+    var ronFocusNavTarget by remember { mutableStateOf<String?>(null) }
+    var ronNavFromFocus by remember { mutableStateOf(false) }
+    LaunchedEffect(ronFocusNavTarget) {
+        val target = ronFocusNavTarget?.substringBefore('#') ?: return@LaunchedEffect
+        delay(RON_SIDEBAR_FOCUS_NAV_MS)
+        if (drawerState.currentValue != DrawerValue.Open || target == currentRoute) return@LaunchedEffect
+        ronNavFromFocus = true
+        onNavigate(target)
+        navigateToDrawerRoute(navController = navController, currentRoute = currentRoute, targetRoute = target)
+    }
+
     LaunchedEffect(currentRoute) {
+        if (ronNavFromFocus) {
+            // Cambio di pagina dalla barra: resta aperta, col fuoco dov'era.
+            ronNavFromFocus = false
+            return@LaunchedEffect
+        }
         // A held Back can navigate Sports to full screen. Only its UP releases the
         // Activity's guard; clearing it here lets the same press reach the new page.
         drawerState.setValue(DrawerValue.Closed)
@@ -1916,9 +1954,14 @@ private fun LegacySidebarScaffold(
                 Box(
                     modifier = Modifier
                         .fillMaxHeight()
-                        .width(drawerWidth)
-                        .background(NuvioTheme.colors.Background)
-                        .padding(NuvioTheme.spacing.card.outer)
+                        // ron1n-tv: aperta è più larga, nera e sfuma verso destra sopra la pagina.
+                        .width(if (drawerValue == DrawerValue.Open) drawerWidth + RON_SIDEBAR_FADE else drawerWidth)
+                        .background(
+                            if (drawerValue == DrawerValue.Open) androidx.compose.ui.graphics.Brush.horizontalGradient(
+                                0f to Color.Black, 0.55f to Color.Black.copy(alpha = 0.9f), 1f to Color.Transparent
+                            ) else androidx.compose.ui.graphics.SolidColor(NuvioTheme.colors.Background)
+                        )
+                        .padding(vertical = NuvioTheme.spacing.card.outer)
                         .selectableGroup()
                         .onFocusChanged { drawerHasFocus = it.hasFocus }
                         .onPreviewKeyEvent { keyEvent ->
@@ -2030,6 +2073,7 @@ private fun LegacySidebarScaffold(
                                     expanded = isExpanded,
                                     badge = item.badge,
                                     trailingIcon = null,
+                                    onFocused = { if (isExpanded) ronFocusNavTarget = item.route + "#" + System.nanoTime() },
                                     onClick = {
                                         keyboardController?.hide()
                                         onNavigate(item.route)
@@ -2052,8 +2096,8 @@ private fun LegacySidebarScaffold(
                                             drawerItems.getOrNull(i + 1)?.let { n -> drawerItemFocusRequesters[n.route]?.let { down = it } }
                                             if (i > 0) drawerItems.getOrNull(i - 1)?.let { p -> drawerItemFocusRequesters[p.route]?.let { up = it } }
                                         }
-                                        .width(itemWidth)
-                                        .offset(x = NuvioTheme.spacing.md)
+                                        // ron1n-tv: la riga va da bordo a bordo.
+                                        .fillMaxWidth()
                                 )
                             }
                         }
@@ -2205,10 +2249,12 @@ private fun LegacySidebarButton(
     modifier: Modifier = Modifier,
     badge: Boolean = false,
     trailingIcon: ImageVector? = null,
+    onFocused: () -> Unit = {},
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    val itemShape = NuvioTheme.shapes.navItem
+    // ron1n-tv: niente pillola arrotondata: la selezione prende tutta la riga e sfuma a destra.
+    val itemShape = androidx.compose.ui.graphics.RectangleShape
     val backgroundColor by animateColorAsState(
         targetValue = when {
             isFocused -> NuvioTheme.colors.FocusBackground
@@ -2241,7 +2287,7 @@ private fun LegacySidebarButton(
         null
     }
     val itemScale by animateFloatAsState(
-        targetValue = if (isFocused && expanded) 1.1f else 1f,
+        targetValue = 1f, // ron1n-tv: la riga intera non si ingrandisce
         animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast, easing = NuvioMotion.tokens.easings.standard),
         label = "legacySidebarItemScale"
     )
@@ -2251,16 +2297,21 @@ private fun LegacySidebarButton(
         modifier = modifier
             // Live TV fork: slimmer items, so every page fits in the one menu.
             .height(42.dp)
+            .background(
+                androidx.compose.ui.graphics.Brush.horizontalGradient(
+                    0f to backgroundColor, 0.55f to backgroundColor.copy(alpha = backgroundColor.alpha * 0.6f), 1f to Color.Transparent
+                )
+            )
             .graphicsLayer {
                 scaleX = itemScale
                 scaleY = itemScale
                 transformOrigin = TransformOrigin.Center
             }
             .focusProperties { canFocus = expanded }
-            .onFocusChanged { isFocused = it.hasFocus },
+            .onFocusChanged { isFocused = it.hasFocus; if (it.hasFocus) onFocused() },
         colors = CardDefaults.colors(
-            containerColor = backgroundColor,
-            focusedContainerColor = backgroundColor,
+            containerColor = Color.Transparent,
+            focusedContainerColor = Color.Transparent,
         ),
         border = CardDefaults.border(
             border = androidx.tv.material3.Border.None,
@@ -2289,14 +2340,14 @@ private fun LegacySidebarButton(
             modifier = Modifier
                 .size(NuvioComponents.tokens.sidebar.iconSize)
                 .align(Alignment.CenterStart)
-                .offset(x = 13.dp)
+                .offset(x = RON_SIDEBAR_ICON_X)
         )
         // Live TV fork: something is recording: a small red dot on the icon, like a badge.
         if (badge) {
             Box(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
-                    .offset(x = 13.dp + NuvioComponents.tokens.sidebar.iconSize - 6.dp, y = (-9).dp)
+                    .offset(x = RON_SIDEBAR_ICON_X + NuvioComponents.tokens.sidebar.iconSize - 6.dp, y = (-9).dp)
                     .size(9.dp)
                     .background(Color(0xFFE53935), CircleShape)
             )
@@ -2311,7 +2362,7 @@ private fun LegacySidebarButton(
                 key = label + if (trailingIcon != null) "|arrow" else "",
                 modifier = Modifier
                     .align(Alignment.CenterStart)
-                    .padding(start = 54.dp, end = if (trailingIcon != null) 44.dp else 14.dp)
+                    .padding(start = RON_SIDEBAR_ICON_X + 41.dp, end = if (trailingIcon != null) 44.dp else 14.dp)
             )
             // Live TV fork: the arrow on an entry that opens its own list.
             if (trailingIcon != null) {

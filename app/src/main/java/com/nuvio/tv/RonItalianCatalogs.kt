@@ -33,6 +33,16 @@ class RonItalianCatalogs @Inject constructor(
 
     fun start() {
         val prefs = context.getSharedPreferences("ron1n", Context.MODE_PRIVATE)
+        // Trailer nello sfondo in alto a destra (non nella card), una volta sola.
+        if (!prefs.getBoolean(TRAILER_KEY, false)) scope.launch {
+            runCatching {
+                layoutPreferences.setFocusedPosterBackdropTrailerEnabled(true)
+                layoutPreferences.setFocusedPosterBackdropTrailerPlaybackTarget(
+                    com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget.HERO_MEDIA
+                )
+                prefs.edit().putBoolean(TRAILER_KEY, true).apply()
+            }
+        }
         if (prefs.getBoolean(DONE_KEY, false)) return
         scope.launch {
             // Dopo la sincronizzazione d'avvio, che potrebbe riscrivere la lista degli addon.
@@ -62,6 +72,7 @@ class RonItalianCatalogs @Inject constructor(
 
     private companion object {
         const val DONE_KEY = "italian_catalogs_v1"
+        const val TRAILER_KEY = "trailer_hero_v1"
         /** Addon TMDB (ElfHosted) in it-IT; la configurazione è compressa con lz-string nell'URL. */
         const val TMDB_IT_BASE = "https://tmdb.elfhosted.com/N4IgNghgdg5grhGBTEAuEBLALgWgJIAqIANCAMYRYRgD2MAzmgNqgYAmaIWAtmwEYA6LACckUNhlgkuATwAOKdNxoA3DClL0AFjQDueKAAka3RSLhIAvsVYd0PfkNHjJMaVnmKQ9JMPWNNHX0jEzNhC2tbTgdBLBo5d09OZTUNbyCDY1M0cysbTDsuXlj4xIVOHz8kAPS9TNCc8Lyo+2KBSCxqrDKvFPVpbTqQ7NRcyILoto6unorffwGM4bCIgF1NJAhhMi0AUSgIPjAkQtyQSyA"
         const val TMDB_IT_URL = "$TMDB_IT_BASE/manifest.json"
