@@ -26,7 +26,8 @@ import javax.inject.Inject
 class SubtitleRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val api: AddonApi,
-    private val addonRepository: AddonRepositoryImpl
+    private val addonRepository: AddonRepositoryImpl,
+    private val ronTmdbService: com.nuvio.tv.core.tmdb.TmdbService
 ) : SubtitleRepository {
 
     companion object {
@@ -57,12 +58,22 @@ class SubtitleRepositoryImpl @Inject constructor(
             return@withContext emptyList()
         }
 
-        // Filter addons that support subtitles resource
-        val subtitleAddons = addons.filter { addon ->
-            addon.resources.any { resource ->
-                isSubtitleResource(resource.name) && supportsType(addon, resource, requestType, id)
-            }
+        // ron1n-tv: titoli aperti dal catalogo TMDB ("tmdb:…"): gli addon di sottotitoli come
+        // OpenSubtitles vogliono l'id IMDb ("tt…"), quindi si chiede anche con quello.
+        val ronImdb: String? = if (id.startsWith("tmdb:")) runCatching {
+            id.removePrefix("tmdb:").substringBefore(':').toIntOrNull()?.let { ronTmdbService.tmdbToImdb(it, requestType) }
+        }.getOrNull() else null
+        val ronImdbVideoId: String? = ronImdb?.let { tt ->
+            videoId?.takeIf { it.startsWith("tmdb:") }?.let { v -> tt + v.removePrefix("tmdb:").dropWhile { it != ':' } } ?: tt
         }
+        fun ronIdsFor(addon: Addon): Pair<String, String?>? = when {
+            addon.resources.any { isSubtitleResource(it.name) && supportsType(addon, it, requestType, id) } -> id to videoId
+            ronImdb != null && addon.resources.any { isSubtitleResource(it.name) && supportsType(addon, it, requestType, ronImdb) } -> ronImdb to ronImdbVideoId
+            else -> null
+        }
+
+        // Filter addons that support subtitles resource
+        val subtitleAddons = addons.filter { addon -> ronIdsFor(addon) != null }
         
         Log.d(TAG, "Found ${subtitleAddons.size} subtitle addons: ${subtitleAddons.map { it.name }}")
 
@@ -83,7 +94,8 @@ class SubtitleRepositoryImpl @Inject constructor(
                     val addonStartMs = System.currentTimeMillis()
                     val subtitles = try {
                         withTimeoutOrNull(PER_ADDON_TIMEOUT_MS) {
-                            fetchSubtitlesFromAddon(addon, type, id, videoId, videoHash, videoSize, filename)
+                            val (askId, askVideoId) = ronIdsFor(addon) ?: (id to videoId)
+                            fetchSubtitlesFromAddon(addon, type, askId, askVideoId, videoHash, videoSize, filename)
                         }
                     } catch (e: CancellationException) {
                         throw e

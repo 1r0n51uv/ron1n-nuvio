@@ -161,13 +161,13 @@ fun CalendarNextLine(meta: Meta, onFocused: () -> Unit = {}) {
         } else {
             val d = repo.movieDates(meta.id, imdb) ?: return@LaunchedEffect
             val today = LocalDate.now()
-            fun fmt(x: LocalDate) = x.format(DateTimeFormatter.ofPattern(if (x.year == today.year) "MMM d" else "MMM d, yyyy"))
+            fun fmt(x: LocalDate) = x.format(DateTimeFormatter.ofPattern(if (x.year == today.year) "d MMM" else "d MMM yyyy"))
             val parts = buildList {
-                d.theater?.let { add((if (it.isAfter(today)) "In theaters " else "Was in theaters ") + fmt(it)) }
+                d.theater?.let { add((if (it.isAfter(today)) "Al cinema dal " else "Uscito al cinema il ") + fmt(it)) }
                 when {
-                    d.digital != null -> add((if (d.digital.isAfter(today)) "Out to watch at home " else "Out at home since ") + fmt(d.digital))
-                    d.disc != null -> add((if (d.disc.isAfter(today)) "On disc " else "On disc since ") + fmt(d.disc))
-                    d.theater != null && !d.theater.isBefore(today.minusDays(120)) -> add("No date yet to watch at home")
+                    d.digital != null -> add((if (d.digital.isAfter(today)) "Da vedere a casa dal " else "Disponibile a casa dal ") + fmt(d.digital))
+                    d.disc != null -> add((if (d.disc.isAfter(today)) "In DVD/Blu-ray dal " else "In DVD/Blu-ray dal ") + fmt(d.disc))
+                    d.theater != null && !d.theater.isBefore(today.minusDays(120)) -> add("Ancora nessuna data per vederlo a casa")
                 }
             }
             // Only worth a line while it's new.
