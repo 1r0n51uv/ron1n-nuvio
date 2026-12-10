@@ -333,7 +333,7 @@ object SideMenuPages {
     val DEFAULT_ORDER = listOf(HOME, DISCOVER, SEARCH, LIBRARY, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS)
 
     val NAMES = mapOf(
-        HOME to "Casa", SEARCH to "Search", LIBRARY to "Library", CALENDAR to "Calendario", LIVE_TV to "Live TV",
+        HOME to "Casa", SEARCH to "Cerca", LIBRARY to "Library", CALENDAR to "Calendario", LIVE_TV to "Live TV",
         SPORTS to "Sport", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
         DOWNLOADS to "Downloads"
     )

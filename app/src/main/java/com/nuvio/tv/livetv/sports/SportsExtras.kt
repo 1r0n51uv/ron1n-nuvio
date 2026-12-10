@@ -338,7 +338,7 @@ internal object SportsExtras {
         }
         val sample = mineGroups.flatMap { entries(it) }
         val soccerLike = sample.any { stat(it, "points") != null && stat(it, "gamesPlayed") != null }
-        val head = if (soccerLike) listOf("P", "GD", "Pts") else listOf("W", "L", "PCT")
+        val head = if (soccerLike) listOf("P", "DR", "Pts") else listOf("W", "P", "PCT")
         fun rowsOf(g: JSONObject) = entries(g).mapIndexed { i, en ->
             val name = en.s("team") ?: en.optJSONObject("team")?.s("displayName") ?: "?"
             val pos = stat(en, "rank", "position") ?: (i + 1).toString()

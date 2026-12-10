@@ -121,7 +121,7 @@ internal fun liveActions(
     if (h.setChannel != null && e.kind == CalendarKind.EPISODE && !e.streaming) {
         add(
             MenuAction(
-                if (h.myChannel != null) "Change the channel for this show" else "Imposta il canale per questo programma",
+                if (h.myChannel != null) "Cambia il canale per questo programma" else "Imposta il canale per questo programma",
                 if (h.myChannel != null) "Now: ${h.myChannel} (pick \"Use the guide's channels\" to undo)"
                 else "When it isn't found in your guide, or on the wrong channel",
                 h.setChannel
@@ -293,7 +293,7 @@ internal fun ChannelPicker(
                         if (isRecording(h)) LiveTag("● REC", LIVE_RED, Color.White)
                         when {
                             h.mine -> LiveTag("IL TUO CANALE", Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
-                            h.channelKey == pickedKey -> LiveTag("YOUR CHANNEL", Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
+                            h.channelKey == pickedKey -> LiveTag("IL TUO CANALE", Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
                             i == 0 && !h.later -> LiveTag("BEST MATCH", Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
                             h.later -> LiveTag("LATER", Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
                             else -> Unit
@@ -580,7 +580,7 @@ fun CalendarSavedChannelsDialog(onDismiss: () -> Unit) {
         Spacer(Modifier.height(10.dp))
         if (list.isEmpty()) {
             LiveText("Niente salvato.", size = 14.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(12.dp))
-            com.nuvio.tv.livetv.ui.MenuItem("Close", Modifier.focusRequester(first)) { onDismiss() }
+            com.nuvio.tv.livetv.ui.MenuItem("Chiudi", Modifier.focusRequester(first)) { onDismiss() }
         } else {
             LazyColumn(Modifier.heightIn(max = 440.dp)) {
                 itemsIndexed(list, key = { _, c -> c.pickKey }) { i, c ->

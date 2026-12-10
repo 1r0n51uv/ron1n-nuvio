@@ -216,8 +216,8 @@ internal fun SportsGameStrip(
                 showGames()
             })
         }
-        if (onChannels != null) add(StripControl("channels", "Channels", false, onClick = onChannels))
-        add(StripControl("close", "Close", false, onClick = onClose))
+        if (onChannels != null) add(StripControl("channels", "Canali", false, onClick = onChannels))
+        add(StripControl("close", "Chiudi", false, onClick = onClose))
     }
     controls.forEach { controlFocus.getOrPut(it.id) { FocusRequester() } }
     rowGames.forEach { gameFocus.getOrPut(it.event.id) { FocusRequester() } }
@@ -687,7 +687,7 @@ internal fun StripGameCard(
                 color = Color.White.copy(alpha = 0.78f), size = 10.sp, weight = FontWeight.SemiBold)
             SportsBadge(
                 if (assignedPanes.isNotEmpty()) assignedPanes.joinToString(" · ") { "P${it + 1}" }
-                else if (event.state == GameState.LIVE) "LIVE" else if (upcoming != null) "NEXT" else "SOON",
+                else if (event.state == GameState.LIVE) "LIVE" else if (upcoming != null) "DOPO" else "SOON",
                 if (assignedPanes.isNotEmpty()) NuvioTheme.colors.Secondary
                 else if (upcoming != null && event.state != GameState.LIVE) Color.White.copy(alpha = 0.14f)
                 else SportsLook.Live.copy(alpha = 0.85f),

@@ -135,7 +135,7 @@ internal fun RecordDialog(
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SportsAction("●  Record") { channels.getOrNull(pick)?.let { onRecord(it, minutes) } }
-            SportsAction("Cancel") { onDismiss() }
+            SportsAction("Annulla") { onDismiss() }
         }
     }
     LaunchedEffect(ev.id) { delay(80); runCatching { first.requestFocus() } }

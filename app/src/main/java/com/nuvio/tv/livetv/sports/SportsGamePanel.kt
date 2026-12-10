@@ -140,7 +140,7 @@ internal fun LiveGamePanel(
     val catchingUp = extras == null && held != null
     val extrasTabs = gameExtrasTabs(game, extras ?: held, settings, inPanel = true)
     val tabs = buildList {
-        if (!settings.hideScores && live != null) add(PanelTab(GamePanelTab.TABLE, "Live table") { LiveTableView(live, game.leagueId) })
+        if (!settings.hideScores && live != null) add(PanelTab(GamePanelTab.TABLE, "Classifica live") { LiveTableView(live, game.leagueId) })
         val moments = extras?.moments.orEmpty()
         val incidents = extras?.incidents.orEmpty()
         if (!settings.hideScores && (moments.isNotEmpty() || incidents.isNotEmpty() || plays.isNotEmpty()))
@@ -317,7 +317,7 @@ private fun LiveTableView(t: LiveTable, leagueId: String) {
         LiveText("#", color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.width(24.dp))
         Spacer(Modifier.width(18.dp))
         LiveText("SQUADRA", color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f))
-        listOf("P", "GD", "PTS").forEach {
+        listOf("P", "DR", "PT").forEach {
             LiveText(it, color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.width(38.dp), align = TextAlign.End)
         }
     }
@@ -384,7 +384,7 @@ internal fun EventsView(moments: List<GameMoment>, incidents: List<MatchIncident
 private fun LazyListScope.eventRows(moments: List<GameMoment>, incidents: List<MatchIncident>, plays: List<ScoringPlay>, home: TeamInfo?, away: TeamInfo?) {
     if (moments.isNotEmpty()) {
         val rows = withExtraMoments(moments, incidents, home?.id)
-        item(key = "ev:head") { EventsHeading("Newest first") }
+        item(key = "ev:head") { EventsHeading("Dal più recente") }
         items(rows.size, key = { "ev:m" + (rows.size - 1 - it) }) { i ->
             val m = rows[rows.size - 1 - i]
             MomentRow(m, if (m.home == true) home else if (m.home == false) away else null)
@@ -393,11 +393,11 @@ private fun LazyListScope.eventRows(moments: List<GameMoment>, incidents: List<M
     }
     if (incidents.isNotEmpty()) {
         val rows = incidents.takeLast(MAX_EVENT_ROWS)
-        item(key = "ev:head") { EventsHeading("Newest first") }
+        item(key = "ev:head") { EventsHeading("Dal più recente") }
         items(rows.size, key = { "ev:i" + (incidents.size - 1 - it) }) { i -> rows[rows.size - 1 - i].let { IncidentRow(it, teamOf(it, home, away)) } }
         return
     }
-    item(key = "ev:head") { EventsHeading("Scoring, newest first") }
+    item(key = "ev:head") { EventsHeading("Marcature, dalla più recente") }
     items(plays.size, key = { "ev:p" + (plays.size - 1 - it) }) { i -> PlayRow(plays[plays.size - 1 - i]) }
 }
 
@@ -561,19 +561,19 @@ internal fun GoalPopup(ev: SportsEvent, team: TeamInfo, table: LiveTable?, modif
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
             if (row != null && table != null && table.liveGames > 0) {
                 val move = when {
-                    row.move > 0 -> " ▲ up to ${ordinal(row.pos)}"
-                    row.move < 0 -> " ▼ down to ${ordinal(row.pos)}"
-                    else -> " stays ${ordinal(row.pos)}"
+                    row.move > 0 -> " ▲ sale al ${ordinal(row.pos)}"
+                    row.move < 0 -> " ▼ scende al ${ordinal(row.pos)}"
+                    else -> " resta ${ordinal(row.pos)}"
                 }
                 LiveText("Live table: ${row.name}$move", color = Color.White, size = 12.sp, weight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
             }
-            LiveText(if (table != null) "OK · Live table" else "OK · Game info", color = NuvioTheme.colors.Secondary, size = 11.sp, weight = FontWeight.Black)
+            LiveText(if (table != null) "OK · Classifica live" else "OK · Info partita", color = NuvioTheme.colors.Secondary, size = 11.sp, weight = FontWeight.Black)
         }
     }
 }
 
 private fun ordinal(n: Int): String {
-    val suffix = if (n % 100 in 11..13) "th" else when (n % 10) { 1 -> "st"; 2 -> "nd"; 3 -> "rd"; else -> "th" }
+    val suffix = "°" // ron1n-tv: 9°, non 9th
     return "$n$suffix"
 }

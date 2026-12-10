@@ -1149,7 +1149,7 @@ internal class SportsFeeds {
                 state = state,
                 title = ev.str("name") ?: ev.str("shortName") ?: league.name,
                 subtitle = subtitle,
-                status = if (state == GameState.POST) "Final" else null,
+                status = if (state == GameState.POST) "Finale" else null,
                 away = null, home = null,
                 broadcasts = broadcasts,
                 espnId = espnId,
@@ -2169,7 +2169,7 @@ internal object OtherFeeds {
         for (rec in raw.objs("records")) {
             val divId = rec.optJSONObject("division")?.optInt("id")?.toString()
             val lgId = rec.optJSONObject("league")?.optInt("id")?.toString()
-            val name = divId?.let { divisions[it] }?.takeIf { it.isNotBlank() } ?: lgId?.let { leagueNames[it] } ?: "Standings"
+            val name = divId?.let { divisions[it] }?.takeIf { it.isNotBlank() } ?: lgId?.let { leagueNames[it] } ?: "Classifica"
             val entries = JSONArray()
             for (tr in rec.objs("teamRecords")) {
                 val t = milbTeamJson(tr.optJSONObject("team")) ?: continue

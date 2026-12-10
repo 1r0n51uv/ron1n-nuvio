@@ -185,8 +185,8 @@ fun SportsHost(navController: NavController) {
                 repo.dropReminder(ev.id)
                 // Back on the game: the page you were on when the reminder came up.
                 val from = when (navController.currentDestination?.route) {
-                    Screen.Calendar.route -> SportsLaunch.Origin(Screen.Calendar.route, "Calendar")
-                    Screen.Home.route -> SportsLaunch.Origin(Screen.Home.route, "Home")
+                    Screen.Calendar.route -> SportsLaunch.Origin(Screen.Calendar.route, "Calendario")
+                    Screen.Home.route -> SportsLaunch.Origin(Screen.Home.route, "Casa")
                     Screen.LiveTv.route -> SportsLaunch.Origin(Screen.LiveTv.route, "Live TV")
                     Screen.OnDemand.route -> SportsLaunch.Origin(Screen.OnDemand.route, "On Demand")
                     else -> null
@@ -258,7 +258,7 @@ private fun ReminderDialog(
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (best != null) SportsMenuRow("Watch on ${best.channel.name}" + if (switchingTo != null) " now" else "", Modifier.focusRequester(first)) { onWatch(best) }
             if (switchingTo != null) SportsMenuRow("Don't switch to it") { onDontSwitch(); onDismiss() }
-            SportsMenuRow("Open in Sports", if (best == null) Modifier.focusRequester(first) else Modifier) { onOpen() }
+            SportsMenuRow("Apri nello Sport", if (best == null) Modifier.focusRequester(first) else Modifier) { onOpen() }
             SportsMenuRow(if (switchingTo != null) "Close (it still switches)" else "Dismiss") { onDismiss() }
         }
     }
@@ -283,7 +283,7 @@ private fun SwitchCountdown(ev: SportsEvent, match: ChannelMatch, onSwitch: () -
         Spacer(Modifier.height(10.dp))
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             SportsMenuRow("Switch now", Modifier.focusRequester(first)) { onSwitch() }
-            SportsMenuRow("Cancel") { onCancel() }
+            SportsMenuRow("Annulla") { onCancel() }
         }
     }
     LaunchedEffect(ev.id) { delay(80); runCatching { first.requestFocus() } }

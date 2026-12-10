@@ -137,7 +137,7 @@ internal fun gameExtrasTabs(
         return listOfNotNull(form, table, info)
     }
     val out = ArrayList<Pair<String, ExtrasPanel>>()
-    if (x.stats.isNotEmpty()) out += "Stats" to ExtrasPanel("stats") { StatsPanel(x, sides, awayColor, homeColor) }
+    if (x.stats.isNotEmpty()) out += "Statistiche" to ExtrasPanel("stats") { StatsPanel(x, sides, awayColor, homeColor) }
     // Cards, substitutions, injuries, tactical changes (and every sport's reported events).
     if (!settings.hideScores && (x.moments.isNotEmpty() || x.incidents.isNotEmpty()))
         out += "Eventi" to ExtrasPanel("events") { EventsView(x.moments, x.incidents, emptyList(), ev.home?.team, ev.away?.team) }
@@ -374,7 +374,7 @@ private fun ChancePanel(ev: SportsEvent, x: GameExtras, awayColor: Color, homeCo
         Spacer(Modifier.height(3.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             LiveText("INIZIO", color = SportsLook.Dim, size = 8.sp, weight = FontWeight.Black)
-            LiveText(if (ev.state == GameState.LIVE) "NOW" else "END", color = SportsLook.Dim, size = 8.sp, weight = FontWeight.Black)
+            LiveText(if (ev.state == GameState.LIVE) "ORA" else "END", color = SportsLook.Dim, size = 8.sp, weight = FontWeight.Black)
         }
     } else if (home != null && away != null) {
         ChanceBar(ev, x, awayColor, homeColor)

@@ -102,7 +102,7 @@ internal object SportsWatchPolicy {
             .sortedBy { order.indexOf(it).let { i -> if (i < 0) 99 else i } }
         return buildList {
             if (!follows.isEmpty) add(SportsWatchFilter(FILTER_MINE, "★", "I miei sport"))
-            add(SportsWatchFilter(FILTER_ALL, "▦", "All Events"))
+            add(SportsWatchFilter(FILTER_ALL, "▦", "Tutti gli eventi"))
             add(SportsWatchFilter(FILTER_LIVE, "●", "In diretta ora"))
             sports.forEach { add(SportsWatchFilter(FILTER_SPORT + it.name, it.icon, it.label)) }
         }

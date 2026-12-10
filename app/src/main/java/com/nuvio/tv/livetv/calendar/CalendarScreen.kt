@@ -401,7 +401,7 @@ fun CalendarScreen(
                 Spacer(Modifier.height(24.dp))
                 Row(Modifier.padding(start = 64.dp, end = 40.dp), verticalAlignment = Alignment.CenterVertically) {
                     LiveText(
-                        when (tab) { CalTab.FOLLOWING -> "Seguiti"; CalTab.HIDDEN -> "Hidden shows"; else -> "Calendario" },
+                        when (tab) { CalTab.FOLLOWING -> "Seguiti"; CalTab.HIDDEN -> "Programmi nascosti"; else -> "Calendario" },
                         size = 28.sp, weight = FontWeight.ExtraBold
                     )
                     Spacer(Modifier.width(14.dp))
@@ -428,11 +428,11 @@ fun CalendarScreen(
                     val mine = tab == CalTab.UPCOMING || tab == CalTab.RECENT
                     TabPill("My calendar", mine, tabMod(mine)) { tab = CalTab.UPCOMING }
                 } else {
-                    TabPill("Upcoming", tab == CalTab.UPCOMING, tabMod(tab == CalTab.UPCOMING)) { tab = CalTab.UPCOMING; heroKey = null }
-                    TabPill("Recently aired", tab == CalTab.RECENT, tabMod(tab == CalTab.RECENT)) { tab = CalTab.RECENT; heroKey = null }
+                    TabPill("In arrivo", tab == CalTab.UPCOMING, tabMod(tab == CalTab.UPCOMING)) { tab = CalTab.UPCOMING; heroKey = null }
+                    TabPill("Andati in onda", tab == CalTab.RECENT, tabMod(tab == CalTab.RECENT)) { tab = CalTab.RECENT; heroKey = null }
                 }
-                TabPill("Airing today", tab == CalTab.AIRING, tabMod(tab == CalTab.AIRING)) { tab = CalTab.AIRING; heroKey = null }
-                TabPill("Following", tab == CalTab.FOLLOWING, tabMod(tab == CalTab.FOLLOWING)) { tab = CalTab.FOLLOWING }
+                TabPill("In onda oggi", tab == CalTab.AIRING, tabMod(tab == CalTab.AIRING)) { tab = CalTab.AIRING; heroKey = null }
+                TabPill("Seguiti", tab == CalTab.FOLLOWING, tabMod(tab == CalTab.FOLLOWING)) { tab = CalTab.FOLLOWING }
                 if (hidden.isNotEmpty() || tab == CalTab.HIDDEN) TabPill("Hidden", tab == CalTab.HIDDEN, tabMod(tab == CalTab.HIDDEN)) { tab = CalTab.HIDDEN }
                 Spacer(Modifier.weight(1f))
                 val hasFilters = tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING
@@ -441,7 +441,7 @@ fun CalendarScreen(
                 val downToFilters = if (hasFilters) Modifier.focusProperties { down = filterEnd } else Modifier
                 if (tab == CalTab.UPCOMING || tab == CalTab.RECENT) {
                     Segmented(
-                        listOf("LIST" to "Agenda", "WEEK" to "Week", "MONTH" to "Month"), view,
+                        listOf("LIST" to "Agenda", "WEEK" to "Settimana", "MONTH" to "Mese"), view,
                         selectedModifier = Modifier.focusRequester(viewFocus),
                         modifier = downToFilters
                     ) { v ->
@@ -471,21 +471,21 @@ fun CalendarScreen(
                     when (tab) {
                         CalTab.UPCOMING, CalTab.RECENT -> {
                             val switchShown = tab == CalTab.RECENT && !grid
-                            Pill("All", kind == CalKind.ALL, quiet = true) { kind = CalKind.ALL; heroKey = null }
-                            Pill("Shows", kind == CalKind.SHOWS, quiet = true) { kind = CalKind.SHOWS; heroKey = null }
-                            Pill("Movies", kind == CalKind.MOVIES, quiet = true) { kind = CalKind.MOVIES; heroKey = null }
-                            if (kind == CalKind.SPORTS || all.any { it.kind == CalendarKind.GAME }) Pill("Sports", kind == CalKind.SPORTS, quiet = true) { kind = CalKind.SPORTS; heroKey = null }
-                            Pill("On my TV", kind == CalKind.ON_TV, if (switchShown) Modifier else endMod, quiet = true) { kind = CalKind.ON_TV; heroKey = null }
+                            Pill("Tutti", kind == CalKind.ALL, quiet = true) { kind = CalKind.ALL; heroKey = null }
+                            Pill("Programmi", kind == CalKind.SHOWS, quiet = true) { kind = CalKind.SHOWS; heroKey = null }
+                            Pill("Film", kind == CalKind.MOVIES, quiet = true) { kind = CalKind.MOVIES; heroKey = null }
+                            if (kind == CalKind.SPORTS || all.any { it.kind == CalendarKind.GAME }) Pill("Sport", kind == CalKind.SPORTS, quiet = true) { kind = CalKind.SPORTS; heroKey = null }
+                            Pill("Sui miei canali", kind == CalKind.ON_TV, if (switchShown) Modifier else endMod, quiet = true) { kind = CalKind.ON_TV; heroKey = null }
                             if (switchShown) {
                                 Divider()
                                 SwitchPill("Unwatched only", settings.calendarHideWatched, endMod) { viewModel.setHideWatched(!settings.calendarHideWatched); heroKey = null }
                             }
                         }
                         CalTab.AIRING -> {
-                            Pill("All", airFilter == AirFilter.ALL, quiet = true) { airFilter = AirFilter.ALL; heroKey = null }
-                            Pill("Prime time", airFilter == AirFilter.PRIME, quiet = true) { airFilter = AirFilter.PRIME; heroKey = null }
+                            Pill("Tutti", airFilter == AirFilter.ALL, quiet = true) { airFilter = AirFilter.ALL; heroKey = null }
+                            Pill("Prima serata", airFilter == AirFilter.PRIME, quiet = true) { airFilter = AirFilter.PRIME; heroKey = null }
                             Pill("Streaming", airFilter == AirFilter.STREAMING, quiet = true) { airFilter = AirFilter.STREAMING; heroKey = null }
-                            Pill("Following", airFilter == AirFilter.FOLLOWING, quiet = true) { airFilter = AirFilter.FOLLOWING; heroKey = null }
+                            Pill("Seguiti", airFilter == AirFilter.FOLLOWING, quiet = true) { airFilter = AirFilter.FOLLOWING; heroKey = null }
                             Divider()
                             // A switch, not a filter: news and talk shows in the list, or left out.
                             SwitchPill("News & talk shows", !settings.calendarSkipNewsTalk, endMod) { viewModel.setSkipNewsTalk(!settings.calendarSkipNewsTalk) }
@@ -556,7 +556,7 @@ fun CalendarScreen(
                         )
                         airing.entries.isEmpty() ->
                             if (airing.loading) EmptyNote("Getting today's shows…")
-                            else EmptyNote("No new episodes found for today.", action = "Refresh", actionFocus = firstItem, onAction = { viewModel.loadAiring(force = true) })
+                            else EmptyNote("No new episodes found for today.", action = "Aggiorna", actionFocus = firstItem, onAction = { viewModel.loadAiring(force = true) })
                         airingShown.isEmpty() -> EmptyNote("Nothing here with this filter.")
                         else -> PosterGrid(
                             entries = airingShown, use24h = use24h, firstFocus = firstItem, reset = resetKey,
@@ -637,7 +637,7 @@ fun CalendarScreen(
                 subtitle = entryLine(e, use24h),
                 status = viewModel.status(e),
                 actions = liveList(e, close) + listOfNotNull(MenuAction(
-                    if (e.kind == CalendarKind.MOVIE) "Open movie page" else "Show page",
+                    if (e.kind == CalendarKind.MOVIE) "Apri la scheda del film" else "Show page",
                     if (e.kind == CalendarKind.EPISODE) "Episodes, and your sources to watch on demand" else null
                 ) { close(); page(e) }.takeIf { hasPage(e) }),
                 onDismiss = close
@@ -674,7 +674,7 @@ fun CalendarScreen(
                     airingFollow -> add(MenuAction("Toglilo dal Calendario") { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
                     // Airing Today lists every show on today: nothing there is yours to take off.
                     fromAiringToday -> Unit
-                    e.kind == CalendarKind.MOVIE && followed -> add(MenuAction("Turn off the bell") { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
+                    e.kind == CalendarKind.MOVIE && followed -> add(MenuAction("Spegni la campanella") { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
                     else -> add(MenuAction("Hide this ${if (e.kind == CalendarKind.MOVIE) "movie" else "show"} from the Calendar",
                         "It comes back from Hidden") { val n = neighbourOf(e); close(); viewModel.hide(e); focusAfterRemoving(n) })
                 }
@@ -852,7 +852,7 @@ private fun Hero(
         // A followed show with nothing announced: its name and a line about it (no date, no tags).
         val plain = e.key.startsWith("follow|")
         if (!plain) Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (onNow) LiveTag("ON NOW", LIVE_RED, Color.White)
+            if (onNow) LiveTag("IN ONDA", LIVE_RED, Color.White)
             e.tags.take(2).forEach { TagChip(it) }
             LiveTag(soonText(e, now, today).uppercase(), Color.White.copy(alpha = 0.16f), Color.White)
             if (e.watched) LiveTag("✓ WATCHED", Color.White.copy(alpha = 0.16f), Color.White)
@@ -1002,7 +1002,7 @@ private fun DateBadge(day: LocalDate, today: LocalDate, modifier: Modifier = Mod
     val locale = java.util.Locale.getDefault()
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         LiveText(
-            if (isToday) "TODAY" else day.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, locale).uppercase(locale),
+            if (isToday) "OGGI" else day.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, locale).uppercase(locale),
             size = 11.sp, weight = FontWeight.SemiBold,
             color = if (isToday) accent else NuvioTheme.colors.TextSecondary
         )

@@ -407,9 +407,9 @@ private fun RowHeader(row: SportsRow, follows: SportsFollows, place: String? = n
         val ahead = row.events.count { it.state != GameState.POST }
         LiveText(
             when (row.kind) {
-                SportsRow.Kind.UPCOMING -> "Everything you follow, soonest first"
-                SportsRow.Kind.LEAGUE -> if (ahead == 1) "1 game ahead" else "$ahead games ahead"
-                else -> if (ahead == 1) "1 game ahead" else "$ahead games ahead"
+                SportsRow.Kind.UPCOMING -> "Tutto quello che segui, dal più vicino"
+                SportsRow.Kind.LEAGUE -> if (ahead == 1) "1 partita in arrivo" else "$ahead partite in arrivo"
+                else -> if (ahead == 1) "1 partita in arrivo" else "$ahead partite in arrivo"
             },
             color = SportsLook.Dim, size = 11.sp, weight = FontWeight.Bold
         )
@@ -532,8 +532,8 @@ private fun CornerBadge(ev: SportsEvent, now: Long, playing: Boolean) {
         rec -> RecBadge()
         ev.state == GameState.LIVE -> SportsBadge("● LIVE", SportsLook.Live, Color.White)
         ev.state == GameState.PRE -> when (dayWord(ev.startMs, now)) {
-            "Today" -> OutlineBadge("TODAY", colors.Secondary)
-            "Tomorrow" -> OutlineBadge("TOMORROW", colors.Secondary)
+            "Today" -> OutlineBadge("OGGI", colors.Secondary)
+            "Tomorrow" -> OutlineBadge("DOMANI", colors.Secondary)
             else -> Unit
         }
         else -> Unit

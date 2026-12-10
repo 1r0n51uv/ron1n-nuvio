@@ -254,7 +254,7 @@ internal fun TablesPage(
             }
         }
         LiveText(
-            "OK on a team: its card  ·  ◀ ▶ on the leagues: another table",
+            "OK su una squadra: la sua scheda  ·  ◀ ▶ sui campionati: un'altra classifica",
             color = NuvioTheme.colors.TextTertiary, size = 10.sp,
             modifier = Modifier.align(Alignment.BottomStart).padding(start = 60.dp, bottom = 8.dp)
         )
@@ -363,7 +363,7 @@ private fun TableView(
             ) {
                 items(StandingsView.entries.toList(), key = { "v" + it.name }) { v ->
                     DayTab(
-                        when (v) { StandingsView.DIVISION -> "Division"; StandingsView.CONFERENCE -> "Conference"; StandingsView.LEAGUE -> "League" },
+                        when (v) { StandingsView.DIVISION -> "Division"; StandingsView.CONFERENCE -> "Conference"; StandingsView.LEAGUE -> "Campionato" },
                         selected = view == v
                     ) { onView(v) }
                 }
@@ -386,7 +386,7 @@ private fun TableView(
         val columns = if (showForm) table.columns.filter { it.key != "streak" } else table.columns
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp, top = 4.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             Spacer(Modifier.width(POS_W))
-            LiveText(if (table.kind == StandingsKind.RACING) "DRIVER" else "TEAM", color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f).padding(start = 30.dp))
+            LiveText(if (table.kind == StandingsKind.RACING) "PILOTA" else "SQUADRA", color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f).padding(start = 30.dp))
             columns.forEach { c ->
                 LiveText(c.label, color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, align = TextAlign.End, modifier = Modifier.width(cellWidth(c.key)))
             }
@@ -800,8 +800,8 @@ internal fun TeamCard(
             }
             SportsAction(if (following) "★  Following" else "☆  Follow", modifier = f(), selected = following, onClick = { viewModel.repo.toggleTeam(team) })
             if (list.isNotEmpty()) SportsAction("All their games", modifier = f(), onClick = { allGames = true })
-            if (roster != null) SportsAction("Players", modifier = f(), onClick = { playersView = true })
-            (live ?: next)?.let { ev -> SportsAction("Game info", modifier = f(), onClick = { onOpen(ev) }) }
+            if (roster != null) SportsAction("Giocatori", modifier = f(), onClick = { playersView = true })
+            (live ?: next)?.let { ev -> SportsAction("Info partita", modifier = f(), onClick = { onOpen(ev) }) }
         }
     }
 }

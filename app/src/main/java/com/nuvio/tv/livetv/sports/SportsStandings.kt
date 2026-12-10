@@ -118,7 +118,7 @@ data class Standings(
         return when (view) {
             StandingsView.DIVISION -> groups.filter { it.parent == conf }
             StandingsView.CONFERENCE -> listOf(merged(conf, groups.filter { it.parent == conf }.flatMap { it.rows }, bySeed = true))
-            StandingsView.LEAGUE -> listOf(merged(SportsCatalog.league(leagueId)?.name ?: "League", groups.flatMap { it.rows }, bySeed = false))
+            StandingsView.LEAGUE -> listOf(merged(SportsCatalog.league(leagueId)?.name ?: "Campionato", groups.flatMap { it.rows }, bySeed = false))
         }
     }
 
@@ -142,7 +142,7 @@ data class Standings(
             g.parent == null && g.short != null -> g.short
             else -> shortGroupName(g.name)
         }
-        return ordinal(r.pos) + " in " + where
+        return ordinal(r.pos) + " in " + where // ron1n-tv: "9° in Serie A"
     }
 
     /**
@@ -170,7 +170,7 @@ data class Standings(
         fun isCollegeLeague(leagueId: String): Boolean = "college" in leagueId || ".ncaa." in leagueId
 
         fun ordinal(n: Int): String {
-            val suffix = if (n % 100 in 11..13) "th" else when (n % 10) { 1 -> "st"; 2 -> "nd"; 3 -> "rd"; else -> "th" }
+            val suffix = "°" // ron1n-tv: 9°, non 9th
             return "$n$suffix"
         }
 
@@ -235,10 +235,10 @@ data class Standings(
             }
             val anyTies = groups.any { g -> g.rows.any { (it.values["ties"] ?: "0").let { t -> t != "0" && t.isNotBlank() } } }
             val columns = when (kind) {
-                StandingsKind.TABLE -> listOf(c("gamesPlayed", "P"), c("wins", "W"), c("ties", "D"), c("losses", "L"), c("pointDifferential", "GD"), c("points", "PTS"))
-                StandingsKind.HOCKEY -> listOf(c("gamesPlayed", "GP"), c("wins", "W"), c("losses", "L"), c("otLosses", "OTL"), c("points", "PTS"), c("streak", "STRK"))
-                StandingsKind.RACING -> listOf(c("points", "PTS"), c("behind", "BEHIND"))
-                StandingsKind.RECORD -> listOfNotNull(if (college) c("conf", "CONF") else null, c("wins", "W"), c("losses", "L"), if (anyTies) c("ties", "T") else null, c("winPercent", "PCT"), c("gamesBehind", "GB"), c("streak", "STRK"))
+                StandingsKind.TABLE -> listOf(c("gamesPlayed", "G"), c("wins", "V"), c("ties", "N"), c("losses", "P"), c("pointDifferential", "DR"), c("points", "PT"))
+                StandingsKind.HOCKEY -> listOf(c("gamesPlayed", "GP"), c("wins", "V"), c("losses", "P"), c("otLosses", "OTL"), c("points", "PT"), c("streak", "STRK"))
+                StandingsKind.RACING -> listOf(c("points", "PT"), c("behind", "BEHIND"))
+                StandingsKind.RECORD -> listOfNotNull(if (college) c("conf", "CONF") else null, c("wins", "V"), c("losses", "P"), if (anyTies) c("ties", "T") else null, c("winPercent", "PCT"), c("gamesBehind", "GB"), c("streak", "STRK"))
             }
             // Only columns the feed actually filled in.
             var filled = columns.filter { col -> col.key == "behind" || groups.any { g -> g.rows.any { !it.values[col.key].isNullOrBlank() } } }
@@ -398,7 +398,7 @@ data class Standings(
                 StandingsGroup(if (g.length <= 2) "Group $g" else g, null, ordered(list))
             }
             val sorted = groups.flatMap { it.rows }
-            val columns = listOf(c("gamesPlayed", "P"), c("wins", "W"), c("ties", "D"), c("losses", "L"), c("pointDifferential", "GD"), c("points", "PTS"))
+            val columns = listOf(c("gamesPlayed", "G"), c("wins", "V"), c("ties", "N"), c("losses", "P"), c("pointDifferential", "DR"), c("points", "PT"))
                 .filter { col -> sorted.any { !it.values[col.key].isNullOrBlank() } }
             return Standings(league.id, root.str("season"), StandingsKind.TABLE, columns, groups, "TheSportsDB", now)
         }

@@ -49,7 +49,7 @@ internal fun untilLabel(startMs: Long, now: Long, dayEnd: Long): String {
 internal fun cornerStatus(ev: SportsEvent, use24h: Boolean, hideScores: Boolean): String = when (ev.state) {
     GameState.LIVE -> if (!hideScores && ev.status != null && ev.source != EventSource.GUIDE && ev.hasScore) ev.status
     else "Iniziata alle " + formatClock(ev.startMs, use24h)
-    GameState.POST -> if (ev.source == EventSource.GUIDE) "Finita" else (ev.status ?: "Final")
+    GameState.POST -> if (ev.source == EventSource.GUIDE) "Finita" else (ev.status ?: "Finale")
     GameState.OFF -> ev.status ?: "Rinviata"
     GameState.PRE -> startLabel(ev, use24h)
 }

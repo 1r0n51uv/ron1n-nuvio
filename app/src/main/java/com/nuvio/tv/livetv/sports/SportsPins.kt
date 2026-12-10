@@ -138,7 +138,7 @@ private fun PinStrip(ev: SportsEvent) {
                 }
             }
         }
-        val status = if (ev.state == GameState.POST) "Final" else ev.status
+        val status = if (ev.state == GameState.POST) "Finale" else ev.status
         if (!status.isNullOrBlank()) {
             LiveText(
                 status,
