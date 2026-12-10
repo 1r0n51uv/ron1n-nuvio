@@ -461,8 +461,11 @@ class CalendarRepository @Inject constructor(
                 if (hasNext) continue
                 val name = c.name.trim()
                 if (name.length < 4) continue
+                // Si cerca per la prima parola lunga ("MasterChef"): in guida il titolo può essere
+                // più corto o diverso ("MasterChef" invece di "MasterChef Italia").
+                val query = name.split(' ').firstOrNull { it.length >= 5 } ?: name
                 val hits = try {
-                    liveRepo.searchAirings(name, channelKeys, nowMs - 2 * CalendarSources.HOUR, nowMs + 7 * CalendarSources.DAY, 40)
+                    liveRepo.searchAirings(query, channelKeys, nowMs - 2 * CalendarSources.HOUR, nowMs + 7 * CalendarSources.DAY, 200)
                 } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { emptyList() }
                 val p = hits.map { it.second }.filter { it.startMs > nowMs && ronSameShow(it.title, name) }.minByOrNull { it.startMs } ?: continue
                 // Stagione ed episodio dalla guida ("S16E5", "S16 Ep5", XMLTV "15.4."), altrimenti
@@ -1803,6 +1806,9 @@ private fun ronSameShow(guideTitle: String, show: String): Boolean {
     val g = n(guideTitle)
     val w = n(show)
     if (w.length < 4 || g.isEmpty()) return false
+    // "MasterChef" in guida per "MasterChef Italia", ma non "MasterChef All Stars" o "Junior".
+    val bad = listOf("junior", "allstars", "celebrity", "kids")
+    if (bad.any { it in g && it !in w }) return false
     return g.startsWith(w) || (g.length >= 6 && w.startsWith(g))
 }
 
