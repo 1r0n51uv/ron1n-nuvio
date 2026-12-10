@@ -264,9 +264,12 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
             return
         }
 
+        val ronType = ronTypeFilter
         val catalogsToLoad = addons.flatMap { addon ->
             addon.catalogs
+                .filter { ronType == null || it.apiType.equals(ronType, ignoreCase = true) }
                 .filterNot {
+                    if (ronType != null) return@filterNot it.isSearchOnlyCatalog() || it.extra.any { e -> e.isRequired }
                     !it.shouldShowOnHome() || isCatalogDisabled(
                         addonBaseUrl = addon.baseUrl,
                         addonId = addon.id,
@@ -288,7 +291,8 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
                 addon.catalogs
                     .filter { catalog ->
                         val key = catalogKey(addonId = addon.id, type = catalog.apiType, catalogId = catalog.id)
-                        key in heroCatalogSet && key !in alreadyLoadingKeys && !catalog.isSearchOnlyCatalog()
+                        key in heroCatalogSet && key !in alreadyLoadingKeys && !catalog.isSearchOnlyCatalog() &&
+                            (ronType == null || catalog.apiType.equals(ronType, ignoreCase = true))
                     }
                     .map { catalog -> addon to catalog }
             }

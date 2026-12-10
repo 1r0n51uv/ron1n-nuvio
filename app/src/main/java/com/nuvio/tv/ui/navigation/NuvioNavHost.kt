@@ -1617,10 +1617,12 @@ private fun PlaybackNavHost(
         // ron1n-tv: Film e Serie dalla barra in alto.
         listOf(Screen.Films.route to "movie", Screen.SeriesPage.route to "series").forEach { (route, type) ->
             rootComposable(route) {
-                // Una riga per catalogo, come in Home (non i menu di Scopri).
-                com.nuvio.tv.RonTypeRowsScreen(
-                    type = type,
-                    onSeeAll = { catalogId, addonId, t ->
+                // La Home stessa (hero in alto, righe sotto) con solo i cataloghi di questo tipo.
+                val typeHomeVm: com.nuvio.tv.ui.screens.home.HomeViewModel = androidx.hilt.navigation.compose.hiltViewModel()
+                androidx.compose.runtime.LaunchedEffect(type) { typeHomeVm.setRonTypeFilter(type) }
+                HomeScreen(
+                    viewModel = typeHomeVm,
+                    onNavigateToCatalogSeeAll = { catalogId, addonId, t ->
                         navController.navigate(Screen.CatalogSeeAll.createRoute(catalogId, addonId, t))
                     },
                     onNavigateToDetail = { itemId, itemType, addonBaseUrl ->

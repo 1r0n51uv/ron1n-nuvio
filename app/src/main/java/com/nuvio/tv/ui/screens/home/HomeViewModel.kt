@@ -829,6 +829,16 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    /** ron1n-tv: pagine Film e Serie = questa Home con solo i cataloghi di un tipo ("movie" o "series"). */
+    @Volatile var ronTypeFilter: String? = null
+        private set
+
+    fun setRonTypeFilter(type: String) {
+        if (ronTypeFilter == type) return
+        ronTypeFilter = type
+        viewModelScope.launch { loadAllCatalogs(addonsCache, forceReload = true) }
+    }
+
     fun onEvent(event: HomeEvent) {
         when (event) {
             is HomeEvent.OnItemClick -> navigateToDetail(event.itemId, event.itemType)

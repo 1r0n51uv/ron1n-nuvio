@@ -332,10 +332,11 @@ internal fun HomeViewModel.observeModernHomePresentationPipeline() {
 
         combine(uiState, _currentLocaleTag, posterOverlay) { state, localeTag, overlay ->
                 ModernHomePresentationInput(
-                    homeRows = state.homeRows,
+                    homeRows = if (ronTypeFilter != null) state.homeRows.filter { it !is HomeRow.CollectionRow && it !is HomeRow.LiveRow } else state.homeRows,
                     catalogRows = state.catalogRows,
-                    continueWatchingItems = overlay.continueWatchingItems,
-                    upcomingItems = overlay.upcomingItems,
+                    // ron1n-tv: Film e Serie senza Continua a guardare / In arrivo.
+                    continueWatchingItems = if (ronTypeFilter != null) emptyList() else overlay.continueWatchingItems,
+                    upcomingItems = if (ronTypeFilter != null) emptyList() else overlay.upcomingItems,
                     useLandscapePosters = state.modernLandscapePostersEnabled,
                     showCatalogTypeSuffix = state.catalogTypeSuffixEnabled,
                     showFullReleaseDate = state.showFullReleaseDate,
