@@ -370,7 +370,7 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
                         addonName = addon.displayName,
                         addonBaseUrl = addon.baseUrl,
                         catalogId = catalog.id,
-                        catalogName = catalog.name,
+                        catalogName = com.nuvio.tv.RonCatalogNames.it(catalog.name), // ron1n-tv
                         apiType = catalog.apiType,
                         displayTitle = displayTitle(addon, catalog)
                     )
@@ -483,7 +483,7 @@ internal fun HomeViewModel.loadCatalogPipeline(
                 addonId = addon.id,
                 addonName = addon.displayName,
                 catalogId = catalog.id,
-                catalogName = catalog.name,
+                catalogName = com.nuvio.tv.RonCatalogNames.it(catalog.name), // ron1n-tv
                 type = catalog.apiType,
                 skip = 0,
                 skipStep = skipStep,
