@@ -3019,7 +3019,7 @@ class SportsRepository @Inject constructor(
         for ((id, v) in now.eventChannels) {
             if (before.eventChannels[id] == latest.eventChannels[id]) continue
             val ch = byKey[v.substringBeforeLast('|')] ?: continue
-            val mine = ChannelMatch(ch, 200, "Your pick", null, SportsMatcher.nameQuality(ch.name), false)
+            val mine = ChannelMatch(ch, 200, "Scelto da te", null, SportsMatcher.nameQuality(ch.name), false)
             out[id] = listOf(mine) + out[id].orEmpty().filter { it.channel.key != ch.key }
         }
         val newlyBlocked = latest.blocked - before.blocked
@@ -3554,7 +3554,7 @@ class SportsRepository @Inject constructor(
         // Show it on the game straight away (the next channel search keeps it there), and
         // search again now rather than waiting for the guide to finish loading.
         channelStore.displayChannels.value.firstOrNull { it.key == channelKey }?.let { ch ->
-            val mine = ChannelMatch(ch, 200, "Your pick", null, SportsMatcher.nameQuality(ch.name), false)
+            val mine = ChannelMatch(ch, 200, "Scelto da te", null, SportsMatcher.nameQuality(ch.name), false)
             synchronized(gameSearches) {
                 channelEdits++
                 _matches.update { prev -> prev + (ev.id to (listOf(mine) + prev[ev.id].orEmpty().filter { it.channel.key != channelKey })) }

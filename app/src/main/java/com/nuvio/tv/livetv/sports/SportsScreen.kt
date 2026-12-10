@@ -580,7 +580,7 @@ fun SportsScreen(
             else -> false
         }
     }
-    com.nuvio.tv.livetv.ui.FrameMeter("Sports")
+    com.nuvio.tv.livetv.ui.FrameMeter("Sport")
     // A finished game's replays are looked for as soon as its card is highlighted.
     DisposableEffect(viewModel) {
         val warm: (SportsEvent) -> Unit = { hubFocus.value = it.id; viewModel.repo.warmGame(it) }
@@ -642,7 +642,7 @@ fun SportsScreen(
                     videoSlot = videoSlot,
                     header = {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 2.dp)) {
-                            LiveText("‹  " + (opened?.title ?: "Sports"), color = SportsLook.Dim, size = 12.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f, fill = false))
+                            LiveText("‹  " + (opened?.title ?: "Sport"), color = SportsLook.Dim, size = 12.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f, fill = false))
                             Spacer(Modifier.width(10.dp))
                             LiveText("Classifiche", size = 22.sp, weight = FontWeight.Black)
                         }
@@ -676,7 +676,7 @@ fun SportsScreen(
                 onTable = { tableReq = TableRequest(opened.leagueId, opened.sides.map { it.team.id }.toSet()) },
                 onOpenGame = ::openGame,
                 onQuickWatch = { ev -> if (ev.state == GameState.POST) quickWatch(ev) else watchNow(ev) },
-                backLabel = fromLabel ?: "Sports",
+                backLabel = fromLabel ?: "Sport",
                 others = remember(known, opened.id, opened.startMs) {
                     val day = java.util.Calendar.getInstance().apply {
                         timeInMillis = opened.startMs
@@ -1121,9 +1121,9 @@ private fun SportsHub(
             ) {
                 items((-SportsRepository.DAYS_BACK..SportsRepository.DAYS_AHEAD).toList(), key = { it }) { offset ->
                     val label = when (offset) {
-                        -1 -> "Yesterday"
-                        0 -> "Today"
-                        1 -> "Tomorrow"
+                        -1 -> "Ieri"
+                        0 -> "Oggi"
+                        1 -> "Domani"
                         else -> dayFmt.format(Date(viewModel.repo.dayStart(offset) + 12 * 3_600_000L))
                     }
                     DisposableEffect(offset) { composedDays += offset; onDispose { composedDays -= offset } }
@@ -1569,7 +1569,7 @@ private fun GameList(
             cardRows("week_", sections.weekLong)
         }
         if (sections.finished.isNotEmpty()) {
-            item(key = "done_label") { SectionHeader(if (day < 0 || byDate) "RESULTS" else "FINISHED", count = sections.finished.size, bottom = 0.dp) }
+            item(key = "done_label") { SectionHeader(if (day < 0 || byDate) "RESULTS" else "FINITE", count = sections.finished.size, bottom = 0.dp) }
             cardRows("done_", sections.finished)
         }
         val hasContent = sections.live.isNotEmpty() || sections.upcoming.isNotEmpty() || sections.finished.isNotEmpty() || sections.weekLong.isNotEmpty()
@@ -1643,8 +1643,8 @@ private fun LeaguesPicker(
         val switchable = scope.count { it.id !in followed }
         val kept = scope.size - switchable
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            SportsAction(if (searching) "Turn these on" else "Turn all on", onClick = { onSetAll(scope, true) })
-            SportsAction(if (searching) "Turn these off" else "Turn all off", onClick = { onSetAll(scope, false) })
+            SportsAction(if (searching) "Attiva questi" else "Attiva tutti", onClick = { onSetAll(scope, true) })
+            SportsAction(if (searching) "Disattiva questi" else "Disattiva tutti", onClick = { onSetAll(scope, false) })
             if (kept > 0) LiveText("$kept you follow stay on", color = SportsLook.Dim, size = 11.sp)
         }
         Spacer(Modifier.height(8.dp))
@@ -1661,7 +1661,7 @@ private fun LeaguesPicker(
                         label = (if (isOpen) "▾   " else "▸   ") + "${sport.icon}  ${sport.label}",
                         detail = if (searching) "${list.size} found" else "$on of ${total.size} on",
                         modifier = if (gi == 0) Modifier.focusRequester(first) else Modifier,
-                        action = if (someOff) "Turn all on" else "Turn all off",
+                        action = if (someOff) "Attiva tutti" else "Disattiva tutti",
                         onAction = { onSetAll(list, someOff) },
                         onClick = { if (!searching) open = if (sport in open) open - sport else open + sport }
                     )
@@ -1673,7 +1673,7 @@ private fun LeaguesPicker(
                         SportsMenuRow(
                             label = (if (on) "✓   " else "      ") + l.name,
                             detail = when {
-                                mine -> "Following"
+                                mine -> "Seguiti"
                                 l.guideOnly -> "From your guide"
                                 else -> null
                             },
@@ -1784,7 +1784,7 @@ internal fun ScoreboardStrip(
                             .then(if (downTo != null && s == sides.last()) Modifier.focusProperties { down = downTo } else Modifier)
                             .then(if (onTeam != null) Modifier.teamSelectable { onTeam(s) } else Modifier),
                         logo = if (big) 44.dp else 30.dp, name = if (big) 19.sp else 13.sp, score = if (big) 34.sp else 22.sp,
-                        extra = listOfNotNull(s.record, if (s.home) "Home" else "Away").joinToString(" · "),
+                        extra = listOfNotNull(s.record, if (s.home) "Casa" else "Trasferta").joinToString(" · "),
                         offenseSport = sport.takeIf { ev.state == GameState.LIVE && !hideScores },
                         trailing = preGame?.get(s.team.id)?.takeIf { pre }?.let { t -> @Composable { PreGameTeamStats(t, wide) } }
                     )
@@ -1860,7 +1860,7 @@ private fun GamePage(
     onOpenGame: (SportsEvent) -> Unit,
     onQuickWatch: (SportsEvent) -> Unit,
     /** Where Back goes, shown at the top ("‹  Calendar"). */
-    backLabel: String = "Sports",
+    backLabel: String = "Sport",
     onClose: () -> Unit,
     /** The day's other games, for the row across the top (the open one too). */
     others: List<SportsEvent> = emptyList(),
@@ -2334,7 +2334,7 @@ private fun GamePage(
                     val on = follows.reminders.any { it.eventId == ev.id }
                     SportsAction(if (on) "🔔  Reminder set" else "🔔  Remind me", modifier = m, selected = on, onClick = {
                         viewModel.repo.toggleReminder(ev)
-                        LiveTvNotice.show(if (on) "Reminder cancelled" else "We'll remind you before it starts")
+                        LiveTvNotice.show(if (on) "Promemoria annullato" else "Te lo ricordiamo prima che inizi")
                     })
                 }
                 // With a reminder: switch to the game by itself just before it starts.
@@ -2367,7 +2367,7 @@ private fun GamePage(
                 item {
                     val rec = isRecording(ev)
                     SportsAction(if (rec) "Recording set" else "Record", modifier = m, selected = rec, dot = Color(0xFFE53935), onClick = {
-                        if (rec) { viewModel.cancelRecording(ev); LiveTvNotice.show("Recording cancelled") } else askRecord = true
+                        if (rec) { viewModel.cancelRecording(ev); LiveTvNotice.show("Registrazione annullata") } else askRecord = true
                     })
                 }
             }
@@ -2418,10 +2418,10 @@ private fun GamePage(
                         LiveText(
                             when {
                                 sport == Sport.TENNIS -> "MATCHES"
-                                sport == Sport.FIGHTING -> if (ev.state == GameState.PRE) "FIGHT CARD" else "RESULTS"
+                                sport == Sport.FIGHTING -> if (ev.state == GameState.PRE) "FIGHT CARD" else "RISULTATI"
                                 sport == Sport.GOLF -> if (ev.state == GameState.LIVE) "LEADERBOARD" else "FINAL LEADERBOARD"
                                 ev.state == GameState.LIVE -> "RUNNING ORDER"
-                                else -> "RESULTS"
+                                else -> "RISULTATI"
                             },
                             color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black
                         )
@@ -2950,7 +2950,7 @@ private fun FixChannelDialog(ev: SportsEvent, matches: List<ChannelMatch>, hideS
             items(matches.filter { it.channel.sourceId != SportsAddonSource.SOURCE_ID }, key = { it.channel.key }) { m ->
                 ChannelLine(
                     channel = m.channel,
-                    detail = "Not this channel",
+                    detail = "Non questo canale",
                     onClick = {
                         viewModel.repo.blockChannel(ev, m.channel.key)
                         LiveTvNotice.show("${m.channel.name} won't be used for this game")

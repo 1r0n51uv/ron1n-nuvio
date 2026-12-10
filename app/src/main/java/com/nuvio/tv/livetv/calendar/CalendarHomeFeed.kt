@@ -106,7 +106,7 @@ object CalendarHomeFeed {
         val at = e.airMs ?: e.day.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val label = if (e.airMs != null) {
             DateTimeFormatter.ofPattern("EEE HH:mm").format(Instant.ofEpochMilli(e.airMs).atZone(ZoneId.systemDefault()))
-        } else DateTimeFormatter.ofPattern("EEE MMM d").format(e.day)
+        } else DateTimeFormatter.ofPattern("EEE d MMM").format(e.day)
         return ContinueWatchingItem.NextUp(
             info = NextUpInfo(
                 contentId = e.contentId,

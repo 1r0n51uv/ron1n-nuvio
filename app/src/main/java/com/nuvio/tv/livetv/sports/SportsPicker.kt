@@ -607,7 +607,7 @@ private fun LeagueCard(
                     // restriction that was never real, and games and scores are fetched for
                     // every league regardless of this.
                     if (!inRegion) "Not on your Hub by default" else null
-                ).joinToString(" · ").ifBlank { if (league.kind == LeagueKind.EVENT) "Events" else "Teams" },
+                ).joinToString(" · ").ifBlank { if (league.kind == LeagueKind.EVENT) "Events" else "Squadre" },
                 color = SportsLook.Dim, size = 10.sp
             )
         }

@@ -79,9 +79,9 @@ internal object RugbyLive {
         }
         // No minute to be had: the half, from the time since kick-off.
         val half = when {
-            elapsedMin < 42 -> "1st half"
-            elapsedMin < 54 -> "Half-time"
-            else -> "2nd half"
+            elapsedMin < 42 -> "1° tempo"
+            elapsedMin < 54 -> "Intervallo"
+            else -> "2° tempo"
         }
         return ev.copy(status = half)
     }

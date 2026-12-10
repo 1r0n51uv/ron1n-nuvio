@@ -66,7 +66,7 @@ internal fun PreGameTeamStats(t: PreGameTeam, wide: Boolean) {
     if (t.isEmpty) return
     if (wide) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.padding(end = 10.dp)) {
-            t.place?.let { Column { PreLabel("TABLE"); LiveText(Standings.ordinal(it), color = Color.White, size = 17.sp, weight = FontWeight.Black) } }
+            t.place?.let { Column { PreLabel("CLASSIFICA"); LiveText(Standings.ordinal(it), color = Color.White, size = 17.sp, weight = FontWeight.Black) } }
             t.form?.takeIf { it.isNotEmpty() }?.let { f ->
                 Column { PreLabel("FORM"); Spacer(Modifier.height(3.dp)); Row { f.forEach { FormSquare(it, 13.dp) } } }
             }
@@ -91,9 +91,9 @@ private val monthFmt = SimpleDateFormat("MMM", Locale.getDefault())
 internal fun countdownLabel(startMs: Long, now: Long): String {
     val m = ((startMs - now) / 60_000L).toInt()
     return when {
-        m <= 0 -> "Starting"
-        m < 60 -> "in $m min"
-        m < 24 * 60 -> "in ${m / 60} h ${m % 60}"
+        m <= 0 -> "Sta per iniziare"
+        m < 60 -> "tra $m min"
+        m < 24 * 60 -> "tra ${m / 60} h ${m % 60}"
         else -> { val d = m / (24 * 60); val h = (m % (24 * 60)) / 60; "in $d day${if (d == 1) "" else "s"}" + (if (h > 0) " $h h" else "") }
     }
 }

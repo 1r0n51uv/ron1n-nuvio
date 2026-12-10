@@ -142,17 +142,14 @@ internal fun ModernSidebarBlurPanel(
                 scaleY = s
                 transformOrigin = TransformOrigin(0f, 0f)
             }
-            .clip(panelShape)
-            .then(expandedPanelBlurModifier)
-            .background(brush = panelBackgroundBrush, shape = panelShape)
-            .then(
-                if (panelBorderColor != Color.Transparent) {
-                    Modifier.border(width = NuvioStrokes.tokens.hairline, color = panelBorderColor, shape = panelShape)
-                } else {
-                    Modifier
-                }
+            // ron1n-tv: come la barra laterale classica: nero che sfuma verso destra, niente bordo
+            // né angoli arrotondati, e righe da bordo a bordo.
+            .background(
+                Brush.horizontalGradient(
+                    0f to Color.Black, 0.6f to Color.Black.copy(alpha = 0.92f), 1f to Color.Transparent
+                )
             )
-            .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs)
+            .padding(end = 60.dp, top = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs, bottom = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs)
     ) {
         if (showProfileSelector && activeProfileName.isNotEmpty()) {
             Box(
@@ -289,7 +286,7 @@ private fun SidebarNavigationItem(
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val colors = NuvioTheme.colors
-    val shape = RoundedCornerShape(NuvioRadii.tokens.full)
+    val shape = androidx.compose.ui.graphics.RectangleShape // ron1n-tv: niente pillola
     val palette = NuvioTheme.palette
     val accentColor = palette.secondary
     val backgroundColorTarget = when {
@@ -330,7 +327,7 @@ private fun SidebarNavigationItem(
     )
     val iconTint = if (selected && !isFocused) iconTintTarget else animatedIconTint
     val itemScale by animateFloatAsState(
-        targetValue = if (isFocused) 1.1f else 1f,
+        targetValue = 1f, // ron1n-tv: la riga non si ingrandisce
         animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast, easing = NuvioMotion.tokens.easings.standard),
         label = "sidebarItemScale"
     )
@@ -347,10 +344,16 @@ private fun SidebarNavigationItem(
                 isFocused = it.hasFocus
                 onFocusChanged(it.hasFocus)
             }
-            .focusProperties { canFocus = focusEnabled },
+            .focusProperties { canFocus = focusEnabled }
+            // ron1n-tv: selezione a tutta riga che sfuma a destra.
+            .background(
+                Brush.horizontalGradient(
+                    0f to backgroundColor, 0.55f to backgroundColor.copy(alpha = backgroundColor.alpha * 0.6f), 1f to Color.Transparent
+                )
+            ),
         colors = CardDefaults.colors(
-            containerColor = backgroundColor,
-            focusedContainerColor = backgroundColor,
+            containerColor = Color.Transparent,
+            focusedContainerColor = Color.Transparent,
         ),
         border = CardDefaults.border(
             border = androidx.tv.material3.Border.None,

@@ -144,7 +144,7 @@ internal fun LiveGamePanel(
         val moments = extras?.moments.orEmpty()
         val incidents = extras?.incidents.orEmpty()
         if (!settings.hideScores && (moments.isNotEmpty() || incidents.isNotEmpty() || plays.isNotEmpty()))
-            add(PanelTab(GamePanelTab.EVENTS, "Events", rows = { eventRows(moments, incidents, plays, home, away) }))
+            add(PanelTab(GamePanelTab.EVENTS, "Eventi", rows = { eventRows(moments, incidents, plays, home, away) }))
         extrasTabs.forEach { (label, panel) ->
             // The live table already is the table; Events has its own tab here.
             if (panel.key == "table" && live != null || panel.key == "events") return@forEach
@@ -249,7 +249,7 @@ internal fun LiveGamePanel(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 val shape = RoundedCornerShape(50)
                 LiveText(
-                    "Open full game page",
+                    "Apri la pagina della partita",
                     modifier = Modifier.clip(shape)
                         .background(if (zone == 2) Color.White else SportsLook.Card)
                         .border(if (zone == 2) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
@@ -362,18 +362,18 @@ private fun LiveTableView(t: LiveTable, leagueId: String) {
 @Composable
 internal fun EventsView(moments: List<GameMoment>, incidents: List<MatchIncident>, plays: List<ScoringPlay>, home: TeamInfo?, away: TeamInfo?) {
     if (moments.isNotEmpty()) {
-        EventsHeading("Newest first")
+        EventsHeading("Dal più recente")
         withExtraMoments(moments, incidents, home?.id).asReversed().forEach { m -> MomentRow(m, if (m.home == true) home else if (m.home == false) away else null) }
         return
     }
     // Hockey, basketball, baseball and the rest: what the feed reports (scores, penalties, subs…).
     if (incidents.isNotEmpty()) {
-        EventsHeading("Newest first")
+        EventsHeading("Dal più recente")
         incidents.asReversed().take(MAX_EVENT_ROWS).forEach { i -> IncidentRow(i, teamOf(i, home, away)) }
         return
     }
     // Other sports: the scoring plays (touchdowns, goals, runs…), newest first.
-    EventsHeading("Scoring, newest first")
+    EventsHeading("Marcature, dalla più recente")
     plays.asReversed().forEach { p -> PlayRow(p) }
 }
 

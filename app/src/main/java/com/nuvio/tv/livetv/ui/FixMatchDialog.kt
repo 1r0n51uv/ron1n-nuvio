@@ -108,7 +108,7 @@ internal fun FixMatchDialog(
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            listOf<Pair<String, Boolean?>>("All" to null, "Shows" to true, "Movies" to false).forEach { (label, value) ->
+            listOf<Pair<String, Boolean?>>("Tutti" to null, "Programmi" to true, "Film" to false).forEach { (label, value) ->
                 LiveFocusRow(selected = series == value, onClick = { series = value }, verticalPadding = 8.dp) { f ->
                     LiveText((if (series == value) "✓ " else "") + label, color = if (series == value && !f) NuvioTheme.colors.OnSecondary else focusedTextColor(f), size = 15.sp)
                 }

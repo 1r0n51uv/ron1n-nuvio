@@ -97,8 +97,8 @@ internal fun liveActions(
     }
     if (e.kind == CalendarKind.EPISODE) {
         add(
-            if (st.series) MenuAction("Stop recording new episodes", "Recordings already made are kept", h.series)
-            else MenuAction("Record every new episode",
+            if (st.series) MenuAction("Smetti di registrare i nuovi episodi", "Recordings already made are kept", h.series)
+            else MenuAction("Registra ogni nuovo episodio",
                 if (over) "From now on: each new one, as it shows up in your guide (not repeats)" else "Each new one, as it shows up in your guide (not repeats)", h.series)
         )
     }
@@ -121,7 +121,7 @@ internal fun liveActions(
     if (h.setChannel != null && e.kind == CalendarKind.EPISODE && !e.streaming) {
         add(
             MenuAction(
-                if (h.myChannel != null) "Change the channel for this show" else "Set the channel for this show",
+                if (h.myChannel != null) "Change the channel for this show" else "Imposta il canale per questo programma",
                 if (h.myChannel != null) "Now: ${h.myChannel} (pick \"Use the guide's channels\" to undo)"
                 else "When it isn't found in your guide, or on the wrong channel",
                 h.setChannel
@@ -150,7 +150,7 @@ internal fun whenLabel(ms: Long, now: Long, use24h: Boolean): String {
         0L -> "today $clock"
         1L -> "tomorrow $clock"
         in 2L..6L -> day.format(java.time.format.DateTimeFormatter.ofPattern("EEE")) + " " + clock
-        else -> day.format(java.time.format.DateTimeFormatter.ofPattern("EEE MMM d")) + " " + clock
+        else -> day.format(java.time.format.DateTimeFormatter.ofPattern("EEE d MMM")) + " " + clock
     }
 }
 
@@ -292,7 +292,7 @@ internal fun ChannelPicker(
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         if (isRecording(h)) LiveTag("● REC", LIVE_RED, Color.White)
                         when {
-                            h.mine -> LiveTag("YOUR CHANNEL", Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
+                            h.mine -> LiveTag("IL TUO CANALE", Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
                             h.channelKey == pickedKey -> LiveTag("YOUR CHANNEL", Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
                             i == 0 && !h.later -> LiveTag("BEST MATCH", Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
                             h.later -> LiveTag("LATER", Color.White.copy(alpha = 0.16f), focusedTextColor(focused))

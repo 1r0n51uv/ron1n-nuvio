@@ -78,7 +78,7 @@ internal object SportsRows {
                 (ev.state == GameState.PRE && ev.startMs in (now - 3 * HOUR)..(now + 8 * DAY)))
         }.sortedWith(compareBy<SportsEvent> { if (it.state == GameState.LIVE) 0 else 1 }.thenBy { it.startMs })
             .take(24)
-        if (soon.isNotEmpty()) rows += SportsRow("up", "Live & Upcoming", SportsRow.Kind.UPCOMING, events = soon)
+        if (soon.isNotEmpty()) rows += SportsRow("up", "In diretta e in arrivo", SportsRow.Kind.UPCOMING, events = soon)
 
         // Only the followed rows, for this build. The same team id in unrelated sports stays separate.
         val teamGames = if (follows.teams.isEmpty()) emptyMap()

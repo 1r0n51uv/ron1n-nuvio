@@ -595,9 +595,9 @@ class CalendarRepository @Inject constructor(
             } else ev.title
             val score = when (ev.state) {
                 com.nuvio.tv.livetv.sports.GameState.POST ->
-                    if (ss.hideScores || !ev.hasScore) "Final" else "Final · " + sides.joinToString("–") { it.score.orEmpty() }
+                    if (ss.hideScores || !ev.hasScore) "Finale" else "Finale · " + sides.joinToString("–") { it.score.orEmpty() }
                 com.nuvio.tv.livetv.sports.GameState.LIVE ->
-                    if (ss.hideScores || !ev.hasScore) "Live" else "Live · " + sides.joinToString("–") { it.score.orEmpty() } + (ev.status?.let { " · $it" } ?: "")
+                    if (ss.hideScores || !ev.hasScore) "In diretta" else "In diretta · " + sides.joinToString("–") { it.score.orEmpty() } + (ev.status?.let { " · $it" } ?: "")
                 else -> null
             }
             val end = com.nuvio.tv.livetv.sports.endEstimate(ev)
@@ -628,8 +628,8 @@ class CalendarRepository @Inject constructor(
                         eventId = ev.id,
                         league = league?.name,
                         score = when {
-                            on -> "Live"
-                            s.race && ev.state == com.nuvio.tv.livetv.sports.GameState.POST -> "Final"
+                            on -> "In diretta"
+                            s.race && ev.state == com.nuvio.tv.livetv.sports.GameState.POST -> "Finale"
                             else -> null
                         },
                         live = on
@@ -1302,7 +1302,7 @@ class CalendarRepository @Inject constructor(
         val ch = liveRepo.channels.value.firstOrNull { it.key == hit.channelKey } ?: return "That channel is no longer in your playlist"
         if (isRecording(hit)) {
             scheduler.cancel(hit.channelKey, hit.startMs)
-            return "Recording cancelled"
+            return "Registrazione annullata"
         }
         // Moving it to another channel: the same episode isn't recorded twice.
         channelsOf(entry).filter { it.channelKey != hit.channelKey && isRecording(it) }
@@ -1319,7 +1319,7 @@ class CalendarRepository @Inject constructor(
         val ch = liveRepo.channels.value.firstOrNull { it.key == g.channelKey } ?: return "That channel is no longer in your playlist"
         if (isRecording(entry)) {
             scheduler.cancel(g.channelKey, g.startMs)
-            return "Recording cancelled"
+            return "Registrazione annullata"
         }
         return scheduler.add(ch, EpgProgram(startMs = g.startMs, stopMs = g.stopMs, title = g.title))
     }
@@ -1392,7 +1392,7 @@ class CalendarRepository @Inject constructor(
         val exists = reminders.value.any { it.channelKey == hit.channelKey && it.startMs == hit.startMs }
         return if (exists) {
             prefs.removeReminder(hit.channelKey, hit.startMs)
-            "Reminder cancelled"
+            "Promemoria annullato"
         } else {
             prefs.addReminder(com.nuvio.tv.livetv.model.Reminder(hit.channelKey, hit.channelName, hit.title.ifBlank { e.title }, hit.startMs))
             "You'll be reminded when ${e.title} starts on ${hit.channelName}"
@@ -1612,7 +1612,7 @@ class CalendarRepository @Inject constructor(
             }?.let { withGuide(listOf(it), settings.value).first() }
             val status = when {
                 next != null -> null
-                data.show.status.equals("Ended", true) -> "Ended"
+                data.show.status.equals("Ended", true) -> "Finita"
                 data.show.status.equals("To Be Determined", true) -> "Waiting for news of another season"
                 data.show.status.equals("Running", true) -> "No new episodes announced yet"
                 data.show.status.equals("In Development", true) -> "In development"

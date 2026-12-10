@@ -47,7 +47,7 @@ internal object SportsStale {
         if (!isStaleLive(ev, now)) ev
         else ev.copy(
             state = GameState.POST,
-            status = "Ended",
+            status = "Finita",
             progress = null,
             situation = null,
             away = ev.away?.copy(score = null, winner = false, onOffense = false),

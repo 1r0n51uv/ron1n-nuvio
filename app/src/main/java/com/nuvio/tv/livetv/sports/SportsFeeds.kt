@@ -543,7 +543,7 @@ internal class SportsFeeds {
                     home = if (done) h.copy(winner = hs!! > aS!!) else h,
                     source = EventSource.FIXTURES,
                     endMs = start + league.minutes * 60_000L,
-                    note = if (!hasTime) "Time to be confirmed" else null
+                    note = if (!hasTime) "Orario da confermare" else null
                 )
             }
             return out
@@ -558,8 +558,8 @@ internal class SportsFeeds {
             val out = JSONObject()
                 .put(SportsMatchIncidents.SOURCE_FIELD, MatchIncidentSource.THE_SPORTS_DB.name)
                 .put(SportsMatchIncidents.MOMENTS_FIELD, g.optJSONArray("moments"))
-            val homeAbbr = ev.home?.team?.abbr ?: "HOME"
-            val awayAbbr = ev.away?.team?.abbr ?: "AWAY"
+            val homeAbbr = ev.home?.team?.abbr ?: "CASA"
+            val awayAbbr = ev.away?.team?.abbr ?: "TRASFERTA"
             var hs = 0
             var aS = 0
             val plays = JSONArray()
@@ -594,13 +594,13 @@ internal class SportsFeeds {
                     val detail = m.str("detail").orEmpty()
                     val words = "$kind $detail".lowercase(Locale.ROOT)
                     val type = when {
-                        words.contains("subst") -> "Substitution"
+                        words.contains("subst") -> "Sostituzione"
                         words.contains("red") && words.contains("card") -> "Red Card"
                         words.contains("card") -> "Yellow Card"
                         Regex("(?i)miss|disallow|saved").containsMatchIn(words) -> continue
                         words.contains("own goal") -> "Own Goal"
                         words.contains("penalty") && words.contains("goal") -> "Goal - Penalty"
-                        words.contains("goal") || words.contains("try") -> "Goal"
+                        words.contains("goal") || words.contains("try") -> "Gol"
                         else -> continue
                     }
                     val home = m.optBoolean("home")
@@ -935,7 +935,7 @@ internal class SportsFeeds {
                 ?: type?.str("shortDetail") ?: type?.str("detail")
             val status = when (state) {
                 GameState.LIVE -> short?.let { s -> CLOCK_FIRST.matchEntire(s)?.let { "${it.groupValues[2]} · ${it.groupValues[1]}" } ?: s }
-                GameState.POST -> short ?: "Final"
+                GameState.POST -> short ?: "Finale"
                 GameState.OFF -> type?.str("description") ?: "Postponed"
                 GameState.PRE -> null
             }
@@ -1907,7 +1907,7 @@ internal object OtherFeeds {
         for (g in goals) {
             val isHome = g.optString("home") == "1" || g.optString("team_id") == homeId
             if (isHome) hs++ else vs++
-            val scorer = htName(g.optJSONObject("goal_scorer")) ?: "Goal"
+            val scorer = htName(g.optJSONObject("goal_scorer")) ?: "Gol"
             val assists = listOfNotNull(htName(g.optJSONObject("assist1_player")), htName(g.optJSONObject("assist2_player")))
             val tags = listOfNotNull(
                 "PP".takeIf { g.optString("power_play") == "1" }, "SH".takeIf { g.optString("short_handed") == "1" },

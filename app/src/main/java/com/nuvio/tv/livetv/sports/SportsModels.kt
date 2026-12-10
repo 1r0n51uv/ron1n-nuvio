@@ -492,7 +492,7 @@ data class ChannelLink(
     /** null: that channel isn't in your playlists any more. */
     val channelName: String?
 ) {
-    enum class Kind(val heading: String) { NETWORK("Networks"), TEAM("Teams"), LEAGUE("Leagues and events"), GAME("Single games") }
+    enum class Kind(val heading: String) { NETWORK("Reti"), TEAM("Squadre"), LEAGUE("Campionati ed eventi"), GAME("Singole partite") }
 
     companion object {
         private val WORDS = setOf("plus", "one", "two", "news", "golf", "the", "and", "of", "sport", "sports", "main", "max", "box", "arena", "now", "play", "live")

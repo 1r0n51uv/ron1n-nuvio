@@ -21,7 +21,7 @@ internal fun SportsProbeStatusLine(result: SportsProbeResult?, now: Long, modifi
         SportsProbeStatus.QUEUED -> "Waiting"
         SportsProbeStatus.CHECKING -> "Checking…"
         SportsProbeStatus.WORKING -> if (result?.playbackVerified == true) "Playing" else "Working"
-        SportsProbeStatus.UNAVAILABLE -> "Unavailable"
+        SportsProbeStatus.UNAVAILABLE -> "Non disponibile"
         SportsProbeStatus.UNVERIFIED -> "Unverified"
         SportsProbeStatus.PROTECTED -> "Protected"
         SportsProbeStatus.DEFERRED -> "On hold".takeUnless { result.waitingForAccount }

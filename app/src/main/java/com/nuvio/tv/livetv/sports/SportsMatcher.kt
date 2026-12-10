@@ -611,7 +611,7 @@ internal class SportsMatcher(
         // ---- 4. Your own fixes: this game, then every game of a team.
         for (ev in byId.values) {
             checkpoint()
-            input.settings.eventChannels[ev.id]?.substringBeforeLast('|')?.let { add(ev.id, it, 200, "Your pick", null) }
+            input.settings.eventChannels[ev.id]?.substringBeforeLast('|')?.let { add(ev.id, it, 200, "Scelto da te", null) }
             // Your channel for the whole competition (every Formula 1 round, every PGA Tour event).
             input.settings.leagueChannels[ev.leagueId]?.let { add(ev.id, it, 140, "Your channel for ${SportsCatalog.league(ev.leagueId)?.name ?: "this competition"}", null) }
             if (input.settings.teamChannels.isNotEmpty()) for (side in ev.sides) {

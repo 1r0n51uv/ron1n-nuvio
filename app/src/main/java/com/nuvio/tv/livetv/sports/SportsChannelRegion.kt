@@ -47,7 +47,7 @@ internal object ChannelRegions {
 
     /** Every choice, for Sports settings (the game page offers only the ones its channels have). */
     val all: List<Pair<String, String>> = listOf(
-        "" to "All regions",
+        "" to "Tutte le regioni",
         ENGLISH to "English (UK, US, Ireland, Canada, Australia)",
         "UK" to "United Kingdom",
         "US" to "United States",
@@ -60,7 +60,7 @@ internal object ChannelRegions {
 
     /** The short form, for the button on the game page. */
     fun shortName(code: String): String = when (code) {
-        "" -> "All regions"
+        "" -> "Tutte le regioni"
         ENGLISH -> "English"
         "UK" -> "UK"
         "US" -> "USA"
@@ -182,7 +182,7 @@ internal fun RegionDialog(
         )
         Spacer(Modifier.height(10.dp))
         SportsMenuRow(
-            (if (current.isBlank()) "✓  " else "     ") + "All regions",
+            (if (current.isBlank()) "✓  " else "     ") + "Tutte le regioni",
             if (current.isBlank()) Modifier.focusRequester(selected) else Modifier,
             detail = count(codes.size)
         ) { onPick("") }

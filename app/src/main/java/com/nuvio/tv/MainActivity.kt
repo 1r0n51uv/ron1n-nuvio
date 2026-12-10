@@ -269,7 +269,9 @@ private const val RON_BACK_NEVER_EXITS = true
 
 /** ron1n-tv: icone della barra laterale a questa distanza dal bordo; sfumatura a destra quando è aperta. */
 private val RON_SIDEBAR_ICON_X = 18.dp
-private val RON_SIDEBAR_FADE = 70.dp
+private val RON_SIDEBAR_FADE = 130.dp
+/** ron1n-tv: cambio pagina al solo passaggio nella barra (spento: si cambia con OK). */
+private const val RON_SIDEBAR_NAV_ON_FOCUS = false
 private const val RON_SIDEBAR_FOCUS_NAV_MS = 450L
 
 data class DrawerItem(
@@ -1958,7 +1960,7 @@ private fun LegacySidebarScaffold(
                         .width(if (drawerValue == DrawerValue.Open) drawerWidth + RON_SIDEBAR_FADE else drawerWidth)
                         .background(
                             if (drawerValue == DrawerValue.Open) androidx.compose.ui.graphics.Brush.horizontalGradient(
-                                0f to Color.Black, 0.55f to Color.Black.copy(alpha = 0.9f), 1f to Color.Transparent
+                                0f to Color.Black, 0.6f to Color.Black.copy(alpha = 0.92f), 1f to Color.Transparent
                             ) else androidx.compose.ui.graphics.SolidColor(NuvioTheme.colors.Background)
                         )
                         .padding(vertical = NuvioTheme.spacing.card.outer)
@@ -2073,7 +2075,7 @@ private fun LegacySidebarScaffold(
                                     expanded = isExpanded,
                                     badge = item.badge,
                                     trailingIcon = null,
-                                    onFocused = { if (isExpanded) ronFocusNavTarget = item.route + "#" + System.nanoTime() },
+                                    onFocused = { if (RON_SIDEBAR_NAV_ON_FOCUS && isExpanded) ronFocusNavTarget = item.route + "#" + System.nanoTime() },
                                     onClick = {
                                         keyboardController?.hide()
                                         onNavigate(item.route)

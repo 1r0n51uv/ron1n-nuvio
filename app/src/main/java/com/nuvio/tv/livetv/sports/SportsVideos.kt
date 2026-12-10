@@ -38,7 +38,7 @@ internal class SportsVideos(
     private val youTube: InAppYouTubeExtractor
 ) {
     enum class Kind(val label: String) {
-        REPLAY("Replay"), CONDENSED("Condensed game"), RECAP("Recap"), HIGHLIGHTS("Highlights"), PLAY("Play")
+        REPLAY("Replica"), CONDENSED("Partita in sintesi"), RECAP("Riepilogo"), HIGHLIGHTS("Highlights"), PLAY("Play")
     }
 
     class Video(

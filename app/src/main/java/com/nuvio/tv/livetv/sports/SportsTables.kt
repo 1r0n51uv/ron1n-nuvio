@@ -577,7 +577,7 @@ private fun TeamSummary(table: Standings, row: StandingsRow, mine: Boolean, view
             val home = ev.sides.firstOrNull { it.team.id == row.id }?.home == true
             val text = when {
                 ev.state == GameState.LIVE -> "Now: " + (if (home) "v " else "@ ") + (other ?: ev.title) + (ev.status?.let { " · $it" } ?: "")
-                else -> "Next: " + (if (home) "v " else "@ ") + (other ?: ev.title) + " · " + dayWord(ev.startMs, now) + " " + startLabel(ev, use24h)
+                else -> "Prossimo: " + (if (home) "v " else "@ ") + (other ?: ev.title) + " · " + dayWord(ev.startMs, now) + " " + startLabel(ev, use24h)
             }
             Spacer(Modifier.height(2.dp))
             OneLine(text, Color(0xFFC9CCD6), 12.sp)
@@ -770,7 +770,7 @@ internal fun TeamCard(
         }
         if (games == null) LiveText("Cerco le loro partite…", color = SportsLook.Dim, size = 12.sp)
         live?.let { ev ->
-            CardHeading("NOW")
+            CardHeading("ORA")
             CardGame(ev, team, hide, now, use24h, live = true)
         }
         if (last.isNotEmpty() && !hide) {
@@ -778,7 +778,7 @@ internal fun TeamCard(
             last.forEach { ev -> CardGame(ev, team, hide, now, use24h) }
         }
         next?.let { ev ->
-            CardHeading("NEXT")
+            CardHeading("DOPO")
             CardGame(ev, team, hide, now, use24h)
         }
         if (games != null && live == null && last.isEmpty() && next == null) {
@@ -795,7 +795,7 @@ internal fun TeamCard(
                 val on = follows.reminders.any { it.eventId == next.id }
                 SportsAction(if (on) "🔔  Reminder set" else "🔔  Remind me", modifier = f(), selected = on, onClick = {
                     viewModel.repo.toggleReminder(next)
-                    LiveTvNotice.show(if (on) "Reminder cancelled" else "We'll remind you before it starts")
+                    LiveTvNotice.show(if (on) "Promemoria annullato" else "Te lo ricordiamo prima che inizi")
                 })
             }
             SportsAction(if (following) "★  Following" else "☆  Follow", modifier = f(), selected = following, onClick = { viewModel.repo.toggleTeam(team) })
@@ -820,8 +820,8 @@ private fun cardStats(t: Standings, r: StandingsRow): List<Pair<String, String>>
         else -> listOfNotNull(
             "RECORD" to (listOfNotNull(v["wins"], v["losses"], v["otLosses"] ?: v["ties"]?.takeIf { it != "0" }).joinToString("–")),
             r.streak?.let { "STREAK" to it },
-            r.home?.let { "HOME" to it },
-            r.road?.let { "AWAY" to it }
+            r.home?.let { "CASA" to it },
+            r.road?.let { "TRASFERTA" to it }
         )
     }
 }

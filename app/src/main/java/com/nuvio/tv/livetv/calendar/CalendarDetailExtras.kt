@@ -289,8 +289,8 @@ private fun GuideChip(text: String, onFocused: () -> Unit, onClick: () -> Unit, 
 private fun describe(e: CalendarEntry): String {
     val today = LocalDate.now()
     val day = when (ChronoUnit.DAYS.between(today, e.day)) {
-        0L -> "Today"
-        1L -> "Tomorrow"
+        0L -> "Oggi"
+        1L -> "Domani"
         in 2L..6L -> e.day.format(DateTimeFormatter.ofPattern("EEEE"))
         else -> e.day.format(DateTimeFormatter.ofPattern(if (e.day.year == today.year) "EEE MMM d" else "EEE MMM d, yyyy"))
     }
@@ -298,7 +298,7 @@ private fun describe(e: CalendarEntry): String {
         DateTimeFormatter.ofPattern("HH:mm").format(Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()))
     }
     val lead = when {
-        CalendarTag.SERIES_PREMIERE in e.tags -> "Series premiere"
+        CalendarTag.SERIES_PREMIERE in e.tags -> "Prima puntata della serie"
         CalendarTag.SEASON_PREMIERE in e.tags -> "Season ${e.season} premieres"
         CalendarTag.SEASON_FINALE in e.tags || CalendarTag.SERIES_FINALE in e.tags -> "Next episode (finale)"
         else -> "Next episode"

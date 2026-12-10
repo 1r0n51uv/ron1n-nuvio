@@ -433,7 +433,7 @@ internal fun StatusColumn(ev: SportsEvent, playing: Boolean, now: Long, use24h: 
         Spacer(Modifier.height(4.dp))
         val clockText = when (ev.state) {
             GameState.LIVE -> cornerStatus(ev, use24h, hideScores)
-            GameState.POST -> ev.status?.takeIf { it != "Final" && it != "FT" } ?: if (ev.hasTime) formatClock(ev.startMs, use24h) else ""
+            GameState.POST -> ev.status?.takeIf { it != "Final" && it != "Finale" && it != "FT" } ?: if (ev.hasTime) formatClock(ev.startMs, use24h) else ""
             GameState.PRE -> (if (ev.hasTime && ev.startMs - now < 6 * 3_600_000L) untilLabel(ev.startMs, now, Long.MAX_VALUE) else "").ifBlank { ev.note.orEmpty() }
             GameState.OFF -> ""
         }
@@ -1085,11 +1085,11 @@ internal fun SportsChannelRow(
                         playing -> { Spacer(Modifier.width(7.dp)); PlayingBadge(accent) }
                         // The guide line already says whether it's on: the badge only flags a guess.
                         !showMatchConfidence || (m.sure && withGuide) -> Unit
-                        m.sure -> { Spacer(Modifier.width(7.dp)); SportsBadge("SHOWING IT", accent, NuvioTheme.colors.OnSecondary) }
+                        m.sure -> { Spacer(Modifier.width(7.dp)); SportsBadge("LA TRASMETTE", accent, NuvioTheme.colors.OnSecondary) }
                         else -> {
                             Spacer(Modifier.width(7.dp))
                             LiveText(
-                                "MAYBE",
+                                "FORSE",
                                 modifier = Modifier.border(1.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(9.dp))
                                     .padding(horizontal = 7.dp, vertical = 1.dp),
                                 color = Color(0xFFC9CCD6), size = 9.sp, weight = FontWeight.Black

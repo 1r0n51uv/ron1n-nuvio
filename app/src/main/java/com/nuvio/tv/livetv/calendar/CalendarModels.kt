@@ -105,12 +105,12 @@ enum class CalendarKind { EPISODE, MOVIE,
 
 /** Tags beside an entry. */
 enum class CalendarTag(val label: String) {
-    NEW("New"),
-    SERIES_PREMIERE("Series premiere"),
-    SEASON_PREMIERE("Season premiere"),
-    SEASON_FINALE("Season finale"),
+    NEW("Nuovo"),
+    SERIES_PREMIERE("Prima puntata della serie"),
+    SEASON_PREMIERE("Prima puntata della stagione"),
+    SEASON_FINALE("Finale di stagione"),
     SERIES_FINALE("Series finale"),
-    IN_THEATERS("In theaters"),
+    IN_THEATERS("Al cinema"),
     AT_HOME("At home"),
     ON_DISC("On disc"),
     ON_TV("On TV")
@@ -333,8 +333,8 @@ object SideMenuPages {
     val DEFAULT_ORDER = listOf(HOME, DISCOVER, SEARCH, LIBRARY, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS)
 
     val NAMES = mapOf(
-        HOME to "Home", SEARCH to "Search", LIBRARY to "Library", CALENDAR to "Calendar", LIVE_TV to "Live TV",
-        SPORTS to "Sports", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
+        HOME to "Casa", SEARCH to "Search", LIBRARY to "Library", CALENDAR to "Calendario", LIVE_TV to "Live TV",
+        SPORTS to "Sport", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
         DOWNLOADS to "Downloads"
     )
 

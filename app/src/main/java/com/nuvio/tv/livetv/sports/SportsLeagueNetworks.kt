@@ -155,7 +155,7 @@ private fun tileLine(p: Pair<EpgProgram?, EpgProgram?>?, now: Long, use24h: Bool
             val day = if (today) "" else SimpleDateFormat("EEE", Locale.getDefault()).format(Date(next.startMs)) + " "
             "Next: $day${clock(next.startMs, use24h)}" to false
         }
-        else -> "No guide info" to false
+        else -> "Niente in guida" to false
     }
 }
 

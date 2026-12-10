@@ -345,7 +345,7 @@ internal fun SportsGameStrip(
                 }
             } else {
                 Column(Modifier.widthIn(max = 180.dp)) {
-                    LiveText(if (activeRow != null) "Sports · ${rowIndex + 1}/${rows.size}" else "Sports",
+                    LiveText(if (activeRow != null) "Sports · ${rowIndex + 1}/${rows.size}" else "Sport",
                         size = 9.sp, color = NuvioTheme.colors.TextSecondary)
                     LiveText(activeRow?.title ?: "Live games", size = 13.sp, weight = FontWeight.Bold)
                 }
@@ -662,10 +662,10 @@ internal fun StripGameCard(
         ?: game.channels.firstOrNull()
     val available = channel != null
     val status = when (event.state) {
-        GameState.LIVE -> if (!hideScores && event.hasScore) event.status ?: "Live" else "Live"
+        GameState.LIVE -> if (!hideScores && event.hasScore) event.status ?: "In diretta" else "In diretta"
         GameState.PRE -> upcoming ?: "Starting soon"
-        GameState.POST -> if (hideScores) "Ended" else event.status ?: "Final"
-        GameState.OFF -> event.status ?: "Unavailable"
+        GameState.POST -> if (hideScores) "Finita" else event.status ?: "Finale"
+        GameState.OFF -> event.status ?: "Non disponibile"
     }
     Column(
         modifier.then(if (cardHeight != null) Modifier.fillMaxWidth().height(cardHeight) else Modifier.width(250.dp).fillMaxHeight())

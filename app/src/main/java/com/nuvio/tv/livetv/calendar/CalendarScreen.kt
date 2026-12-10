@@ -268,8 +268,8 @@ fun CalendarScreen(
         if (!f.isAiring) mine.lastOrNull { whenOf(it) <= now }?.let { return it }
         val note = when {
             f.isAiring -> "On ${f.channelName ?: "TV"} · ${dayWord(java.time.Instant.ofEpochMilli(f.startMs).atZone(ZoneId.systemDefault()).toLocalDate(), today)} ${formatClock(f.startMs, use24h)}"
-            f.type == "movie" -> "Waiting to come out"
-            else -> "Nothing announced yet"
+            f.type == "movie" -> "In attesa dell'uscita"
+            else -> "Ancora niente di annunciato"
         }
         return CalendarEntry(
             key = "follow|" + f.id, kind = if (f.type == "movie") CalendarKind.MOVIE else CalendarKind.EPISODE,
@@ -401,7 +401,7 @@ fun CalendarScreen(
                 Spacer(Modifier.height(24.dp))
                 Row(Modifier.padding(start = 64.dp, end = 40.dp), verticalAlignment = Alignment.CenterVertically) {
                     LiveText(
-                        when (tab) { CalTab.FOLLOWING -> "Following"; CalTab.HIDDEN -> "Hidden shows"; else -> "Calendar" },
+                        when (tab) { CalTab.FOLLOWING -> "Seguiti"; CalTab.HIDDEN -> "Hidden shows"; else -> "Calendario" },
                         size = 28.sp, weight = FontWeight.ExtraBold
                     )
                     Spacer(Modifier.width(14.dp))
@@ -526,11 +526,11 @@ fun CalendarScreen(
                         pool.isEmpty() && state.problem != null && state.entries.isEmpty() -> EmptyNote(
                             text = "Controlla la connessione e riprova.",
                             headline = "Couldn't load the calendar",
-                            action = "Retry", actionFocus = firstItem, onAction = { viewModel.refresh() }
+                            action = "Riprova", actionFocus = firstItem, onAction = { viewModel.refresh() }
                         )
                         pool.isEmpty() -> {
                             val text = when {
-                                state.loading && state.entries.isEmpty() -> "Looking up your shows…"
+                                state.loading && state.entries.isEmpty() -> "Cerco i tuoi programmi…"
                                 state.showCount == 0 -> "Nothing here yet. Shows you watch, your Library and shows you ring the bell on show up here with their new episodes."
                                 kind == CalKind.ON_TV -> "None of your shows are in your Live TV guide right now. Your guide usually covers the next few days."
                                 tab == CalTab.UPCOMING -> "Nothing coming up in the next four months."
@@ -539,7 +539,7 @@ fun CalendarScreen(
                             }
                             val loadingNow = state.loading && state.entries.isEmpty()
                             if (loadingNow || tab == CalTab.RECENT) EmptyNote(text)
-                            else EmptyNote(text, action = "See what's airing today", actionFocus = firstItem, onAction = { tab = CalTab.AIRING; heroKey = null })
+                            else EmptyNote(text, action = "Guarda cosa va in onda oggi", actionFocus = firstItem, onAction = { tab = CalTab.AIRING; heroKey = null })
                         }
                         else -> DayRows(
                             entries = pool,
@@ -552,7 +552,7 @@ fun CalendarScreen(
                     CalTab.AIRING -> when {
                         airing.problem != null && airing.entries.isEmpty() -> EmptyNote(
                             text = airing.problem!!, headline = "Couldn't load today's shows",
-                            action = "Retry", actionFocus = firstItem, onAction = { viewModel.loadAiring(force = true) }
+                            action = "Riprova", actionFocus = firstItem, onAction = { viewModel.loadAiring(force = true) }
                         )
                         airing.entries.isEmpty() ->
                             if (airing.loading) EmptyNote("Getting today's shows…")
@@ -568,8 +568,8 @@ fun CalendarScreen(
                         if (following.isEmpty()) EmptyNote(
                             "Shows you're watching or keep in your Library (and your Trakt, Simkl or MDBList lists) are followed for you. " +
                                 "Ring the bell on a show's page, in Live TV or in Search (hold OK) to add one.",
-                            headline = if (state.loading) "Looking up your shows…" else "Nothing followed yet",
-                            action = "See what's airing today", actionFocus = firstItem, onAction = { tab = CalTab.AIRING; heroKey = null }
+                            headline = if (state.loading) "Cerco i tuoi programmi…" else "Ancora niente di seguito",
+                            action = "Guarda cosa va in onda oggi", actionFocus = firstItem, onAction = { tab = CalTab.AIRING; heroKey = null }
                         )
                         else FollowingGrid(
                             following = following, entries = all, now = now, use24h = use24h, firstFocus = firstItem, reset = resetKey,
@@ -651,7 +651,7 @@ fun CalendarScreen(
             val followed = isFollowed(e)
             val extra = buildList {
                 if (e.kind == CalendarKind.GAME) {
-                    add(MenuAction("Open in Sports") { close(); page(e) })
+                    add(MenuAction("Apri nello Sport") { close(); page(e) })
                     return@buildList
                 }
                 if (e.kind == CalendarKind.EPISODE && e.videoId != null && whenOf(e) <= now) {
@@ -660,18 +660,18 @@ fun CalendarScreen(
                 if ((e.contentId.startsWith("tt") || e.kind == CalendarKind.EPISODE) && hasPage(e)) {
                     add(MenuAction(
                         when {
-                            e.kind == CalendarKind.MOVIE -> "Open movie page"
+                            e.kind == CalendarKind.MOVIE -> "Apri la scheda del film"
                             e.episode != null && !fromAiringToday -> "Open show page at this episode"
                             else -> "Open show page"
                         }
                     ) { close(); page(e) })
                 }
                 if (e.kind == CalendarKind.EPISODE) {
-                    add(MenuAction(if (followed) "Turn off the bell" else "Ring the bell",
+                    add(MenuAction(if (followed) "Spegni la campanella" else "Suona la campanella",
                         if (followed) null else "Follow it: its new episodes on Home and here") { close(); viewModel.toggleFollow(e) })
                 }
                 when {
-                    airingFollow -> add(MenuAction("Take it off your Calendar") { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
+                    airingFollow -> add(MenuAction("Toglilo dal Calendario") { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
                     // Airing Today lists every show on today: nothing there is yours to take off.
                     fromAiringToday -> Unit
                     e.kind == CalendarKind.MOVIE && followed -> add(MenuAction("Turn off the bell") { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
@@ -712,13 +712,13 @@ fun CalendarScreen(
                             CalendarReason.LIBRARY in left -> "it's in your Library"
                             else -> "it's on your lists"
                         }
-                        add(MenuAction(if (f.isAiring) "Take it off your Calendar" else "Turn off the bell",
+                        add(MenuAction(if (f.isAiring) "Toglilo dal Calendario" else "Spegni la campanella",
                             if (stays) "It stays on your Calendar: $because" else null) {
                             close(); viewModel.toggleFollow(f); if (!stays) focusAfterRemoving(n)
                         })
                     } else {
-                        add(MenuAction("Ring the bell", "Its new episodes on Home too") { close(); viewModel.toggleFollow(f) })
-                        add(MenuAction("Take it off your Calendar", "It comes back from Hidden") {
+                        add(MenuAction("Suona la campanella", "Its new episodes on Home too") { close(); viewModel.toggleFollow(f) })
+                        add(MenuAction("Toglilo dal Calendario", "It comes back from Hidden") {
                             close(); viewModel.hide(f); focusAfterRemoving(n)
                         })
                     }
@@ -843,7 +843,7 @@ private fun Hero(
     ) {
         if (e == null) {
             LiveText("Calendario", size = 30.sp, weight = FontWeight.ExtraBold)
-            LiveText(if (loading) "Looking up your shows…" else "Nothing to show here yet", size = 15.sp, color = NuvioTheme.colors.TextSecondary)
+            LiveText(if (loading) "Cerco i tuoi programmi…" else "Ancora niente da mostrare", size = 15.sp, color = NuvioTheme.colors.TextSecondary)
             return@Column
         }
         val today = LocalDate.now()
@@ -1360,7 +1360,7 @@ private fun WeekView(
             )
             Spacer(Modifier.width(10.dp))
             LiveText(
-                when (start) { thisWeek -> "This week"; thisWeek.plusWeeks(1) -> "Next week"; thisWeek.minusWeeks(1) -> "Last week"; else -> "" },
+                when (start) { thisWeek -> "Questa settimana"; thisWeek.plusWeeks(1) -> "Next week"; thisWeek.minusWeeks(1) -> "Last week"; else -> "" },
                 size = 13.sp, color = NuvioTheme.colors.TextSecondary
             )
             Spacer(Modifier.weight(1f))
@@ -1369,7 +1369,7 @@ private fun WeekView(
             if (start != thisWeek) {
                 // This button goes away once you're on this week: the highlight moves to ‹ Week
                 // first instead of being lost.
-                Pill("This week", false) { runCatching { prevWeekFocus.requestFocus() }; start = thisWeek }
+                Pill("Questa settimana", false) { runCatching { prevWeekFocus.requestFocus() }; start = thisWeek }
                 Spacer(Modifier.width(6.dp))
             }
             Pill("Week ›", false) { start = start.plusWeeks(1) }
@@ -1617,7 +1617,7 @@ private fun MonthView(
                 )
                 Pill("›", false) { showMonth(shown.plusMonths(1), null) }
                 Spacer(Modifier.weight(1f))
-                Pill("Today", false) { showMonth(YearMonth.now(), today) }
+                Pill("Oggi", false) { showMonth(YearMonth.now(), today) }
             }
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(CELL_GAP)) {
@@ -2050,8 +2050,8 @@ private fun FollowingGrid(
             val caption = when {
                 f.isAiring -> "On ${f.channelName ?: "TV"} · ${dayWord(java.time.Instant.ofEpochMilli(f.startMs).atZone(ZoneId.systemDefault()).toLocalDate(), today)} ${formatClock(f.startMs, use24h)}"
                 next != null -> "Next: ${dayWord(next.day, today)}" + (next.episodeCode?.let { " · $it" } ?: "")
-                f.type == "movie" -> "Waiting to come out"
-                else -> "Nothing announced yet"
+                f.type == "movie" -> "In attesa dell'uscita"
+                else -> "Ancora niente di annunciato"
             }
             PosterCard(
                 // A bell, or why it's followed for you ("WATCHING", "LIBRARY", "YOUR LISTS").
@@ -2255,10 +2255,10 @@ private fun cardTime(e: CalendarEntry, use24h: Boolean): String {
     val airMs = e.airMs
     return when {
         e.kind == CalendarKind.MOVIE && CalendarTag.ON_TV in e.tags && airMs != null -> formatClock(airMs, use24h)
-        e.kind == CalendarKind.MOVIE -> if (CalendarTag.IN_THEATERS in e.tags) "In theaters" else if (CalendarTag.ON_DISC in e.tags) "On disc" else "At home"
+        e.kind == CalendarKind.MOVIE -> if (CalendarTag.IN_THEATERS in e.tags) "Al cinema" else if (CalendarTag.ON_DISC in e.tags) "On disc" else "At home"
         airMs != null && !e.streaming -> formatClock(airMs, use24h)
         e.streaming -> "Streaming"
-        else -> "All day"
+        else -> "Tutto il giorno"
     }
 }
 
@@ -2267,21 +2267,21 @@ private fun soonText(e: CalendarEntry, now: Long, today: LocalDate): String {
     val at = whenOf(e)
     val days = ChronoUnit.DAYS.between(today, e.day)
     return when {
-        at <= now && days == 0L -> "Today"
-        at <= now -> if (days == -1L) "Yesterday" else "${-days} days ago"
-        days == 0L && e.airMs != null -> ((at - now) / 3_600_000L).let { h -> if (h < 1) "In ${((at - now) / 60_000L).coerceAtLeast(1)} min" else "In $h h" }
-        days == 0L -> "Today"
-        days == 1L -> "Tomorrow"
-        else -> "In $days days"
+        at <= now && days == 0L -> "Oggi"
+        at <= now -> if (days == -1L) "Ieri" else "${-days} giorni fa"
+        days == 0L && e.airMs != null -> ((at - now) / 3_600_000L).let { h -> if (h < 1) "Tra ${((at - now) / 60_000L).coerceAtLeast(1)} min" else "Tra $h h" }
+        days == 0L -> "Oggi"
+        days == 1L -> "Domani"
+        else -> "Tra $days giorni"
     }
 }
 
 private fun dayWord(day: LocalDate, today: LocalDate): String = when (ChronoUnit.DAYS.between(today, day)) {
-    0L -> "Today"
-    1L -> "Tomorrow"
-    -1L -> "Yesterday"
+    0L -> "Oggi"
+    1L -> "Domani"
+    -1L -> "Ieri"
     in 2L..6L -> day.format(DateTimeFormatter.ofPattern("EEEE"))
-    else -> day.format(DateTimeFormatter.ofPattern("EEE MMM d"))
+    else -> day.format(DateTimeFormatter.ofPattern("EEE d MMM"))
 }
 
 /** Whether it has a show or movie page to open (shows TVmaze alone knows, like many news shows, don't). */

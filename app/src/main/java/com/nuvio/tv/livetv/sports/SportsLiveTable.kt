@@ -128,7 +128,7 @@ internal object SportsLiveTable {
                 zone = group.rows.firstOrNull { it.pos == i + 1 }?.zone
             )
         }
-        val title = group.name.ifBlank { SportsCatalog.league(watching.leagueId)?.name ?: "Table" }
+        val title = group.name.ifBlank { SportsCatalog.league(watching.leagueId)?.name ?: "Classifica" }
         return LiveTable(title, rows, counted)
     }
 }

@@ -132,7 +132,7 @@ internal fun gameExtrasTabs(
 
     val form = if (x.form.isNotEmpty() || x.meetings.isNotEmpty())
         (if (x.meetings.isNotEmpty()) "Head to Head" else "Form") to ExtrasPanel("form") { FormPanel(x) } else null
-    val table = if (x.table.isNotEmpty()) "Table" to ExtrasPanel("table") { TablePanel(x, opens = true) } else null
+    val table = if (x.table.isNotEmpty()) "Classifica" to ExtrasPanel("table") { TablePanel(x, opens = true) } else null
     if (ev.state == GameState.PRE) {
         return listOfNotNull(form, table, info)
     }
@@ -140,7 +140,7 @@ internal fun gameExtrasTabs(
     if (x.stats.isNotEmpty()) out += "Stats" to ExtrasPanel("stats") { StatsPanel(x, sides, awayColor, homeColor) }
     // Cards, substitutions, injuries, tactical changes (and every sport's reported events).
     if (!settings.hideScores && (x.moments.isNotEmpty() || x.incidents.isNotEmpty()))
-        out += "Events" to ExtrasPanel("events") { EventsView(x.moments, x.incidents, emptyList(), ev.home?.team, ev.away?.team) }
+        out += "Eventi" to ExtrasPanel("events") { EventsView(x.moments, x.incidents, emptyList(), ev.home?.team, ev.away?.team) }
     if (x.lineups.isNotEmpty()) out += "Line-ups" to ExtrasPanel("lineups") { LineupsPanel(x) }
     if (x.performers.isNotEmpty()) out += "Top Players" to ExtrasPanel("leaders") { TopPlayersPanel(x, ev, sides, awayColor, homeColor, viewModel, scrollsItself = !inPanel) }
     listOfNotNull(table).forEach { out += it }
@@ -243,7 +243,7 @@ private fun InfoPanel(ev: SportsEvent, x: GameExtras, us: Boolean, showOdds: Boo
     }
     if (showOdds && x.hasOdds) {
         Spacer(Modifier.height(8.dp))
-        PanelTitle("WIN PROBABILITY")
+        PanelTitle("PROBABILITÀ DI VITTORIA")
         ChanceBar(ev, x, awayColor, homeColor)
     }
 }
@@ -253,8 +253,8 @@ private fun InfoPanel(ev: SportsEvent, x: GameExtras, us: Boolean, showOdds: Boo
 private fun ChanceBar(ev: SportsEvent, x: GameExtras, awayColor: Color, homeColor: Color) {
     val homeFirst = (SportsCatalog.league(ev.leagueId)?.sport ?: Sport.OTHER).homeFirst
     val parts = buildList {
-        val h = Triple(x.homeWin ?: 0.0, homeColor, ev.home?.team?.abbr ?: "HOME")
-        val a = Triple(x.awayWin ?: 0.0, awayColor, ev.away?.team?.abbr ?: "AWAY")
+        val h = Triple(x.homeWin ?: 0.0, homeColor, ev.home?.team?.abbr ?: "CASA")
+        val a = Triple(x.awayWin ?: 0.0, awayColor, ev.away?.team?.abbr ?: "TRASFERTA")
         val d = x.draw?.let { Triple(it, Color(0xFF5A5F6E), "DRAW") }
         if (homeFirst) { add(h); d?.let { add(it) }; add(a) } else { add(a); d?.let { add(it) }; add(h) }
     }.filter { it.first > 0.5 }
@@ -274,7 +274,7 @@ private fun ChanceBar(ev: SportsEvent, x: GameExtras, awayColor: Color, homeColo
 @Composable
 private fun TablePanel(x: GameExtras, opens: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        LiveText((x.tableTitle ?: "TABLE").uppercase(Locale.ROOT), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f))
+        LiveText((x.tableTitle ?: "CLASSIFICA").uppercase(Locale.ROOT), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f))
         if (opens) LiveText("OK · CLASSIFICA COMPLETA ›", color = NuvioTheme.colors.Secondary, size = 9.sp, weight = FontWeight.Black)
     }
     Spacer(Modifier.height(5.dp))
@@ -348,7 +348,7 @@ private fun LineupsPanel(x: GameExtras) {
 
 @Composable
 private fun ChancePanel(ev: SportsEvent, x: GameExtras, awayColor: Color, homeColor: Color) {
-    PanelTitle("WIN PROBABILITY")
+    PanelTitle("PROBABILITÀ DI VITTORIA")
     val home = x.homeWin
     val away = x.awayWin
     if (home != null && away != null) {

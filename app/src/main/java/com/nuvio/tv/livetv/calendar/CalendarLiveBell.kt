@@ -69,7 +69,7 @@ fun rememberLiveBell(program: EpgProgram?, channel: LiveChannel?): LiveBell? {
         movie && on -> "Take this movie off your Calendar"
         movie -> "Ring the bell: put this movie on your Calendar"
         on -> "Turn off the bell for this show"
-        else -> "Ring the bell: follow this show"
+        else -> "Suona la campanella: segui questo programma"
     }
     return LiveBell(on = on, label = label, value = if (on) "On" else "Off", isMovie = movie) {
         scope.launch { LiveTvNotice.show(repo.toggleLiveBell(title, program, channel)) }

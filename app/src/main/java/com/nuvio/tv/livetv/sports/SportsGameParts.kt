@@ -90,7 +90,7 @@ internal fun guideLine(ev: SportsEvent, m: ChannelMatch, onNow: EpgProgram?, now
             if (ev.state == GameState.LIVE) GuideKind.OTHER else GuideKind.UNKNOWN,
             "Not in this channel's guide", "On now: $nowTitle"
         )
-        else -> GuideLine(GuideKind.UNKNOWN, "No guide info", null)
+        else -> GuideLine(GuideKind.UNKNOWN, "Niente in guida", null)
     }
 }
 

@@ -262,7 +262,7 @@ class SportsAddonSource @Inject constructor(
         if (ev.hasTime && System.currentTimeMillis() - ev.startMs > 36 * 3_600_000L) VOD_TTL_OLD else VOD_TTL
 
     /** What a replay stream is, in the order they're listed. */
-    private enum class VodKind(val label: String) { FULL("Full game"), REPLAY("Replay"), CONDENSED("Condensed"), HIGHLIGHTS("Highlights") }
+    private enum class VodKind(val label: String) { FULL("Partita intera"), REPLAY("Replica"), CONDENSED("Sintesi"), HIGHLIGHTS("Highlights") }
 
     /** The stream's own words win ("Condensed Game" in a replays list); else the list it came from. */
     private fun vodKind(info: String, listKind: VodKind): VodKind = when {
