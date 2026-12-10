@@ -53,7 +53,7 @@ internal fun rememberHeroStatusBadgeText(status: String?, isSeries: Boolean, rel
             "current" -> strCurrent.uppercase()
             "cancelled", "canceled" -> strCancelled.uppercase()
             // ron1n-tv: al posto di "Uscito" la data di uscita.
-            "released" -> (ronReleaseDateText(released) ?: strReleased).uppercase()
+            "released" -> ronReleaseDateText(released)?.uppercase() // ron1n-tv: senza data niente etichetta
             "planned" -> strPlanned.uppercase()
             "rumored" -> strRumored.uppercase()
             "in production" -> strInProduction.uppercase()

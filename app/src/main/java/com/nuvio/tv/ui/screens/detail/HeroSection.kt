@@ -749,7 +749,7 @@ private fun MetaInfoRow(
             "continuing", "returning series" -> strStatusContinuing.uppercase()
             "current" -> strStatusCurrent.uppercase()
             "cancelled", "canceled" -> strStatusCancelled.uppercase()
-            "released" -> (com.nuvio.tv.ui.components.ronReleaseDateText(meta.released) ?: strStatusReleased).uppercase() // ron1n-tv
+            "released" -> com.nuvio.tv.ui.components.ronReleaseDateText(meta.released)?.uppercase() // ron1n-tv: senza data niente etichetta
             "planned" -> strStatusPlanned.uppercase()
             "rumored" -> strStatusRumored.uppercase()
             "in production" -> strStatusInProduction.uppercase()

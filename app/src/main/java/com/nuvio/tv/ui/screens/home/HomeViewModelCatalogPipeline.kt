@@ -322,7 +322,7 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
         fun displayTitle(addon: Addon, catalog: CatalogDescriptor): String {
             val key = catalogKey(addonId = addon.id, type = catalog.apiType, catalogId = catalog.id)
             val custom = titlesSnapshot[key]
-            val baseName = if (!custom.isNullOrBlank()) custom else catalog.name
+            val baseName = if (!custom.isNullOrBlank()) custom else com.nuvio.tv.RonCatalogNames.it(catalog.name) // ron1n-tv
             val catalogName = baseName.replaceFirstChar { it.uppercase() }
             if (!showTypeSuffix) return catalogName
             val typeLabel = when (catalog.apiType.lowercase()) {
