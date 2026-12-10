@@ -88,6 +88,8 @@ data class HomeLiveRow(
         const val KEY_PREFIX = "livetv_"
         const val KIND_CHANNELS = "channels"
         const val KIND_SPORTS = "sports"
+        /** ron1n-tv: Sports: solo le partite delle squadre che segui. */
+        const val SPORTS_MINE = "mine"
         const val KIND_VOD = "ondemand"
         /** What this profile has downloaded (movies, and a folder per show). */
         const val KIND_DOWNLOADS = "downloads"
@@ -378,6 +380,7 @@ class HomeLiveRows @Inject constructor(
                 .firstOrNull { it.name == source.removePrefix("sport:") }
                 ?.let { ctx.getString(R.string.home_rows_sports_one_title, it.label) }
                 ?: ctx.getString(R.string.home_rows_sports_title)
+            source == HomeLiveRow.SPORTS_MINE -> "Partite delle tue squadre"
             source.startsWith("league:") -> com.nuvio.tv.livetv.sports.SportsCatalog.league(source.removePrefix("league:"))
                 ?.let { ctx.getString(R.string.home_rows_sports_one_title, it.name) }
                 ?: ctx.getString(R.string.home_rows_sports_title)

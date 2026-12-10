@@ -57,6 +57,19 @@ class RonItalianCatalogs @Inject constructor(
                 prefs.edit().putBoolean(FAV_CHANNELS_KEY, true).apply()
             }
         }
+        // Riga delle partite delle squadre che segui (questa settimana), una volta sola.
+        if (!prefs.getBoolean(MY_GAMES_KEY, false)) scope.launch {
+            runCatching {
+                delay(3_000) // dopo la riga dei canali preferiti: così sta sopra
+                val rows = homeLiveRows.get()
+                val has = rows.rows.first().any {
+                    it.kind == com.nuvio.tv.livetv.home.HomeLiveRow.KIND_SPORTS &&
+                        it.source == com.nuvio.tv.livetv.home.HomeLiveRow.SPORTS_MINE
+                }
+                if (!has) rows.add(com.nuvio.tv.livetv.home.HomeLiveRow.sports(com.nuvio.tv.livetv.home.HomeLiveRow.SPORTS_MINE))
+                prefs.edit().putBoolean(MY_GAMES_KEY, true).apply()
+            }
+        }
         // Riga "In arrivo" separata in Home, una volta sola.
         if (!prefs.getBoolean(UPCOMING_KEY, false)) scope.launch {
             runCatching {
@@ -109,6 +122,7 @@ class RonItalianCatalogs @Inject constructor(
         const val PLAYBACK_KEY = "series_playback_v1"
         const val UPCOMING_KEY = "upcoming_row_v1"
         const val FAV_CHANNELS_KEY = "fav_channels_row_v1"
+        const val MY_GAMES_KEY = "my_games_row_v1"
         /** Addon TMDB (ElfHosted) in it-IT; la configurazione è compressa con lz-string nell'URL. */
         const val TMDB_IT_BASE = "https://tmdb.elfhosted.com/N4IgNghgdg5grhGBTEAuEBLALgWgJIAqIANCAMYRYRgD2MAzmgNqgYAmaIWAtmwEYA6LACckUNhlgkuATwAOKdNxoA3DClL0AFjQDueKAAka3RSLhIAvsVYd0PfkNHjJMaVnmKQ9JMPWNNHX0jEzNhC2tbTgdBLBo5d09OZTUNbyCDY1M0cysbTDsuXlj4xIVOHz8kAPS9TNCc8Lyo+2KBSCxqrDKvFPVpbTqQ7NRcyILoto6unorffwGM4bCIgF1NJAhhMi0AUSgIPjAkQtyQSyA"
         const val TMDB_IT_URL = "$TMDB_IT_BASE/manifest.json"

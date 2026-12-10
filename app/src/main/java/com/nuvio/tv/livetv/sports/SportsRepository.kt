@@ -117,6 +117,7 @@ class SportsRepository @Inject constructor(
     private val savedFollows = prefs.sportsMineJson.map { SportsFollows.fromJson(it) }
         .shareIn(scope, SharingStarted.Eagerly, replay = 1)
     val follows: StateFlow<SportsFollows> = savedFollows.stateIn(scope, SharingStarted.Eagerly, SportsFollows())
+        .also { flow -> scope.launch { flow.collect { ronFollows = it } } }
 
     /**
      * League Networks: the channels whose names say they're a league's own channel (NFL Network,
@@ -3701,6 +3702,8 @@ class SportsRepository @Inject constructor(
     private fun safe(id: String) = id.replace(Regex("[^a-zA-Z0-9]+"), "_")
 
     companion object {
+        /** ron1n-tv: le squadre che segui, per la riga della Home. */
+        @Volatile var ronFollows: SportsFollows = SportsFollows()
         private const val TAG = "Sports"
         /** A game card must keep the highlight this long before its replays are looked for. */
         private const val WARM_DELAY_MS = 600L

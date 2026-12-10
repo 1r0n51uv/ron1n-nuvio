@@ -615,6 +615,7 @@ internal fun homeRowGames(all: List<SportsWatchGame>, row: HomeLiveRow): List<Sp
         .filter { it.channels.isNotEmpty() }
         .filter { g ->
             when {
+                source == HomeLiveRow.SPORTS_MINE -> ronMine(g.event)
                 source.startsWith("league:") -> g.event.leagueId == source.removePrefix("league:")
                 source.startsWith("sport:") -> SportsCatalog.league(g.event.leagueId)?.sport?.name == source.removePrefix("sport:")
                 else -> true
@@ -643,6 +644,7 @@ internal fun homeRowFallbackEvents(
         .filter { it.leagueId !in settings.hiddenLeagues }
         .filter { ev ->
             when {
+                source == HomeLiveRow.SPORTS_MINE -> ronMine(ev)
                 source.startsWith("league:") -> ev.leagueId == source.removePrefix("league:")
                 source.startsWith("sport:") -> SportsCatalog.league(ev.leagueId)?.sport?.name == source.removePrefix("sport:")
                 else -> true
@@ -777,4 +779,10 @@ private fun TallGameCard(
             if (ev.state == GameState.LIVE) GameProgress(progressOf(ev, now))
         }
     }
+}
+
+/** ron1n-tv: una partita di una delle squadre che segui. */
+private fun ronMine(ev: com.nuvio.tv.livetv.sports.SportsEvent): Boolean {
+    val f = com.nuvio.tv.livetv.sports.SportsRepository.ronFollows
+    return f.followsTeam(ev.leagueId, ev.home?.team?.id) || f.followsTeam(ev.leagueId, ev.away?.team?.id)
 }
