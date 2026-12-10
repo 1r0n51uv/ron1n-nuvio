@@ -150,6 +150,9 @@ sealed class Screen(val route: String) {
     }
     data object Search : Screen("search")
     data object Discover : Screen("discover")
+    // ron1n-tv: le pagine Film e Serie della barra (Discover di Nuvio fissato su un tipo).
+    data object Films : Screen("ron_films")
+    data object SeriesPage : Screen("ron_series")
     data object Library : Screen("library")
     data object PlaylistDownloads : Screen("playlist_downloads") {
         const val CONTENT_TYPE = "playlist_download"

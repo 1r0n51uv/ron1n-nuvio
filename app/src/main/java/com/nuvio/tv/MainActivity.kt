@@ -261,6 +261,9 @@ private const val SIDEBAR_FOCUS_RECOVERY_ATTEMPTS = 15
 
 private const val MAX_SUPPORTED_FONT_SCALE = 1.15f
 
+/** ron1n-tv: la nostra barra in alto invece del menu laterale di Nuvio. */
+private const val RON_TOP_BAR = true
+
 data class DrawerItem(
     val route: String,
     val label: String,
@@ -1307,6 +1310,10 @@ open class MainActivity : ComponentActivity(), com.nuvio.tv.remote.RemoteInputOw
                     val rootRoutes = remember(discoverLocation, liveTvInSidebar, onDemandInSidebar, recordingsFromGuide) {
                         buildSet {
                             add(Screen.Home.route)
+                            // ron1n-tv: le pagine della nostra barra.
+                            add(Screen.Films.route)
+                            add(Screen.SeriesPage.route)
+                            add(Screen.LiveTv.route)
                             if (!recordingsFromGuide) add(Screen.Recordings.route)
                             if (liveTvInSidebar) add(Screen.LiveTv.route)
                             // Live TV fork: On Demand is always a menu page (Back opens the menu
@@ -1334,7 +1341,7 @@ open class MainActivity : ComponentActivity(), com.nuvio.tv.remote.RemoteInputOw
                     val strNavDownloads = stringResource(R.string.iptv_od_downloads)
                     // Live TV fork: Home first and Settings at the bottom; the pages between in the
                     // order set in Settings → Menu & Features, with a thin line above Live TV's own pages.
-                    val drawerItems = remember(
+                    val nuvioDrawerItems = remember(
                         strNavHome,
                         strNavDiscover,
                         strNavSearch,
@@ -1392,6 +1399,8 @@ open class MainActivity : ComponentActivity(), com.nuvio.tv.remote.RemoteInputOw
                             )
                         }
                     }
+                    // ron1n-tv: la nostra barra in alto prende il posto del menu di Nuvio.
+                    val drawerItems = remember(recordingNow) { ronTopBarItems(recordingNow) }
                     // Live TV fork: Recordings belongs to Live TV in the menu.
                     val menuRoute = if (currentRoute == Screen.Recordings.route && (recordingsFromGuide || !recordingsInSidebar)) Screen.LiveTv.route else currentRoute
                     val selectedDrawerRoute = drawerItems.firstOrNull { item ->
@@ -1460,7 +1469,19 @@ open class MainActivity : ComponentActivity(), com.nuvio.tv.remote.RemoteInputOw
                                 LocalNavViewModelStoreOwner provides navViewModelStoreOwner,
                                 com.nuvio.tv.livetv.ui.LocalSideMenuFit provides liveTvSettingsNow.sideMenuFit
                             ) {
-                                if (modernSidebarEnabled) {
+                                if (RON_TOP_BAR) {
+                                    RonTopBarScaffold(
+                                        longPressBackHeld = longPressBackHeld,
+                                        navController = navController,
+                                        startDestination = startDestination,
+                                        currentRoute = currentRoute,
+                                        rootRoutes = rootRoutes,
+                                        items = drawerItems,
+                                        selectedRoute = selectedDrawerRoute,
+                                        onNavigate = { optimisticRoute = it },
+                                        onExitApp = handleExitApp
+                                    )
+                                } else if (modernSidebarEnabled) {
                                     ModernSidebarScaffold(
                                         longPressBackHeld = longPressBackHeld,
                                         navController = navController,
@@ -2919,7 +2940,7 @@ private fun CollapsedSidebarPill(
     }
 }
 
-private fun navigateToDrawerRoute(
+internal fun navigateToDrawerRoute(
     navController: NavHostController,
     currentRoute: String?,
     targetRoute: String

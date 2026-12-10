@@ -126,6 +126,9 @@ private enum class IntegrationSettingsSection {
     AnimeSkip
 }
 
+/** ron1n-tv: debrid e Usenet integrato si nascondono (deciso nel grill). */
+private const val RON_SHOW_DEBRID_USENET = false
+
 internal enum class SettingsSectionDestination {
     Inline,
     External
@@ -1289,7 +1292,7 @@ private fun IntegrationSettingsContent(
     }
     val hubEntryTargetSection = hubReturnSection.takeIf {
         it != IntegrationSettingsSection.Hub
-    } ?: IntegrationSettingsSection.Debrid
+    } ?: IntegrationSettingsSection.Tmdb // ron1n-tv: debrid e Usenet nascosti
 
     LaunchedEffect(selectedSection, autoFocusEnabled) {
         if (!autoFocusEnabled) return@LaunchedEffect
@@ -1326,7 +1329,7 @@ private fun IntegrationSettingsContent(
                             state = integrationHubState,
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            item(key = "integration_hub_debrid") {
+                            if (RON_SHOW_DEBRID_USENET) item(key = "integration_hub_debrid") {
                                 SettingsActionRow(
                                     title = stringResource(R.string.debrid_title),
                                     subtitle = stringResource(R.string.settings_debrid_subtitle),
@@ -1339,7 +1342,7 @@ private fun IntegrationSettingsContent(
                                     }
                                 )
                             }
-                            item(key = "integration_hub_usenet") {
+                            if (RON_SHOW_DEBRID_USENET) item(key = "integration_hub_usenet") {
                                 SettingsActionRow(
                                     title = stringResource(R.string.usenet_title),
                                     subtitle = stringResource(R.string.settings_usenet_subtitle),

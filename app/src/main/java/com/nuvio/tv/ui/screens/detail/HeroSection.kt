@@ -293,7 +293,8 @@ fun HeroContentSection(
                             )
                         }
 
-                        ActionIconButton(
+                        // ron1n-tv: niente libreria (deciso nel grill): il pulsante si nasconde.
+                        if (false) ActionIconButton(
                             icon = if (isInLibrary) Icons.Default.Check else null,
                             painter = if (!isInLibrary) {
                                 libraryAddPainter

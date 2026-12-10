@@ -1614,6 +1614,27 @@ private fun PlaybackNavHost(
             )
         }
 
+        // ron1n-tv: Film e Serie dalla barra in alto.
+        listOf(Screen.Films.route to "movie", Screen.SeriesPage.route to "series").forEach { (route, type) ->
+            rootComposable(route) {
+                DiscoverScreen(
+                    showBuiltInHeader = !hideBuiltInHeaders,
+                    fixedType = type,
+                    onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
+                        val heroBackdrop = HeroBackdropState.consumeAndClear()
+                        navController.navigate(
+                            Screen.Detail.createRoute(
+                                itemId = itemId,
+                                itemType = itemType,
+                                addonBaseUrl = addonBaseUrl,
+                                heroBackdropUrl = heroBackdrop
+                            )
+                        )
+                    }
+                )
+            }
+        }
+
         composable(Screen.PlaylistDownloads.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(
                 onLeave = { navController.popBackStack() }

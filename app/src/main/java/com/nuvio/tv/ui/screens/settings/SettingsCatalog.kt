@@ -45,7 +45,10 @@ internal fun visibleSettingsCategories(
         SettingsCategory.ACCOUNT -> isPrimaryProfile
         // Manage Profiles lives on Profiles & Sync now.
         SettingsCategory.PROFILES -> false
-        SettingsCategory.WATCH_PARTY -> isWatchPartyAvailable
+        // ron1n-tv: niente watch party, Trakt/Simkl (Tracciamento) e menu laterale (c'è la nostra barra).
+        SettingsCategory.WATCH_PARTY -> false && isWatchPartyAvailable
+        SettingsCategory.TRACKING -> false
+        SettingsCategory.SIDE_MENU -> false
         SettingsCategory.DEBUG -> isDebugBuild && !isEssentialMode
         SettingsCategory.EXPERIENCE -> false
         else -> true

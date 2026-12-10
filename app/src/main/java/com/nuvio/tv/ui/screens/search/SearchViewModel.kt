@@ -125,7 +125,9 @@ class SearchViewModel @Inject constructor(
                 .collect { ids -> _watchedMovieIds.value = ids }
         }
         viewModelScope.launch {
-            layoutPreferenceDataStore.discoverLocation.distinctUntilChanged().collectLatest { location ->
+            layoutPreferenceDataStore.discoverLocation.distinctUntilChanged().collectLatest { stored ->
+                // ron1n-tv: le pagine Film/Serie restano attive anche con Discover spento.
+                val location = if (pinnedDiscoverType != null && stored == DiscoverLocation.OFF) DiscoverLocation.IN_SIDEBAR else stored
                 _uiState.update { it.copy(discoverLocation = location) }
                 if (location == DiscoverLocation.OFF) {
                     discoverJob?.cancel()
@@ -219,6 +221,21 @@ class SearchViewModel @Inject constructor(
             catalogRowsUpdateJob?.cancel()
             resetCatalogAccumulator()
             _uiState.update { it.copy(isSearching = false, error = null, catalogRows = emptyList(), suggestions = emptyList()) }
+        }
+    }
+
+    /** ron1n-tv: pagina Film o Serie della barra; Discover fissato su [type]. */
+    @Volatile private var pinnedDiscoverType: String? = null
+
+    fun pinDiscoverType(type: String) {
+        pinnedDiscoverType = type
+        if (_uiState.value.discoverLocation == DiscoverLocation.OFF) {
+            _uiState.update { it.copy(discoverLocation = DiscoverLocation.IN_SIDEBAR) }
+        }
+        if (_uiState.value.discoverInitialized) {
+            if (_uiState.value.selectedDiscoverType != type) selectDiscoverType(type)
+        } else {
+            ensureDiscoverLoaded()
         }
     }
 
@@ -993,12 +1010,19 @@ class SearchViewModel @Inject constructor(
                 }
         }
 
-        val selectedCatalog = resolveDiscoverCatalog(
+        val pinned = pinnedDiscoverType
+        val selectedCatalog = if (pinned != null) {
+            pickDiscoverCatalog(
+                catalogs = discoverCatalogs,
+                selectedType = pinned,
+                preferredKey = discoverSelectionDataStore.getSelectedCatalogKey()
+            )
+        } else resolveDiscoverCatalog(
             catalogs = discoverCatalogs,
             preferredKey = discoverSelectionDataStore.getSelectedCatalogKey(),
             currentKey = _uiState.value.selectedDiscoverCatalogKey
         )
-        val selectedType = selectedCatalog?.type ?: "movie"
+        val selectedType = pinned ?: selectedCatalog?.type ?: "movie"
         val selectedGenre: String? = null
 
         _uiState.update {

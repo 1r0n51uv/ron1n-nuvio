@@ -16,6 +16,8 @@ android {
     ndkVersion = "29.0.14206865"
     defaultConfig {
         minSdk = 24
+        // ron1n-tv: OpenVPN nativo solo per armeabi-v7a, come il resto.
+        ndk { abiFilters += listOf("armeabi-v7a") }
         externalNativeBuild.cmake.arguments("-DANDROID_STL=c++_static")
         externalNativeBuild.cmake.targets("nuvio-openvpn", "nuvio-openvpn2", "nuvio-openvpn2-engine")
         consumerProguardFiles("consumer-rules.pro")

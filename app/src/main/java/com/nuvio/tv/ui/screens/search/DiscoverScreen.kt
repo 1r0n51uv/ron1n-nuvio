@@ -39,8 +39,13 @@ import kotlin.math.roundToInt
 fun DiscoverScreen(
     viewModel: SearchViewModel = hiltViewModel(),
     showBuiltInHeader: Boolean = true,
+    /** ron1n-tv: pagina Film ("movie") o Serie ("series"): sempre attiva, su quel tipo. */
+    fixedType: String? = null,
     onNavigateToDetail: (String, String, String) -> Unit
 ) {
+    if (fixedType != null) {
+        LaunchedEffect(fixedType) { viewModel.pinDiscoverType(fixedType) }
+    }
     val uiState by viewModel.uiState.collectAsState()
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
     val watchedSeriesIds by viewModel.watchedSeriesIds.collectAsState()
