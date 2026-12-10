@@ -447,6 +447,40 @@ class CalendarRepository @Inject constructor(
             // Nuvio looks those up itself (only ones due again; it keeps its own schedule).
             if (fetch && asked.isNotEmpty()) nuvioCalendar.refresh(asked)
         }
+        // ron1n-tv: le serie che segui ma che TVmaze non conosce ancora (MasterChef Italia, molti
+        // programmi italiani): la prossima messa in onda dalla guida dei tuoi canali, nei prossimi 7 giorni.
+        run {
+            val nowMs = System.currentTimeMillis()
+            val channelKeys = liveRepo.channels.value.map { it.key }
+            if (channelKeys.isNotEmpty()) for (c in shows) {
+                val id = c.imdb ?: c.id
+                val hasNext = entries.any { (it.contentId == id || it.contentId == c.id) && (it.airMs ?: 0L) > nowMs - 3 * CalendarSources.HOUR }
+                if (hasNext) continue
+                val name = c.name.trim()
+                if (name.length < 4) continue
+                val hits = try {
+                    liveRepo.searchAirings(name, channelKeys, nowMs - 2 * CalendarSources.HOUR, nowMs + 7 * CalendarSources.DAY, 40)
+                } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { emptyList() }
+                val p = hits.map { it.second }.filter { it.stopMs > nowMs && ronSameShow(it.title, name) }.minByOrNull { it.startMs } ?: continue
+                entries += CalendarEntry(
+                    key = "guide|$id|${p.startMs}",
+                    kind = CalendarKind.EPISODE,
+                    contentId = id,
+                    type = "series",
+                    title = name,
+                    poster = c.poster,
+                    background = c.background ?: sources.knownBackdrop(id),
+                    addonBaseUrl = c.addonBaseUrl,
+                    description = p.description,
+                    airMs = p.startMs,
+                    listedAirMs = p.startMs,
+                    plainAirMs = p.startMs,
+                    day = Instant.ofEpochMilli(p.startMs).atZone(ZoneId.systemDefault()).toLocalDate(),
+                    reasons = c.reasons.toSet(),
+                    runtimeMin = ((p.stopMs - p.startMs) / 60_000L).toInt().takeIf { it in 1..600 }
+                )
+            }
+        }
         // Shows with no wide picture (TVmaze only had a poster): TMDB's, looked up once and kept.
         if (fetch) {
             val missing = entries.filter { it.kind == CalendarKind.EPISODE && it.background == null && it.contentId.startsWith("tt") }
@@ -1751,4 +1785,13 @@ class CalendarRepository @Inject constructor(
 
         fun dayOf(ms: Long): LocalDate = Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()).toLocalDate()
     }
+}
+
+/** ron1n-tv: il titolo in guida è la stessa serie ("MasterChef Italia" ~ "MasterChef Italia 16"). */
+private fun ronSameShow(guideTitle: String, show: String): Boolean {
+    fun n(t: String) = t.lowercase().replace(Regex("[^\\p{L}\\p{N}]"), "")
+    val g = n(guideTitle)
+    val w = n(show)
+    if (w.length < 4 || g.isEmpty()) return false
+    return g.startsWith(w) || (g.length >= 6 && w.startsWith(g))
 }
