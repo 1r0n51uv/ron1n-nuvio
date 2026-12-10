@@ -18,7 +18,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -57,6 +63,7 @@ import androidx.navigation.NavHostController
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.navigation.NuvioNavHost
+import com.nuvio.tv.ui.navigation.Screen as S
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -260,3 +267,17 @@ internal fun ronTopBarItems(recordingNow: Boolean): List<DrawerItem> = listOf(
     DrawerItem(route = com.nuvio.tv.ui.navigation.Screen.Search.route, label = "Cerca", icon = Icons.Default.Search, pinnedBottom = true),
     DrawerItem(route = com.nuvio.tv.ui.navigation.Screen.Settings.route, label = "Impostazioni", icon = Icons.Default.Settings, pinnedBottom = true)
 )
+
+/** ron1n-tv: le stesse voci nella barra laterale di Nuvio (con icone); Impostazioni in fondo. */
+internal fun ronSidebarItems(recordingNow: Boolean): List<DrawerItem> {
+    return listOf(
+        DrawerItem(route = S.Home.route, label = "Home", icon = Icons.Default.Home),
+        DrawerItem(route = S.Films.route, label = "Film", icon = Icons.Default.Movie),
+        DrawerItem(route = S.SeriesPage.route, label = "Serie", icon = Icons.Default.Tv),
+        DrawerItem(route = S.LiveTv.route, label = "TV", icon = Icons.Default.LiveTv, badge = recordingNow),
+        DrawerItem(route = S.Sports.route, label = "Sport", icon = Icons.Default.EmojiEvents),
+        DrawerItem(route = S.Calendar.route, label = "Calendario", icon = Icons.Default.CalendarMonth),
+        DrawerItem(route = S.Search.route, label = "Cerca", iconRes = R.raw.sidebar_search),
+        DrawerItem(route = S.Settings.route, label = "Impostazioni", iconRes = R.raw.sidebar_settings, pinnedBottom = true)
+    )
+}

@@ -262,7 +262,7 @@ private const val SIDEBAR_FOCUS_RECOVERY_ATTEMPTS = 15
 private const val MAX_SUPPORTED_FONT_SCALE = 1.15f
 
 /** ron1n-tv: la nostra barra in alto invece del menu laterale di Nuvio. */
-private const val RON_TOP_BAR = true
+private const val RON_TOP_BAR = false
 
 data class DrawerItem(
     val route: String,
@@ -1400,7 +1400,7 @@ open class MainActivity : ComponentActivity(), com.nuvio.tv.remote.RemoteInputOw
                         }
                     }
                     // ron1n-tv: la nostra barra in alto prende il posto del menu di Nuvio.
-                    val drawerItems = remember(recordingNow) { ronTopBarItems(recordingNow) }
+                    val drawerItems = remember(recordingNow) { if (RON_TOP_BAR) ronTopBarItems(recordingNow) else ronSidebarItems(recordingNow) }
                     // Live TV fork: Recordings belongs to Live TV in the menu.
                     val menuRoute = if (currentRoute == Screen.Recordings.route && (recordingsFromGuide || !recordingsInSidebar)) Screen.LiveTv.route else currentRoute
                     val selectedDrawerRoute = drawerItems.firstOrNull { item ->
