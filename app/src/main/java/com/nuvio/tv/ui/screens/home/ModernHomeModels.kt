@@ -344,7 +344,10 @@ internal fun buildContinueWatchingItem(
                     context.getString(R.string.cw_new_episode)
                 }
             } else if (!item.info.hasAired) {
-                computeAirDateBadgeText(context, item.info.released, item.info.airDateLabel)
+                // ron1n-tv: in onda adesso (dalla guida o una partita): badge LIVE.
+                val startedAt = item.info.released?.let { runCatching { java.time.Instant.parse(it).toEpochMilli() }.getOrNull() }
+                if (item.info.fromCalendar && startedAt != null && startedAt <= System.currentTimeMillis()) "● LIVE"
+                else computeAirDateBadgeText(context, item.info.released, item.info.airDateLabel)
                     ?: context.getString(R.string.cw_upcoming)
             } else {
                 context.getString(R.string.cw_next_up)

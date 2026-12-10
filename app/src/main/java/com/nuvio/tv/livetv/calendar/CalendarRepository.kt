@@ -467,7 +467,14 @@ class CalendarRepository @Inject constructor(
                 val hits = try {
                     liveRepo.searchAirings(query, channelKeys, nowMs - 2 * CalendarSources.HOUR, nowMs + 7 * CalendarSources.DAY, 200)
                 } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { emptyList() }
-                val p = hits.map { it.second }.filter { it.stopMs > nowMs && ronSameShow(it.title, name) }.minByOrNull { it.startMs } ?: continue
+                val matching = hits.filter { (_, pr) -> pr.stopMs > nowMs && ronSameShow(pr.title, name) }
+                val p = matching.minByOrNull { it.second.startMs }?.second ?: continue
+                // Il canale (o i canali) che la trasmettono a quell'ora: la scheda resta su questa
+                // messa in onda (in diretta adesso o la prossima), senza riabbinarla ad altre.
+                val byKey = liveRepo.channels.value.associateBy { it.key }
+                val ronHits = matching.filter { it.second.startMs == p.startMs }.mapNotNull { (key, pr) ->
+                    byKey[key]?.let { ch -> CalendarGuideHit(ch.key, ch.name, ch.logo, pr.startMs, pr.stopMs, pr.title) }
+                }.distinctBy { it.channelKey }
                 // Stagione ed episodio dalla guida ("S16E5", "S16 Ep5", XMLTV "15.4."), altrimenti
                 // l'ultima stagione nota da TVmaze: senza, Home non mostra la scheda in In arrivo.
                 val (gs, ge) = ronEpisodeOf(p.episode)
@@ -490,7 +497,9 @@ class CalendarRepository @Inject constructor(
                     plainAirMs = p.startMs,
                     day = Instant.ofEpochMilli(p.startMs).atZone(ZoneId.systemDefault()).toLocalDate(),
                     reasons = c.reasons.toSet(),
-                    runtimeMin = ((p.stopMs - p.startMs) / 60_000L).toInt().takeIf { it in 1..600 }
+                    runtimeMin = ((p.stopMs - p.startMs) / 60_000L).toInt().takeIf { it in 1..600 },
+                    guide = ronHits.firstOrNull(),
+                    guideOptions = ronHits
                 )
             }
         }
@@ -1000,7 +1009,7 @@ class CalendarRepository @Inject constructor(
             val s = settings.value
             val cur = _state.value
             if (baseEntries.isNotEmpty()) {
-                baseEntries = byTime(withGuide(baseEntries.map { if (it.kind == CalendarKind.EPISODE) it.copy(guide = null, guideOptions = emptyList()) else it }, s))
+                baseEntries = byTime(withGuide(baseEntries.map { if (it.kind == CalendarKind.EPISODE && !it.key.startsWith("guide|")) it.copy(guide = null, guideOptions = emptyList()) else it }, s))
                 _state.value = cur.copy(entries = withGames(baseEntries))
             }
         }
@@ -1196,7 +1205,8 @@ class CalendarRepository @Inject constructor(
         val now = System.currentTimeMillis()
         val wanted = entries.filter { e ->
             val t = e.sourceAirMs
-            e.kind == CalendarKind.EPISODE && t != null && !e.streaming && t > now - 3 * CalendarSources.HOUR && t < now + 8 * CalendarSources.DAY
+            e.kind == CalendarKind.EPISODE && t != null && !e.streaming && t > now - 3 * CalendarSources.HOUR && t < now + 8 * CalendarSources.DAY &&
+                !e.key.startsWith("guide|") // ron1n-tv: già abbinata dalla guida, non si riabbina
         }
         if (wanted.isEmpty()) return entries.map { it.withGuideTime() }
         // Mountain / Pacific: the delayed West Coast airing is the usual one, not a "later" feed.

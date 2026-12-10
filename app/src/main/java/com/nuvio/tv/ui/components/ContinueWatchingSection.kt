@@ -528,6 +528,10 @@ fun ContinueWatchingCard(
             }
         } else if (info.isReleaseAlert) {
             if (info.isNewSeasonRelease) strNewSeason else effectiveNewEpisodeLabel
+        } else if (!info.hasAired && info.fromCalendar &&
+            info.released?.let { runCatching { java.time.Instant.parse(it).toEpochMilli() }.getOrNull() }?.let { it <= System.currentTimeMillis() } == true
+        ) {
+            "● LIVE" // ron1n-tv: in onda adesso
         } else if (!info.hasAired) {
             val airDateText = if (useShortLabels) {
                 computeAirDateBadgeTextShort(cardContext, info.released, info.airDateLabel)
