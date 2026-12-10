@@ -1617,9 +1617,12 @@ private fun PlaybackNavHost(
         // ron1n-tv: Film e Serie dalla barra in alto.
         listOf(Screen.Films.route to "movie", Screen.SeriesPage.route to "series").forEach { (route, type) ->
             rootComposable(route) {
-                DiscoverScreen(
-                    showBuiltInHeader = !hideBuiltInHeaders,
-                    fixedType = type,
+                // Una riga per catalogo, come in Home (non i menu di Scopri).
+                com.nuvio.tv.RonTypeRowsScreen(
+                    type = type,
+                    onSeeAll = { catalogId, addonId, t ->
+                        navController.navigate(Screen.CatalogSeeAll.createRoute(catalogId, addonId, t))
+                    },
                     onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
                         val heroBackdrop = HeroBackdropState.consumeAndClear()
                         navController.navigate(
