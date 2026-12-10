@@ -63,6 +63,7 @@ private const val TAG = "StreamRepositoryImpl"
 
 class StreamRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
+    private val ronTorrentSettings: com.nuvio.tv.core.torrent.TorrentSettings,
     private val api: AddonApi,
     private val addonRepository: AddonRepository,
     private val pluginManager: PluginManager,
@@ -527,7 +528,22 @@ class StreamRepositoryImpl @Inject constructor(
             attempt()
             emit(NetworkResult.Error(e.message ?: context.getString(com.nuvio.tv.R.string.stream_error_fetch_failed)))
         }
-    }
+    }.ronTorrentFilter()
+
+    // ron1n-tv: con le fonti torrent spente (Impostazioni rapide) i torrent non compaiono tra le fonti.
+    private fun Flow<NetworkResult<List<AddonStreams>>>.ronTorrentFilter(): Flow<NetworkResult<List<AddonStreams>>> =
+        kotlinx.coroutines.flow.flow {
+            collect { r ->
+                val on = runCatching { ronTorrentSettings.settings.first().p2pEnabled }.getOrDefault(true)
+                emit(
+                    if (on || r !is NetworkResult.Success) r
+                    else NetworkResult.Success(r.data.mapNotNull { g ->
+                        val kept = g.streams.filterNot { it.isTorrent() }
+                        if (kept.isEmpty() && g.streams.isNotEmpty()) null else g.copy(streams = kept)
+                    })
+                )
+            }
+        }
 
     private fun buildSourceConfigurationKey(
         addons: List<Addon>,

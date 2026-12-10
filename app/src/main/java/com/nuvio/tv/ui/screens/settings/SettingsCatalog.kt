@@ -10,6 +10,7 @@ internal enum class SettingsRailGroup {
 }
 
 internal enum class SettingsCategory(val group: SettingsRailGroup) {
+    QUICK(SettingsRailGroup.YOU), // ron1n-tv: Impostazioni rapide, prima voce
     SEARCH(SettingsRailGroup.YOU),
     ACCOUNT(SettingsRailGroup.YOU),
     // Profiles & Sync: Nuvio's profiles, sync to other devices and backups on one page.

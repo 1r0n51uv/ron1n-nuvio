@@ -2044,10 +2044,22 @@ private fun LegacySidebarScaffold(
                                     contentDescription = stringResource(R.string.app_name),
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(42.dp)
+                                        .padding(horizontal = RON_SIDEBAR_ICON_X - 4.dp)
+                                        .height(42.dp),
+                                    contentScale = androidx.compose.ui.layout.ContentScale.Fit
                                 )
                             }
                         }
+                    } else {
+                        // ron1n-tv: chiusa, in alto c'è il nostro logo.
+                        androidx.compose.foundation.Image(
+                            painter = androidx.compose.ui.res.painterResource(R.drawable.ron1n_mark),
+                            contentDescription = stringResource(R.string.app_name),
+                            modifier = Modifier
+                                .align(Alignment.TopStart)
+                                .padding(start = RON_SIDEBAR_ICON_X - 4.dp, top = 30.dp)
+                                .size(32.dp)
+                        )
                     }
 
                     // Live TV fork: every page in one menu. Slimmer items, a thin line between

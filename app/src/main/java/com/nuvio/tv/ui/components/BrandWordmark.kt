@@ -17,7 +17,7 @@ fun BrandWordmark(
     drawableOverride: Int? = null
 ) {
     Image(
-        painter = painterResource(id = drawableOverride ?: NuvioTheme.currentTheme.brandWordmarkResource),
+        painter = painterResource(id = drawableOverride ?: com.nuvio.tv.R.drawable.ron1n_wordmark), // ron1n-tv: il nostro logo
         contentDescription = contentDescription,
         modifier = modifier,
         contentScale = contentScale,

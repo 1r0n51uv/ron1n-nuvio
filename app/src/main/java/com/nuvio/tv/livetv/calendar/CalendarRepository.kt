@@ -453,7 +453,10 @@ class CalendarRepository @Inject constructor(
             val nowMs = System.currentTimeMillis()
             val channelKeys = liveRepo.channels.value.map { it.key }
             if (channelKeys.isNotEmpty()) for (c in shows) {
-                val id = c.imdb ?: c.id
+                // Con l'id IMDb quando TVmaze lo conosce (una campanella dalla guida è "tvmaze:…"):
+                // Home mostra In arrivo solo per i titoli con l'id IMDb.
+                val tvmId = tvmazeOf(c.id) ?: cachedTvmazeId(c)
+                val id = c.imdb ?: tvmId?.let { sources.cachedShow(it)?.show?.imdb } ?: c.id
                 val hasNext = entries.any { (it.contentId == id || it.contentId == c.id) && (it.airMs ?: 0L) > nowMs - 3 * CalendarSources.HOUR }
                 if (hasNext) continue
                 val name = c.name.trim()
@@ -461,7 +464,7 @@ class CalendarRepository @Inject constructor(
                 val hits = try {
                     liveRepo.searchAirings(name, channelKeys, nowMs - 2 * CalendarSources.HOUR, nowMs + 7 * CalendarSources.DAY, 40)
                 } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { emptyList() }
-                val p = hits.map { it.second }.filter { it.stopMs > nowMs && ronSameShow(it.title, name) }.minByOrNull { it.startMs } ?: continue
+                val p = hits.map { it.second }.filter { it.startMs > nowMs && ronSameShow(it.title, name) }.minByOrNull { it.startMs } ?: continue
                 entries += CalendarEntry(
                     key = "guide|$id|${p.startMs}",
                     kind = CalendarKind.EPISODE,
