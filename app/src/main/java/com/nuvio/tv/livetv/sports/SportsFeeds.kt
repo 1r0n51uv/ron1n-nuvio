@@ -1137,7 +1137,7 @@ internal class SportsFeeds {
                 GameState.LIVE -> if (session.race) "Race · Live" else "${session.label} · Live"
                 GameState.PRE -> when {
                     session.race -> "Race"
-                    else -> "Next: ${session.label} · Race ${dayFormat.format(java.util.Date(race.start))}"
+                    else -> "Prossimo: ${session.label} · Gara ${dayFormat.format(java.util.Date(race.start))}"
                 }
                 else -> null
             }

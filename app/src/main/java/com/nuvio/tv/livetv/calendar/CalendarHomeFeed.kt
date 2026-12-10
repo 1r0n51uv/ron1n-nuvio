@@ -139,7 +139,7 @@ object CalendarHomeFeed {
         val g = e.guide ?: return null
         val now = System.currentTimeMillis()
         return when {
-            now in g.startMs until g.stopMs -> "On ${g.channelName} now"
+            now in g.startMs until g.stopMs -> "Su ${g.channelName} ora"
             aired -> null
             g.startMs > now -> "On ${g.channelName} " +
                 DateTimeFormatter.ofPattern("HH:mm").format(Instant.ofEpochMilli(g.startMs).atZone(ZoneId.systemDefault()))

@@ -130,8 +130,8 @@ internal fun HubIdlePanel(
                 !hasChannels -> "No playlist yet: add one in Settings › Live TV › Playlists & Guides to watch games here"
                 ms.isEmpty() && ev.state == GameState.POST -> "Finished  ·  OK: results, highlights and replays"
                 ms.isEmpty() -> "Not found on your channels yet  ·  OK: game page"
-                ms.size == 1 -> "On ${ms[0].channel.name}  ·  Hold OK to watch it here"
-                else -> "On ${ms.size} of your channels  ·  Hold OK to watch it here"
+                ms.size == 1 -> "Su ${ms[0].channel.name}  ·  Hold OK to watch it here"
+                else -> "Su ${ms.size} dei tuoi canali  ·  Hold OK to watch it here"
             },
             color = SportsLook.Dim, size = 11.sp, weight = FontWeight.Bold, maxLines = 1,
             modifier = Modifier.padding(start = 4.dp)

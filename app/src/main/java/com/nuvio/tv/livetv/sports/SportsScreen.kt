@@ -1739,7 +1739,7 @@ private fun NowPlayingPanel(
             OneLine(match?.channel?.name.orEmpty(), Color.White, 11.sp, FontWeight.ExtraBold)
             match?.quality?.let { LiveText(it, color = NuvioTheme.colors.Secondary, size = 9.sp, weight = FontWeight.Black) }
             matches[ev.id]?.firstOrNull { it.channel.key != playingKey }?.let {
-                OneLine("Also on ${it.channel.name}", SportsLook.Dim, 9.sp)
+                OneLine("Anche su ${it.channel.name}", SportsLook.Dim, 9.sp)
             }
         }
     }

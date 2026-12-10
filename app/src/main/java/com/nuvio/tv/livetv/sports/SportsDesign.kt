@@ -1109,7 +1109,7 @@ internal fun SportsChannelRow(
                 }.let { base ->
                     val p = m.program
                     if (p != null && eventStartMs != null && kotlin.math.abs(p.startMs - eventStartMs) > 20 * 60_000L)
-                        "Airs ${com.nuvio.tv.livetv.ui.formatClock(p.startMs, use24h)} · $base" else base
+                        "In onda alle ${com.nuvio.tv.livetv.ui.formatClock(p.startMs, use24h)} · $base" else base
                 }
                 when {
                     problem || check?.waitingForAccount == true -> SportsProbeStatusLine(check, now)

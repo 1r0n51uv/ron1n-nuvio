@@ -684,7 +684,7 @@ class CalendarRepository @Inject constructor(
                     background = null,
                     airMs = ev.startMs.takeIf { ev.hasTime },
                     day = d,
-                    note = if (multi) "Day ${days.indexOf(d) + 1} of ${days.size}" else null,
+                    note = if (multi) "Giorno ${days.indexOf(d) + 1} di ${days.size}" else null,
                     network = ev.broadcasts.firstOrNull() ?: league?.short,
                     reasons = setOf(CalendarReason.TEAM),
                     runtimeMin = ((end - ev.startMs) / 60_000L).toInt().takeIf { it > 0 },
@@ -881,13 +881,13 @@ class CalendarRepository @Inject constructor(
         )
         val home = dates.digital
         dates.theater?.takeIf { !it.isBefore(from) && !it.isAfter(to) }?.let { t ->
-            out += entry(t, CalendarTag.IN_THEATERS, home?.let { "At home ${fmt(it)}" } ?: "Not out to watch at home yet")
+            out += entry(t, CalendarTag.IN_THEATERS, home?.let { "A casa ${fmt(it)}" } ?: "Not out to watch at home yet")
         }
         home?.takeIf { !it.isBefore(from) && !it.isAfter(to) }?.let { h ->
-            out += entry(h, CalendarTag.AT_HOME, dates.theater?.let { "In theaters ${fmt(it)}" })
+            out += entry(h, CalendarTag.AT_HOME, dates.theater?.let { "Al cinema ${fmt(it)}" })
         }
         if (home == null) dates.disc?.takeIf { !it.isBefore(from) && !it.isAfter(to) }?.let { b ->
-            out += entry(b, CalendarTag.ON_DISC, dates.theater?.let { "In theaters ${fmt(it)}" })
+            out += entry(b, CalendarTag.ON_DISC, dates.theater?.let { "Al cinema ${fmt(it)}" })
         }
         return out
     }
@@ -1602,7 +1602,7 @@ class CalendarRepository @Inject constructor(
             val id = t.followId ?: return "Couldn't find \"${t.name}\" to follow"
             val existing = follows.value.firstOrNull { it.id == id || (t.imdb != null && (it.id == t.imdb || it.imdbId == t.imdb)) }
             val on = toggleFollow(existing ?: CalendarFollow(id = id, type = "series", name = t.name, poster = t.poster, imdbId = t.imdb))
-            return if (on) "Bell on: new episodes of ${t.name} will show on Home and in your Calendar" else "Bell turned off for ${t.name}"
+            return if (on) "Campanella attiva: i nuovi episodi di ${t.name} compariranno in Home e nel Calendario" else "Campanella spenta per ${t.name}"
         }
         if (ch == null) return "Couldn't tell which channel this is on"
         if (p.stopMs <= System.currentTimeMillis()) return "This movie has already aired"

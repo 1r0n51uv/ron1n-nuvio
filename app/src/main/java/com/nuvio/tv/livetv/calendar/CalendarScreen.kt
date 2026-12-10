@@ -409,7 +409,7 @@ fun CalendarScreen(
                         when {
                             tab == CalTab.FOLLOWING -> "${following.size} followed · ${following.count { it.bell }} with the bell on"
                             tab == CalTab.HIDDEN -> "Left off your Calendar"
-                            state.loading -> state.progress?.let { (a, b) -> "Looking up your shows… $a of $b" } ?: "Looking up your shows…"
+                            state.loading -> state.progress?.let { (a, b) -> "Cerco i tuoi programmi… $a di $b" } ?: "Looking up your shows…"
                             else -> "Times in your time zone"
                         },
                         size = 13.sp, color = NuvioTheme.colors.TextSecondary
@@ -2049,7 +2049,7 @@ private fun FollowingGrid(
             val next = entries.firstOrNull { (it.contentId == (f.imdbId ?: f.id) || it.contentId == f.id || it.key == f.id) && whenOf(it) > now }
             val caption = when {
                 f.isAiring -> "On ${f.channelName ?: "TV"} · ${dayWord(java.time.Instant.ofEpochMilli(f.startMs).atZone(ZoneId.systemDefault()).toLocalDate(), today)} ${formatClock(f.startMs, use24h)}"
-                next != null -> "Next: ${dayWord(next.day, today)}" + (next.episodeCode?.let { " · $it" } ?: "")
+                next != null -> "Prossimo: ${dayWord(next.day, today)}" + (next.episodeCode?.let { " · $it" } ?: "")
                 f.type == "movie" -> "In attesa dell'uscita"
                 else -> "Ancora niente di annunciato"
             }

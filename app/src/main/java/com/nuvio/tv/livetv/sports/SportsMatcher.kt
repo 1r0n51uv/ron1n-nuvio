@@ -209,7 +209,7 @@ internal class SportsMatcher(
         // Shows found in the guide already know their channels.
         val guideWanted = contextEvents.filter { it.source == EventSource.GUIDE && it.id !in input.requestedGames }
         guideWanted.filter { input.onlyGame == null || it.id == input.onlyGame }.forEach { ev ->
-            ev.guideHits.forEach { (key, p) -> add(ev.id, key, 100, "Guide: ${p.title}", p) }
+            ev.guideHits.forEach { (key, p) -> add(ev.id, key, 100, "Guida: ${p.title}", p) }
         }
         // A race, show or fight night from a schedule (TheSportsDB's "Portugal Sprint Race") also
         // gets the channels of a guide listing of the same competition that's on air when it
@@ -223,7 +223,7 @@ internal class SportsMatcher(
                 if (SportsCatalog.league(ev.leagueId)?.kind != LeagueKind.EVENT) continue
                 for (g in guideByLeague[ev.leagueId].orEmpty()) for ((key, p) in g.guideHits) {
                     if (ev.startMs >= p.startMs - 15 * MINUTE && ev.startMs < p.stopMs)
-                        add(ev.id, key, 95, "Guide: ${p.title}", p)
+                        add(ev.id, key, 95, "Guida: ${p.title}", p)
                 }
             }
         }
@@ -468,8 +468,8 @@ internal class SportsMatcher(
                         if (score <= 0) continue
                         // Pre-game shows often start an hour early on the same channel; much earlier or later is less likely the game.
                         if (p.startMs < ev.startMs - 80 * MINUTE || p.startMs > ev.startMs + 25 * MINUTE) score -= 10
-                        add(ev.id, key, score, "Guide: ${p.title}", p)
-                        if (score > 0) finds += SlotFind(ev.id, key, score, "Guide: ${p.title}", p)
+                        add(ev.id, key, score, "Guida: ${p.title}", p)
+                        if (score > 0) finds += SlotFind(ev.id, key, score, "Guida: ${p.title}", p)
                     }
                 }
             }

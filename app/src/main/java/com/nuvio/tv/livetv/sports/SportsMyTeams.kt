@@ -298,7 +298,7 @@ internal fun MyTeamsRows(
                     LiveText(
                         when {
                             follows.isEmpty -> "Follow teams and leagues to see their games here."
-                            sport != null -> "Nothing coming up in ${sport.label} yet."
+                            sport != null -> "Ancora niente in arrivo per ${sport.label}."
                             else -> "Nothing coming up yet."
                         },
                         size = 18.sp, weight = FontWeight.Bold
@@ -581,10 +581,10 @@ private fun HeroCard(
     val mine = sides.firstOrNull { follows.followsTeam(ev.leagueId, it.team.id) }
     val look = if (sides.size != 2) eventLook(ev, league) else null
     val label = when {
-        ev.state == GameState.LIVE -> "● LIVE NOW"
-        ev.state == GameState.POST -> "FINAL · ${dayWord(ev.startMs, now).uppercase()}"
-        mine != null -> "NEXT FOR ${mine.team.name.uppercase()} · ${dayWord(ev.startMs, now).uppercase()}"
-        else -> "COMING UP · ${dayWord(ev.startMs, now).uppercase()}"
+        ev.state == GameState.LIVE -> "● IN DIRETTA ORA"
+        ev.state == GameState.POST -> "FINITA · ${dayWord(ev.startMs, now).uppercase()}"
+        mine != null -> "PROSSIMA DEL ${mine.team.name.uppercase()} · ${dayWord(ev.startMs, now).uppercase()}"
+        else -> "IN ARRIVO · ${dayWord(ev.startMs, now).uppercase()}"
     }
     val (round, place) = remember(ev.subtitle) { splitSubtitle(ev) }
     Box(

@@ -307,7 +307,7 @@ internal object SportsExtras {
                     // "Substitution, Arsenal. Harry Maguire replaces Bryan Mbeumo." — on first, off second.
                     val on = people.getOrNull(0) ?: Regex("""\.\s*(.+?) replaces""").find(k.s("text") ?: "")?.groupValues?.get(1)
                     val off = people.getOrNull(1) ?: Regex("""replaces (.+?)\.?$""").find(k.s("text") ?: "")?.groupValues?.get(1)
-                    GameMoment(clock, kind, home, on ?: "Sostituzione", off?.let { "Off: $it" })
+                    GameMoment(clock, kind, home, on ?: "Sostituzione", off?.let { "Esce: $it" })
                 }
                 MomentKind.GOAL -> {
                     val how = label.substringAfter(" - ", "").takeIf { it.isNotBlank() && label.contains(" - ") }

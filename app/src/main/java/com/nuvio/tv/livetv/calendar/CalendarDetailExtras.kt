@@ -97,7 +97,7 @@ private fun rememberMovieBell(meta: Meta): CalendarBell? {
             val on = repo.toggleFollow(follow)
             LiveTvNotice.show(
                 if (on) "Bell on: you'll get a card on Home when ${meta.name} is out to watch at home"
-                else "Bell turned off for ${meta.name}"
+                else "Campanella spenta per ${meta.name}"
             )
         }
     })
@@ -122,7 +122,7 @@ fun rememberShowBell(id: String, imdbId: String?, name: String, poster: String?,
         val follow = existing ?: CalendarFollow(id = imdb ?: id, type = "series", name = name, poster = poster, background = background, imdbId = imdb)
         scope.launch {
             val on = repo.toggleFollow(follow)
-            LiveTvNotice.show(if (on) "Bell on: new episodes of $name will show on Home and in your Calendar" else "Bell turned off for $name")
+            LiveTvNotice.show(if (on) "Campanella attiva: i nuovi episodi di $name compariranno in Home e nel Calendario" else "Campanella spenta per $name")
         }
     })
 }

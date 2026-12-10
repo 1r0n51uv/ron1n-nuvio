@@ -86,8 +86,8 @@ class CalendarViewModel @Inject constructor(
                 when {
                     f.isAiring && on -> "${f.name} is on your Calendar"
                     f.isAiring -> "${f.name} taken off your Calendar"
-                    on -> "Bell on: new episodes of ${f.name} will show on Home and in your Calendar"
-                    else -> "Bell turned off for ${f.name}"
+                    on -> "Campanella attiva: i nuovi episodi di ${f.name} compariranno in Home e nel Calendario"
+                    else -> "Campanella spenta per ${f.name}"
                 }
             )
         }
