@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.catch
 import android.util.Log
 import kotlinx.coroutines.CancellationException
 import androidx.lifecycle.viewModelScope
@@ -330,9 +332,38 @@ internal fun HomeViewModel.observeModernHomePresentationPipeline() {
             }
             .distinctUntilChanged()
 
-        combine(uiState, _currentLocaleTag, posterOverlay) { state, localeTag, overlay ->
+        // ron1n-tv: riga "Preferiti" (i titoli salvati) subito dopo In arrivo, sopra le altre.
+        var ronLastBase: List<HomeRow>? = null
+        var ronLastLib: List<com.nuvio.tv.domain.model.LibraryEntry>? = null
+        var ronLastRows: List<HomeRow> = emptyList()
+        fun ronWithLibrary(base: List<HomeRow>, lib: List<com.nuvio.tv.domain.model.LibraryEntry>): List<HomeRow> {
+            if (base === ronLastBase && lib === ronLastLib) return ronLastRows
+            ronLastBase = base; ronLastLib = lib
+            ronLastRows = if (lib.isEmpty()) base else listOf(
+                HomeRow.Catalog(
+                    com.nuvio.tv.domain.model.CatalogRow(
+                        addonId = "ron1n-library",
+                        addonName = "ron1n",
+                        addonBaseUrl = "",
+                        catalogId = "library",
+                        catalogName = "Preferiti",
+                        type = com.nuvio.tv.domain.model.ContentType.MOVIE,
+                        rawType = "library",
+                        items = lib.map { it.toMetaPreview().copy(posterShape = com.nuvio.tv.domain.model.PosterShape.POSTER) },
+                        hasMore = false
+                    )
+                )
+            ) + base
+            return ronLastRows
+        }
+        val ronLibrary = libraryRepository.libraryItems
+            .catch { emit(emptyList()) }
+            .onStart { emit(emptyList()) }
+            .distinctUntilChanged()
+
+        combine(uiState, _currentLocaleTag, posterOverlay, ronLibrary) { state, localeTag, overlay, library ->
                 ModernHomePresentationInput(
-                    homeRows = if (ronTypeFilter != null) state.homeRows.filter { it !is HomeRow.CollectionRow && it !is HomeRow.LiveRow } else state.homeRows,
+                    homeRows = if (ronTypeFilter != null) state.homeRows.filter { it !is HomeRow.CollectionRow && it !is HomeRow.LiveRow } else ronWithLibrary(state.homeRows, library),
                     catalogRows = state.catalogRows,
                     // ron1n-tv: Film e Serie senza Continua a guardare / In arrivo.
                     continueWatchingItems = if (ronTypeFilter != null) emptyList() else overlay.continueWatchingItems,

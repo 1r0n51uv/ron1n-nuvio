@@ -28,7 +28,8 @@ class RonItalianCatalogs @Inject constructor(
     @ApplicationContext private val context: Context,
     private val addonRepository: AddonRepository,
     private val layoutPreferences: LayoutPreferenceDataStore,
-    private val playerSettings: com.nuvio.tv.data.local.PlayerSettingsDataStore
+    private val playerSettings: com.nuvio.tv.data.local.PlayerSettingsDataStore,
+    private val homeLiveRows: dagger.Lazy<com.nuvio.tv.livetv.home.HomeLiveRows>
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -42,6 +43,18 @@ class RonItalianCatalogs @Inject constructor(
                     com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget.HERO_MEDIA
                 )
                 prefs.edit().putBoolean(TRAILER_KEY, true).apply()
+            }
+        }
+        // Riga dei canali TV preferiti in Home, sopra i cataloghi (una volta sola).
+        if (!prefs.getBoolean(FAV_CHANNELS_KEY, false)) scope.launch {
+            runCatching {
+                val rows = homeLiveRows.get()
+                val has = rows.rows.first().any {
+                    it.kind == com.nuvio.tv.livetv.home.HomeLiveRow.KIND_CHANNELS &&
+                        it.source == com.nuvio.tv.livetv.model.ChannelGroup.FAVORITES
+                }
+                if (!has) rows.add(com.nuvio.tv.livetv.home.HomeLiveRow.channels(com.nuvio.tv.livetv.model.ChannelGroup.FAVORITES))
+                prefs.edit().putBoolean(FAV_CHANNELS_KEY, true).apply()
             }
         }
         // Riga "In arrivo" separata in Home, una volta sola.
@@ -95,6 +108,7 @@ class RonItalianCatalogs @Inject constructor(
         const val TRAILER_KEY = "trailer_hero_v1"
         const val PLAYBACK_KEY = "series_playback_v1"
         const val UPCOMING_KEY = "upcoming_row_v1"
+        const val FAV_CHANNELS_KEY = "fav_channels_row_v1"
         /** Addon TMDB (ElfHosted) in it-IT; la configurazione è compressa con lz-string nell'URL. */
         const val TMDB_IT_BASE = "https://tmdb.elfhosted.com/N4IgNghgdg5grhGBTEAuEBLALgWgJIAqIANCAMYRYRgD2MAzmgNqgYAmaIWAtmwEYA6LACckUNhlgkuATwAOKdNxoA3DClL0AFjQDueKAAka3RSLhIAvsVYd0PfkNHjJMaVnmKQ9JMPWNNHX0jEzNhC2tbTgdBLBo5d09OZTUNbyCDY1M0cysbTDsuXlj4xIVOHz8kAPS9TNCc8Lyo+2KBSCxqrDKvFPVpbTqQ7NRcyILoto6unorffwGM4bCIgF1NJAhhMi0AUSgIPjAkQtyQSyA"
         const val TMDB_IT_URL = "$TMDB_IT_BASE/manifest.json"
