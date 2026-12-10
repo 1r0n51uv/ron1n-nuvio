@@ -458,7 +458,7 @@ class SearchViewModel @Inject constructor(
                             addonId = addon.id,
                             addonName = addon.displayName,
                             catalogId = catalog.id,
-                            catalogName = catalog.name,
+                            catalogName = com.nuvio.tv.RonCatalogNames.it(catalog.name), // ron1n-tv
                             type = catalog.apiType,
                             skip = 0,
                             skipStep = 100,
@@ -1001,7 +1001,7 @@ class SearchViewModel @Inject constructor(
                         addonName = addon.displayName,
                         addonBaseUrl = addon.baseUrl,
                         catalogId = catalog.id,
-                        catalogName = catalog.name,
+                        catalogName = com.nuvio.tv.RonCatalogNames.it(catalog.name), // ron1n-tv
                         type = catalog.apiType,
                         genres = genres,
                         supportsSkip = catalog.supportsExtra("skip"),
