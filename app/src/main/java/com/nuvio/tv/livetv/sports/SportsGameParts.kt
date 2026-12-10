@@ -293,7 +293,7 @@ internal fun GameChannelsDialog(
         )
         Spacer(Modifier.height(10.dp))
         if (rows.isEmpty()) {
-            LiveText("None of your channels or add-ons show this game right now.", color = SportsLook.Dim, size = 13.sp)
+            LiveText("Nessuno dei tuoi canali o addon trasmette questa partita adesso.", color = SportsLook.Dim, size = 13.sp)
             return@SportsDialog
         }
         androidx.compose.foundation.lazy.LazyColumn(
@@ -333,7 +333,7 @@ internal fun GameChannelsDialog(
                         }
                         if (guide != null) GuideLineText(guide, modifier = Modifier.padding(top = 2.dp))
                         else if (m.channel.sourceId == SportsAddonSource.SOURCE_ID) LiveText("Add-on stream · ${m.channel.sourceName}", color = SportsLook.Dim, size = 10.sp)
-                        else if (!m.sure) LiveText("Might be showing it", color = SportsLook.Dim, size = 10.sp)
+                        else if (!m.sure) LiveText("Potrebbe trasmetterla", color = SportsLook.Dim, size = 10.sp)
                     }
                     Spacer(Modifier.width(8.dp))
                     SportsAction("▶  Watch", modifier = if (i == 0) Modifier.focusRequester(first) else Modifier) { onWatch(m) }

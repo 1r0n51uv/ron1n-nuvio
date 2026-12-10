@@ -521,7 +521,7 @@ internal fun MultiviewChannelPicker(
                         ) {
                             Box(Modifier.weight(1f)) {
                                 LiveTextField(
-                                    value = query, onValueChange = { query = it }, hint = "Search channels",
+                                    value = query, onValueChange = { query = it }, hint = "Cerca canali",
                                     focusRequester = fieldFocus,
                                     onDone = { if (results.isNotEmpty()) runCatching { listFocus.requestFocus() } }
                                 )
@@ -711,7 +711,7 @@ internal fun MultiviewChannelPicker(
                         }
                         sportsMode && streamsGame != null -> {
                             if (streams.isEmpty()) {
-                                LiveText("No streams available for this game.", Modifier.padding(18.dp),
+                                LiveText("Nessun flusso disponibile per questa partita.", Modifier.padding(18.dp),
                                     color = NuvioTheme.colors.TextSecondary, maxLines = 3)
                             } else LazyColumn(state = streamState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 4.dp)) {
                                 itemsIndexed(streams, key = { _, m -> m.channel.key }) { i, match ->
@@ -730,12 +730,12 @@ internal fun MultiviewChannelPicker(
                             if (gameAt.isEmpty()) {
                                 Column(Modifier.padding(18.dp)) {
                                     if (loadingGames) {
-                                        LiveText("Loading games…", size = 15.sp, weight = FontWeight.SemiBold)
-                                        LiveText("Fetching today's games and finding their channels. The first time can take a moment.",
+                                        LiveText("Carico le partite…", size = 15.sp, weight = FontWeight.SemiBold)
+                                        LiveText("Cerco le partite di oggi e i loro canali. La prima volta può volerci un momento.",
                                             size = 12.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 4)
                                     } else {
-                                        LiveText("No live games available", size = 15.sp, weight = FontWeight.SemiBold)
-                                        LiveText("Your Sports games appear here when they are live or about to start.",
+                                        LiveText("Nessuna partita in diretta", size = 15.sp, weight = FontWeight.SemiBold)
+                                        LiveText("Le tue partite compaiono qui quando sono in diretta o stanno per iniziare.",
                                             size = 12.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 3)
                                     }
                                 }
@@ -882,7 +882,7 @@ private fun PickerStreamRow(
                 color = NuvioTheme.colors.TextSecondary, size = 11.sp
             )
         }
-        if (playing) com.nuvio.tv.livetv.sports.PlayingBadge(text = "PLAYING")
+        if (playing) com.nuvio.tv.livetv.sports.PlayingBadge(text = "IN RIPRODUZIONE")
         else if (best) SportsBadge("BEST MATCH", MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
     }
 }
@@ -925,7 +925,7 @@ private fun PickerChannelRow(
             if (show != null) MultiviewProgress(show.progress(now), Modifier.padding(top = 3.dp))
         }
         when {
-            playingHere -> Icon(Icons.Default.PlayArrow, contentDescription = "Playing here", tint = accent, modifier = Modifier.size(20.dp))
+            playingHere -> Icon(Icons.Default.PlayArrow, contentDescription = "In riproduzione qui", tint = accent, modifier = Modifier.size(20.dp))
             otherPane != null -> SportsBadge("P${otherPane + 1}", MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
         }
     }
@@ -994,8 +994,8 @@ internal fun MultiviewLayoutPicker(
                     .multiviewPanel(panelBackground)
             ) {
                 Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 6.dp)) {
-                    LiveText("MULTIVIEW", size = 10.sp, color = NuvioTheme.colors.TextSecondary)
-                    LiveText("Layout", size = 17.sp, weight = FontWeight.SemiBold)
+                    LiveText("MULTISCHERMO", size = 10.sp, color = NuvioTheme.colors.TextSecondary)
+                    LiveText("Disposizione", size = 17.sp, weight = FontWeight.SemiBold)
                 }
                 Box(
                     Modifier.weight(1f).fillMaxWidth()
@@ -1043,7 +1043,7 @@ internal fun MultiviewLayoutPicker(
                     }
                 }
                 Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp)) {
-                    LiveText("OK: apply · Back: close", size = 10.sp, color = NuvioTheme.colors.TextSecondary)
+                    LiveText("OK: applica · Indietro: chiudi", size = 10.sp, color = NuvioTheme.colors.TextSecondary)
                 }
             }
         }

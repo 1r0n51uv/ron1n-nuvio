@@ -722,7 +722,7 @@ class LiveTvPosterResolver @Inject constructor(
          * counts; "Show: Episode" only for series, because plenty of films use a colon
          * ("Star Wars: A New Hope").
          */
-        /** The part before ": " of a series' title ("Show: Episode"), or null. */
+        /** The part before ": " of a series' title ("Programma: Episodio"), or null. */
         fun colonShowName(title: String, hint: TypeHint?): String? {
             if (hint?.kind != Kind.SERIES) return null
             val cleaned = LiveTvSearchBridge.cleanTitle(title).ifBlank { title.trim() }

@@ -129,7 +129,7 @@ internal fun PreGameTimeColumn(ev: SportsEvent, sides: List<Side>, x: GameExtras
             sides.forEach { s -> if (s.team.abbr.isNotBlank()) text = text.replace(s.team.name, s.team.abbr) }
             val month = m.dateMs?.let { synchronized(monthFmt) { monthFmt.format(Date(it)) } }
             Spacer(Modifier.height(4.dp))
-            LiveText("Last met " + text + (month?.let { " · $it" } ?: ""), color = SportsLook.Dim, size = 9.sp, maxLines = 1, align = TextAlign.Center)
+            LiveText("Ultimo incontro " + text + (month?.let { " · $it" } ?: ""), color = SportsLook.Dim, size = 9.sp, maxLines = 1, align = TextAlign.Center)
         }
     }
 }

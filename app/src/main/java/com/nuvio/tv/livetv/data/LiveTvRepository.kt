@@ -3399,7 +3399,7 @@ class LiveTvRepository @Inject constructor(
     }
 
     /**
-     * Some guides add a long placeholder ("Programming", "No information") that overlaps the real
+     * Some guides add a long placeholder ("Programmazione", "No information") that overlaps the real
      * listings for the same time. Keep the real ones wherever they overlap.
      */
     private fun cleanListings(list: List<EpgProgram>): List<EpgProgram> {

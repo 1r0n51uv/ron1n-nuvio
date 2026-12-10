@@ -253,7 +253,7 @@ internal fun ChannelPicker(
                 LiveFocusRow(modifier = Modifier.fillMaxWidth().focusRequester(first), onClick = { onForget?.invoke() }) { focused ->
                     Column(Modifier.weight(1f)) {
                         LiveText(savedText, size = 13.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused), maxLines = 2)
-                        LiveText("OK: forget it (the Calendar picks the channel itself again)", size = 11.sp, color = focusedTextColor(focused).copy(alpha = 0.65f))
+                        LiveText("OK: dimenticalo (il Calendario torna a scegliere da solo)", size = 11.sp, color = focusedTextColor(focused).copy(alpha = 0.65f))
                     }
                 }
             }
@@ -312,8 +312,8 @@ internal fun ChannelPicker(
             if (onSearchAll != null) item {
                 LiveFocusRow(modifier = Modifier.fillMaxWidth().then(if (options.isEmpty() && !savedRow) Modifier.focusRequester(first) else Modifier), onClick = onSearchAll) { focused ->
                     Column {
-                        LiveText("Search all my channels…", size = 15.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused))
-                        LiveText("For a channel that wasn't found: it's used for this show from now on", size = 11.sp, color = focusedTextColor(focused).copy(alpha = 0.65f))
+                        LiveText("Cerca in tutti i miei canali…", size = 15.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused))
+                        LiveText("Per un canale non trovato: da ora si usa per questo programma", size = 11.sp, color = focusedTextColor(focused).copy(alpha = 0.65f))
                     }
                 }
             }
@@ -363,13 +363,13 @@ internal fun ShowChannelPicker(
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     LaunchedEffect(Unit) { delay(80); runCatching { if (initial.isBlank()) field.requestFocus() else firstResult.requestFocus() } }
     LiveDialog(onDismiss = onDismiss, width = 620.dp) {
-        LiveText("THE CHANNEL FOR THIS SHOW", size = 11.sp, weight = FontWeight.Bold, color = NuvioTheme.colors.TextSecondary)
+        LiveText("IL CANALE PER QUESTO PROGRAMMA", size = 11.sp, weight = FontWeight.Bold, color = NuvioTheme.colors.TextSecondary)
         LiveText(title, size = 20.sp, weight = FontWeight.Bold, maxLines = 2)
-        LiveText("Its episodes are watched and recorded on the channel you pick, whatever your guide calls them.",
+        LiveText("I suoi episodi si guardano e si registrano sul canale che scegli, comunque li chiami la guida.",
             size = 12.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 2)
         Spacer(Modifier.height(10.dp))
         com.nuvio.tv.livetv.ui.LiveTextField(
-            value = q, onValueChange = { q = it }, hint = "Type part of the channel's name", focusRequester = field,
+            value = q, onValueChange = { q = it }, hint = "Scrivi parte del nome del canale", focusRequester = field,
             onDone = {
                 keyboard?.hide()
                 if (list.isNotEmpty()) runCatching { firstResult.requestFocus() }
@@ -379,11 +379,11 @@ internal fun ShowChannelPicker(
         LazyColumn(Modifier.heightIn(max = 360.dp)) {
             if (hasPick) item {
                 LiveFocusRow(modifier = Modifier.fillMaxWidth(), onClick = { onPick(null) }) { focused ->
-                    LiveText("Use the guide's channels again", size = 15.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused))
+                    LiveText("Usa di nuovo i canali della guida", size = 15.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused))
                 }
             }
             if (q.trim().length >= 2 && list.isEmpty()) item {
-                LiveText("No channel names match.", size = 13.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(12.dp))
+                LiveText("Nessun nome di canale corrisponde.", size = 13.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(12.dp))
             }
             itemsIndexed(list) { i, ch ->
                 LiveFocusRow(
@@ -574,12 +574,12 @@ fun CalendarSavedChannelsDialog(onDismiss: () -> Unit) {
     val first = remember { FocusRequester() }
     LaunchedEffect(list.size) { delay(80); runCatching { first.requestFocus() } }
     LiveDialog(onDismiss = onDismiss, width = 620.dp) {
-        LiveText("Saved Channels", size = 21.sp, weight = FontWeight.Bold)
-        LiveText("Channels you told the Calendar to use, for a network or for one show. OK forgets one: the Calendar picks the channel itself again.",
+        LiveText("Canali salvati", size = 21.sp, weight = FontWeight.Bold)
+        LiveText("I canali che hai indicato al Calendario, per una rete o per un programma. OK ne dimentica uno: il Calendario torna a scegliere da solo.",
             size = 12.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 3)
         Spacer(Modifier.height(10.dp))
         if (list.isEmpty()) {
-            LiveText("Nothing saved.", size = 14.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(12.dp))
+            LiveText("Niente salvato.", size = 14.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(12.dp))
             com.nuvio.tv.livetv.ui.MenuItem("Close", Modifier.focusRequester(first)) { onDismiss() }
         } else {
             LazyColumn(Modifier.heightIn(max = 440.dp)) {

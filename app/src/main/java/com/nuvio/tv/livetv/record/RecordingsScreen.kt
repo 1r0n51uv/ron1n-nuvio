@@ -725,7 +725,7 @@ fun RecordingsScreen(
                 // Recordings settings; Up or Left from the page reaches it, the page keeps the first highlight.
                 RecordingsGearButton(onClick = onOpenSettings)
                 Spacer(Modifier.width(14.dp))
-                LiveText("Recordings", size = 30.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                LiveText("Registrazioni", size = 30.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 val free = storage.freeBytes
                 if (free != Long.MAX_VALUE) LiveText(
                     "${sizeLabel(free)} free",
@@ -747,7 +747,7 @@ fun RecordingsScreen(
             if (recordings.isEmpty() && schedules.isEmpty() && seriesRules.isEmpty() && repeatRules.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        LiveText("No recordings yet", size = 20.sp, weight = FontWeight.SemiBold)
+                        LiveText("Ancora nessuna registrazione", size = 20.sp, weight = FontWeight.SemiBold)
                         Spacer(Modifier.height(8.dp))
                         LiveText(
                             "In the Live TV guide, hold OK on a show and choose Record or Record Series. Use + New Recording to schedule by time or keyword.",
@@ -945,7 +945,7 @@ fun RecordingsScreen(
                 LiveText(state.title, size = 13.sp, color = colors.TextSecondary)
                 LiveText(state.message + (state.progress?.let { " · $it%" } ?: ""), size = 12.sp, color = colors.TextTertiary)
                 state.progress?.let { ProgressLine(it / 100f, colors.Secondary, Modifier.fillMaxWidth()) }
-                if (state.cancellable) LiveText("To cancel, hold OK on this recording", size = 12.sp, color = colors.TextTertiary)
+                if (state.cancellable) LiveText("Per annullare, tieni premuto OK su questa registrazione", size = 12.sp, color = colors.TextTertiary)
             }
         }
         // A move between drives: what's moving and how far along.
@@ -1205,7 +1205,7 @@ fun RecordingsScreen(
     if (movePick != null && moving != null) {
         val m = moving!!
         RecordingActionDialog(
-            title = "Moving recordings",
+            title = "Sposto le registrazioni",
             detail = "\"${m.title}\"" + (if (m.count > 1) " (${m.index} of ${m.count})" else "") +
                 " · " + sizeLabel(m.doneBytes) + " of " + sizeLabel(m.totalBytes) + ". " +
                 "Recordings already moved stay moved; the rest stay where they are." +
@@ -1534,7 +1534,7 @@ private fun RecordingsGearButton(onClick: () -> Unit) {
             .clip(androidx.compose.foundation.shape.CircleShape)
             .background(if (focused) colors.FocusBackground else com.nuvio.tv.livetv.ui.guideSurfaceVariant())
             .border(2.dp, if (focused) colors.FocusRing else com.nuvio.tv.livetv.ui.GuideGlassEdge, androidx.compose.foundation.shape.CircleShape)
-            .semantics { contentDescription = "Recording settings" }
+            .semantics { contentDescription = "Impostazioni di registrazione" }
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },

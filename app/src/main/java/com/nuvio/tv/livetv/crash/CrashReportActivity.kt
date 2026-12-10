@@ -107,7 +107,7 @@ class CrashReportActivity : Activity() {
         }
         // Only offered after a crash, when this screen is all that's left of the app.
         val restart = Button(this).apply {
-            text = "Restart app"
+            text = "Riavvia l'app"
             visibility = if (isTaskRoot) View.VISIBLE else View.GONE
             setOnClickListener {
                 packageManager.getLaunchIntentForPackage(packageName)?.let {
@@ -117,7 +117,7 @@ class CrashReportActivity : Activity() {
             }
         }
         val close = Button(this).apply {
-            text = "Close"
+            text = "Chiudi"
             setOnClickListener { finish() }
         }
         val buttons = LinearLayout(this).apply {

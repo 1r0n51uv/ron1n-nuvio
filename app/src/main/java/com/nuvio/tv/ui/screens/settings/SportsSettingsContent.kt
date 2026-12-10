@@ -80,14 +80,14 @@ internal fun ChannelChecksSetting(repo: com.nuvio.tv.livetv.sports.SportsReposit
         else -> ChannelCheckMode.IDLE
     }
     SettingsActionRow(
-        title = "Channel Checks",
-        subtitle = "Checks channel availability, resolution and FPS.",
+        title = "Controlli dei canali",
+        subtitle = "Controlla disponibilità, risoluzione e FPS dei canali.",
         value = channelCheckMode.shortLabel,
         leadingIcon = Icons.Default.Tune,
         onClick = { open = true }
     )
     if (open) SettingsSingleChoiceDialog(
-        title = "Channel Checks",
+        title = "Controlli dei canali",
         options = ChannelCheckMode.entries.map { SettingsPickerOption(it, it.title, description = it.description) },
         selectedValue = channelCheckMode,
         onOptionSelected = { mode ->
@@ -100,7 +100,7 @@ internal fun ChannelChecksSetting(repo: com.nuvio.tv.livetv.sports.SportsReposit
             open = false
         },
         onDismiss = { open = false },
-        subtitle = "Checks run on game pages and on grouped stations in the TV guide."
+        subtitle = "I controlli girano sulle pagine delle partite e sulle emittenti raggruppate della guida TV."
     )
 }
 
@@ -126,8 +126,8 @@ fun SportsSettingsContent(
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(
-            title = "Sports",
-            subtitle = "Scores and schedules, and which of your channels show each game"
+            title = "Sport",
+            subtitle = "Punteggi e calendari, e quali dei tuoi canali trasmettono ogni partita"
         )
         LazyColumn(
             state = rememberSettingsSearchListState(),
@@ -138,7 +138,7 @@ fun SportsSettingsContent(
             if (!s.showInSidebar) item(key = "off") {
                 SettingsGroupCard {
                     SettingsActionRow(
-                        title = "Sports Is Turned Off",
+                        title = "Lo Sport è spento",
                         subtitle = "The Sports page, game reminders and scores on the info bar are off. It's switched on and off in Settings → Menu & Features.",
                         value = "Turn On",
                         onClick = { update { it.copy(showInSidebar = true) } }
@@ -146,10 +146,10 @@ fun SportsSettingsContent(
                 }
             }
             item(key = "teams") {
-                SettingsGroupCard(title = "Your Teams") {
+                SettingsGroupCard(title = "Le tue squadre") {
                     val names = (f.teams.map { it.name } + f.pins.mapNotNull { SportsCatalog.league(it)?.name } + f.words.map { "\"$it\"" })
                     SettingsActionRow(
-                        title = "Teams and Leagues I Follow",
+                        title = "Squadre e campionati che seguo",
                         subtitle = if (names.isEmpty()) "Nothing yet. Follow teams and leagues to see them on My Sports."
                         else names.take(6).joinToString(", ") + if (names.size > 6) " and ${names.size - 6} more" else "",
                         value = if (names.isEmpty()) null else names.size.toString(),
@@ -158,14 +158,14 @@ fun SportsSettingsContent(
                         modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
                     )
                     SettingsActionRow(
-                        title = "Arrange My Sports",
-                        subtitle = "The order of your teams' and leagues' rows on My Sports",
+                        title = "Ordina I miei sport",
+                        subtitle = "L'ordine delle righe di squadre e campionati in I miei sport",
                         leadingIcon = Icons.Default.Tune,
                         onClick = { com.nuvio.tv.livetv.sports.SportsLaunch.openArrange(); onOpenTeams() }
                     )
                     SettingsActionRow(
-                        title = "Your Region",
-                        subtitle = "All Events shows your region's leagues, plus anything you follow",
+                        title = "La tua regione",
+                        subtitle = "Tutti gli eventi mostra i campionati della tua regione, più quello che segui",
                         value = SportsCatalog.regionName(region) + if (s.region.isBlank()) " (this TV)" else "",
                         leadingIcon = Icons.Default.Public,
                         onClick = { dialog = "region" }
@@ -173,7 +173,7 @@ fun SportsSettingsContent(
                 }
             }
             item(key = "watching") {
-                SettingsGroupCard(title = "Watching") {
+                SettingsGroupCard(title = "In visione") {
                     SettingsToggleRow(
                         "Hide Scores",
                         "For when you're watching on catch-up or later. Games show who's playing and when, but not the score",
@@ -182,8 +182,8 @@ fun SportsSettingsContent(
                     )
                     if (!s.hideScores) {
                         SettingsActionRow(
-                            title = "Score Delay",
-                            subtitle = "IPTV runs behind the live game. Scores, game clocks, results and scoring alerts wait this long so they don't show before you see it",
+                            title = "Ritardo dei punteggi",
+                            subtitle = "L'IPTV è in ritardo sulla diretta. Punteggi, cronometro, risultati e avvisi dei gol aspettano questo tempo per non arrivare prima di quello che vedi",
                             value = SportsScoreDelay.label(s.scoreDelaySeconds),
                             leadingIcon = Icons.Default.Timer,
                             onClick = { dialog = "scoreDelay" }
@@ -251,7 +251,7 @@ fun SportsSettingsContent(
                 }
             }
             item(key = "reminders") {
-                SettingsGroupCard(title = "Reminders") {
+                SettingsGroupCard(title = "Promemoria") {
                     SettingsToggleRow(
                         "Remind Me About My Teams",
                         "A message before your teams play, with a button to watch. Games you set a reminder on are always reminded",
@@ -259,8 +259,8 @@ fun SportsSettingsContent(
                         { update { it.copy(remindMyTeams = !it.remindMyTeams) } }
                     )
                     SettingsActionRow(
-                        title = "How Early",
-                        subtitle = "When the reminder comes up",
+                        title = "Quanto prima",
+                        subtitle = "Quando arriva il promemoria",
                         value = remindLabel(s.remindMinutes),
                         leadingIcon = Icons.Default.Notifications,
                         onClick = { dialog = "remind" }
@@ -280,7 +280,7 @@ fun SportsSettingsContent(
                 }
             }
             item(key = "channels") {
-                SettingsGroupCard(title = "Channels") {
+                SettingsGroupCard(title = "Canali") {
                     // The same Channel Order as Live TV settings (Backups, Quick Channels and game pages).
                     SettingsActionRow(
                         title = stringResource(R.string.iptv_backup_order_title),
@@ -289,13 +289,13 @@ fun SportsSettingsContent(
                         onClick = { dialog = "channelOrder" }
                     )
                     SettingsActionRow(
-                        title = "Find Channels Again",
-                        subtitle = "Looks through your channels and guide for today's games now",
+                        title = "Cerca di nuovo i canali",
+                        subtitle = "Cerca subito le partite di oggi nei tuoi canali e nella guida",
                         leadingIcon = Icons.Default.Refresh,
                         onClick = { viewModel.repo.refreshNow(); LiveTvNotice.show("Updating Sports…") }
                     )
                     SettingsActionRow(
-                        title = "Channels From",
+                        title = "Canali da",
                         subtitle = "Each game lists only this region's (or language's) channels, with the others one click away. " +
                             "Also on each game's page",
                         value = ChannelRegions.shortName(s.channelRegion),
@@ -303,7 +303,7 @@ fun SportsSettingsContent(
                         onClick = { dialog = "channelRegion" }
                     )
                     SettingsActionRow(
-                        title = "Preferred Channel Groups",
+                        title = "Gruppi di canali preferiti",
                         subtitle = "Channels in these groups go to the top of every game's list (your UK sports channels, say). " +
                             "Without any, channels from your region come first",
                         value = if (s.preferredGroups.isEmpty()) "None" else s.preferredGroups.size.toString(),
@@ -311,15 +311,15 @@ fun SportsSettingsContent(
                         onClick = { dialog = "groups" }
                     )
                     SettingsActionRow(
-                        title = "Your Channel Links",
-                        subtitle = "Channels you picked with Fix Channel for a network, a team, a league or one game. See them, or remove one",
+                        title = "I tuoi collegamenti ai canali",
+                        subtitle = "I canali scelti con Correggi canale per una rete, una squadra, un campionato o una partita. Guardali o togline uno",
                         value = if (links == 0) "None" else links.toString(),
                         leadingIcon = Icons.Default.LiveTv,
                         onClick = { dialog = "links" }
                     )
                     SettingsActionRow(
-                        title = "Forget My Channel Fixes",
-                        subtitle = "All channels you picked (or took off) with Fix Channel, including the ones used for whole networks",
+                        title = "Dimentica le mie correzioni dei canali",
+                        subtitle = "Tutti i canali scelti (o tolti) con Correggi canale, anche quelli usati per intere reti",
                         value = if (fixes == 0) "None" else fixes.toString(),
                         leadingIcon = Icons.Default.Refresh,
                         enabled = fixes > 0,
@@ -328,7 +328,7 @@ fun SportsSettingsContent(
                 }
             }
             item(key = "replays") {
-                SettingsGroupCard(title = "Replays & Highlights") {
+                SettingsGroupCard(title = "Repliche e highlights") {
                     SettingsToggleRow(
                         "Show Highlights",
                         "A finished game's page lists highlights, recaps and big plays. Off: only replays of the whole game (and condensed games, if they're on)",
@@ -394,7 +394,7 @@ fun SportsSettingsContent(
         }
 
         "region" -> SettingsSingleChoiceDialog(
-            title = "Your region",
+            title = "La tua regione",
             options = listOf(SettingsPickerOption("", "Same as this TV (${SportsCatalog.regionName(SportsCatalog.deviceRegion())})")) +
                 SportsCatalog.regions.map { SettingsPickerOption(it.first, it.second) },
             selectedValue = s.region,
@@ -402,21 +402,21 @@ fun SportsSettingsContent(
             onDismiss = close
         )
         "channelRegion" -> SettingsSingleChoiceDialog(
-            title = "Channels from",
+            title = "Canali da",
             options = ChannelRegions.all.map { SettingsPickerOption(it.first, it.second) },
             selectedValue = s.channelRegion,
             onOptionSelected = { v -> update { it.copy(channelRegion = v) }; close() },
             onDismiss = close
         )
         "scoreDelay" -> SettingsSingleChoiceDialog(
-            title = "Score Delay",
+            title = "Ritardo dei punteggi",
             options = SportsScoreDelay.CHOICES.map { SettingsPickerOption(it, SportsScoreDelay.label(it)) },
             selectedValue = s.scoreDelaySeconds,
             onOptionSelected = { v -> update { it.copy(scoreDelaySeconds = v) }; close() },
             onDismiss = close
         )
         "remind" -> SettingsSingleChoiceDialog(
-            title = "Remind me",
+            title = "Ricordamelo",
             options = REMIND_TIMES.map { SettingsPickerOption(it, remindLabel(it)) },
             selectedValue = s.remindMinutes,
             onOptionSelected = { v -> update { it.copy(remindMinutes = v) }; close() },
@@ -436,7 +436,7 @@ fun SportsSettingsContent(
         "clear" -> {
             val first = remember { FocusRequester() }
             LiveDialog(onDismiss = close, width = 480.dp) {
-                LiveText("Forget your channel fixes?", size = 20.sp, weight = FontWeight.Bold)
+                LiveText("Dimenticare le correzioni dei canali?", size = 20.sp, weight = FontWeight.Bold)
                 LiveText(
                     "Sports goes back to finding channels by itself. Your teams and settings stay.",
                     color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 3
@@ -455,7 +455,7 @@ private fun LeaguesDialog(s: SportsSettings, onToggle: (League) -> Unit, onDismi
     val first = remember { FocusRequester() }
     val leagues = remember(s.region) { SportsCatalog.ordered(s) }
     LiveDialog(onDismiss = onDismiss, width = 620.dp) {
-        LiveText("Leagues on the Sports page", size = 20.sp, weight = FontWeight.Bold)
+        LiveText("Campionati nella pagina Sport", size = 20.sp, weight = FontWeight.Bold)
         LiveText(
             "OK turns one on or off. Leagues you follow a team in always show.",
             color = NuvioTheme.colors.TextSecondary, size = 13.sp
@@ -497,13 +497,13 @@ private fun GroupsDialog(viewModel: SportsViewModel, chosen: Set<String>, onTogg
             .map { it.key to it.value }
     }
     LiveDialog(onDismiss = onDismiss, width = 620.dp) {
-        LiveText("Preferred channel groups", size = 20.sp, weight = FontWeight.Bold)
+        LiveText("Gruppi di canali preferiti", size = 20.sp, weight = FontWeight.Bold)
         LiveText(
             "OK ticks a group. Its channels go to the top of each game's list, above channels from elsewhere. Channels you picked with Fix Channel still come first.",
             color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 3
         )
         Spacer(Modifier.height(10.dp))
-        if (groups.isEmpty()) LiveText("No channel groups yet. Add a playlist in Live TV first.", color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+        if (groups.isEmpty()) LiveText("Ancora nessun gruppo di canali. Prima aggiungi una playlist nella TV.", color = NuvioTheme.colors.TextSecondary, size = 13.sp)
         LazyColumn(Modifier.heightIn(max = 420.dp)) {
             items(groups, key = { it.first }) { (g, n) ->
                 val on = g.lowercase().trim() in chosen
@@ -530,7 +530,7 @@ private fun LinksDialog(s: SportsSettings, viewModel: SportsViewModel, onForgetA
     // Where focus goes after a removal (the row that took its place), or -1 on opening.
     var focusAt by remember { mutableStateOf(-1) }
     LiveDialog(onDismiss = onDismiss, width = 620.dp) {
-        LiveText("Your channel links", size = 20.sp, weight = FontWeight.Bold)
+        LiveText("I tuoi collegamenti ai canali", size = 20.sp, weight = FontWeight.Bold)
         LiveText(
             "OK removes a link. Its games go back to finding their channel by themselves.",
             color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 2

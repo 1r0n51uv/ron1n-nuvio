@@ -115,7 +115,7 @@ internal class RecordingHevcQueue(
             // Off must not scan every recording folder on navigation or playback events.
             if (!enabled()) {
                 _state.value?.takeIf { it.cancellable }?.let {
-                    _state.value = it.copy(message = "Paused: recording optimization is Off", progress = null)
+                    _state.value = it.copy(message = "In pausa: l'ottimizzazione delle registrazioni è spenta", progress = null)
                 }
                 return
             }

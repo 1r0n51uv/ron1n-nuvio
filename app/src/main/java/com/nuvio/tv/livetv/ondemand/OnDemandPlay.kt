@@ -84,8 +84,8 @@ fun OnDemandVersionPicker(
 ) {
     val first = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss, width = 560.dp) {
-        LiveText("Choose a version", size = 20.sp, weight = FontWeight.Bold)
-        LiveText("Your provider has this title more than once.", color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+        LiveText("Scegli una versione", size = 20.sp, weight = FontWeight.Bold)
+        LiveText("Il tuo provider ha questo titolo più di una volta.", color = NuvioTheme.colors.TextSecondary, size = 13.sp)
         Spacer(Modifier.height(12.dp))
         LazyColumn(modifier = Modifier.heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             items(versions, key = { it.item.uid }) { v ->

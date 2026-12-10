@@ -341,7 +341,7 @@ internal fun SportsGameStrip(
             if (streamsOpen) {
                 Column(Modifier.widthIn(max = 180.dp)) {
                     LiveText(streamGame?.event?.title ?: "Streams", size = 9.sp, color = NuvioTheme.colors.TextSecondary)
-                    LiveText("Other streams", size = 13.sp, weight = FontWeight.Bold)
+                    LiveText("Altri flussi", size = 13.sp, weight = FontWeight.Bold)
                 }
             } else {
                 Column(Modifier.widthIn(max = 180.dp)) {
@@ -355,7 +355,7 @@ internal fun SportsGameStrip(
                 key(control.id) {
                     if (control.id == "pane0") {
                         Spacer(Modifier.width(5.dp))
-                        LiveText("Pane", size = 11.sp, color = NuvioTheme.colors.TextSecondary)
+                        LiveText("Riquadro", size = 11.sp, color = NuvioTheme.colors.TextSecondary)
                     }
                     if (control.id == "channels" || (control.id == "close" && onChannels == null)) Spacer(Modifier.weight(1f))
                     StripButton(
@@ -400,7 +400,7 @@ internal fun SportsGameStrip(
         if (streamsOpen) {
             if (streamGame == null || streams.isEmpty()) {
                 Column(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.Center) {
-                    LiveText("No streams available", size = 16.sp, weight = FontWeight.SemiBold)
+                    LiveText("Nessun flusso disponibile", size = 16.sp, weight = FontWeight.SemiBold)
                     LiveText(if (streamGame == null) "Choose a game for this pane first."
                         else "No matched streams remain for ${streamGame.event.title}.",
                         size = 12.sp, color = NuvioTheme.colors.TextSecondary)
@@ -454,8 +454,8 @@ internal fun SportsGameStrip(
             }
         } else if (rowGames.isEmpty()) {
             Column(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.Center) {
-                LiveText("No live games available", size = 16.sp, weight = FontWeight.SemiBold)
-                LiveText("Your Sports games appear here when they are live or about to start.",
+                LiveText("Nessuna partita in diretta", size = 16.sp, weight = FontWeight.SemiBold)
+                LiveText("Le tue partite compaiono qui quando sono in diretta o stanno per iniziare.",
                     size = 12.sp, color = NuvioTheme.colors.TextSecondary)
             }
         } else {

@@ -50,26 +50,26 @@ internal fun BackupChannelMenu(
     val now by viewModel.now.collectAsStateWithLifecycle()
     when (step) {
         "rename" -> TextInputDialog(
-            title = "Rename channel",
+            title = "Rinomina canale",
             initial = channel.name,
-            hint = "Leave empty to use the playlist name",
+            hint = "Lascia vuoto per usare il nome della playlist",
             confirmLabel = "Save",
             onDismiss = onDismiss,
             onConfirm = { viewModel.renameChannel(channel, it); onDismiss() }
         )
         "number" -> TextInputDialog(
-            title = "Channel number",
+            title = "Numero del canale",
             initial = channel.number.toString(),
-            hint = "Leave empty to use the playlist number",
+            hint = "Lascia vuoto per usare il numero della playlist",
             confirmLabel = "Save",
             numeric = true,
             onDismiss = onDismiss,
             onConfirm = { viewModel.setChannelNumber(channel, it.trim().toIntOrNull()); onDismiss() }
         )
         "newgroup" -> TextInputDialog(
-            title = "New group",
+            title = "Nuovo gruppo",
             initial = "",
-            hint = "Group name",
+            hint = "Nome del gruppo",
             confirmLabel = "Save",
             onDismiss = onDismiss,
             onConfirm = { name -> viewModel.createGroupWith(name, channel); onDismiss() }

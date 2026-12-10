@@ -503,11 +503,11 @@ private fun EpisodeRow(
         }
         Spacer(Modifier.width(12.dp))
         when {
-            state.watched -> LiveText("Watched", size = 13.sp, color = colors.TextTertiary)
+            state.watched -> LiveText("Visto", size = 13.sp, color = colors.TextTertiary)
             minutesLeft != null -> LiveText("$minutesLeft min left", size = 13.sp, weight = FontWeight.SemiBold)
             else -> Box(
                 Modifier.clip(RoundedCornerShape(50)).background(colors.Secondary).padding(horizontal = 10.dp, vertical = 2.dp)
-            ) { LiveText("NEW", size = 12.sp, weight = FontWeight.Bold, color = colors.Background) }
+            ) { LiveText("NUOVO", size = 12.sp, weight = FontWeight.Bold, color = colors.Background) }
         }
     }
 }

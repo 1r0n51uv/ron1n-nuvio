@@ -240,8 +240,8 @@ internal fun LiveGamePanel(
                     when {
                         rows != null -> rows()
                         shown != null -> item(key = "tab:" + shown.key) { Column(Modifier.fillMaxWidth()) { shown.content() } }
-                        extras == null && tabs.isEmpty() -> item(key = "loading") { LiveText("Loading the game's details…", color = SportsLook.Dim, size = 13.sp) }
-                        else -> item(key = "nothing") { LiveText("Nothing more about this game yet.", color = SportsLook.Dim, size = 13.sp) }
+                        extras == null && tabs.isEmpty() -> item(key = "loading") { LiveText("Carico i dettagli della partita…", color = SportsLook.Dim, size = 13.sp) }
+                        else -> item(key = "nothing") { LiveText("Per ora niente altro su questa partita.", color = SportsLook.Dim, size = 13.sp) }
                     }
                 }
             }
@@ -316,7 +316,7 @@ private fun LiveTableView(t: LiveTable, leagueId: String) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         LiveText("#", color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.width(24.dp))
         Spacer(Modifier.width(18.dp))
-        LiveText("TEAM", color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f))
+        LiveText("SQUADRA", color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f))
         listOf("P", "GD", "PTS").forEach {
             LiveText(it, color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.width(38.dp), align = TextAlign.End)
         }

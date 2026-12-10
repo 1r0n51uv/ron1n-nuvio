@@ -189,7 +189,7 @@ internal class SportsMatcher(
         fun raceWeekend(ev: SportsEvent) = ev.source == EventSource.ESPN &&
             SportsCatalog.league(ev.leagueId)?.let { it.kind == LeagueKind.EVENT && it.sport == Sport.RACING } == true
         // Their ids: with no start time of their own, only a show that names the competition ("Formula 1",
-        // "Grand Prix"…) counts, not one that merely shares a word or two with the title ("United States").
+        // "Grand Prix"…) counts, not one that merely shares a word or two with the title ("Stati Uniti").
         val noStart = HashSet<String>()
         val events = input.events.mapNotNull { ev ->
             val start = SportsMatchingEvents.startMs(ev, input.now)

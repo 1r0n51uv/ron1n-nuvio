@@ -34,7 +34,7 @@ object ParentalControls {
 
     /**
      * A single movie or show that is adult content, by its own name or the provider's genre
-     * text ("Adult", "XXX"). Stricter than [isAdult] for names, so "Sex Education" isn't caught.
+     * text ("Per adulti", "XXX"). Stricter than [isAdult] for names, so "Sex Education" isn't caught.
      * [known] = a regular movie or show the genre file knows (XXX, Zack and Miri Make a Porno,
      * American Playboy): its name alone never makes it adult.
      */
