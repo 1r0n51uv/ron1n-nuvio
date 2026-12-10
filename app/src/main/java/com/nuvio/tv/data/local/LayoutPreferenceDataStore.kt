@@ -422,7 +422,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     }
 
     val continueWatchingSortMode: Flow<ContinueWatchingSortMode> = profileFlow { prefs ->
-        val stored = prefs[continueWatchingSortModeKey] ?: ContinueWatchingSortMode.DEFAULT.name
+        val stored = prefs[continueWatchingSortModeKey] ?: ContinueWatchingSortMode.SPLIT_UPCOMING.name // ron1n-tv: riga In arrivo separata
         runCatching { ContinueWatchingSortMode.valueOf(stored) }
             .getOrDefault(ContinueWatchingSortMode.DEFAULT)
     }
