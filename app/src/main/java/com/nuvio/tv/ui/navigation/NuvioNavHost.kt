@@ -465,6 +465,19 @@ private fun PlaybackNavHost(
                     )
                 },
                 onContinueWatchingClick = onContinueWatchingClick@{ item ->
+                    // ron1n-tv: In arrivo di una serie in TV: apre il canale o l'elenco dei canali che la trasmettono.
+                    if (item is ContinueWatchingItem.NextUp && item.info.fromCalendar && !item.info.hasAired) {
+                        when (val r = com.nuvio.tv.livetv.calendar.RonCalendarClick.open(context, item.info.contentId, item.info.videoId)) {
+                            is com.nuvio.tv.livetv.calendar.RonCalendarClick.Result.Played -> return@onContinueWatchingClick
+                            is com.nuvio.tv.livetv.calendar.RonCalendarClick.Result.Search -> {
+                                com.nuvio.tv.livetv.ui.LiveTvSearchBridge.origin.value = com.nuvio.tv.livetv.ui.LiveTvSearchBridge.HOME
+                                com.nuvio.tv.livetv.ui.LiveTvSearchBridge.request(r.title)
+                                navController.navigate(Screen.Search.route)
+                                return@onContinueWatchingClick
+                            }
+                            null -> Unit
+                        }
+                    }
                     if (!playbackAvailability.canStream(item)) {
                         Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
                         return@onContinueWatchingClick
