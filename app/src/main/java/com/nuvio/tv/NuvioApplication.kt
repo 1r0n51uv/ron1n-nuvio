@@ -148,7 +148,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         // SharedPreferences reads are fast (cached in memory after first access).
         val tag = getSharedPreferences("app_locale", Context.MODE_PRIVATE)
             .getString("locale_tag", null)
-        LocaleCache.localeTag = tag ?: ""
+        // ron1n-tv: italiano (Italia) se non è mai stata scelta una lingua: testi, date e numeri all'italiana.
+        LocaleCache.localeTag = tag ?: "it-IT"
     }
 
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)

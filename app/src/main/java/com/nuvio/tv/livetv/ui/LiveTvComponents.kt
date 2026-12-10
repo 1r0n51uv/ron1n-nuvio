@@ -800,7 +800,7 @@ private fun clockFormatter(pattern: String, locale: Locale, zone: java.util.Time
 internal fun formatClock(ms: Long, use24h: Boolean): String {
     val locale = Locale.getDefault()
     val zone = java.util.TimeZone.getDefault()
-    val pattern = if (use24h) "HH:mm" else "h:mm a"
+    val pattern = if (use24h) "HH:mm" else "HH:mm"
     // Seconds never show, so one text per minute (and per language and time zone).
     val minute = Math.floorDiv(ms, 60_000L)
     return clockMemo.get("$minute|$pattern|$locale|${zone.id}") {

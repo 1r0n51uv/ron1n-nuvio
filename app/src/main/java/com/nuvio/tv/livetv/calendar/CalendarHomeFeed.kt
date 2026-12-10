@@ -105,7 +105,7 @@ object CalendarHomeFeed {
         val episode = e.episode ?: return null
         val at = e.airMs ?: e.day.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val label = if (e.airMs != null) {
-            DateTimeFormatter.ofPattern("EEE h:mm a").format(Instant.ofEpochMilli(e.airMs).atZone(ZoneId.systemDefault()))
+            DateTimeFormatter.ofPattern("EEE HH:mm").format(Instant.ofEpochMilli(e.airMs).atZone(ZoneId.systemDefault()))
         } else DateTimeFormatter.ofPattern("EEE MMM d").format(e.day)
         return ContinueWatchingItem.NextUp(
             info = NextUpInfo(
@@ -142,7 +142,7 @@ object CalendarHomeFeed {
             now in g.startMs until g.stopMs -> "On ${g.channelName} now"
             aired -> null
             g.startMs > now -> "On ${g.channelName} " +
-                DateTimeFormatter.ofPattern("h:mm a").format(Instant.ofEpochMilli(g.startMs).atZone(ZoneId.systemDefault()))
+                DateTimeFormatter.ofPattern("HH:mm").format(Instant.ofEpochMilli(g.startMs).atZone(ZoneId.systemDefault()))
             else -> null
         }
     }

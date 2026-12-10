@@ -1,0 +1,9 @@
+// Uscite di build nel volume Docker (disco grande), non nella cartella del repo.
+allprojects { layout.buildDirectory.set(new File("/gradle/fork-build/" + (project.path == ":" ? "root" : project.path.replace(":", "_")))) }
+// ron1n-tv: niente lint "vital" nelle build di prova (il tipo debug di Nuvio non è debuggable, quindi
+// Android lo farebbe girare su tutte le 450 mila righe a ogni build).
+allprojects { tasks.configureEach { if (name.startsWith("lintVital")) enabled = false } }
+// Tempo dei passi lenti, per capire dove va la build.
+def ronStarts = [:]
+gradle.taskGraph.beforeTask { ronStarts[it.path] = System.currentTimeMillis() }
+gradle.taskGraph.afterTask { t -> def s = ronStarts[t.path]; if (s != null) { def ms = System.currentTimeMillis() - s; if (ms > 5000) println "RONTIME ${t.path} ${(ms / 1000) as int}s" } }

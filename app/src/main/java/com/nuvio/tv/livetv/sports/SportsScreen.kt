@@ -2296,7 +2296,7 @@ private fun GamePage(
                 // Too far off to have been looked for yet: say when it will be.
                 ev.startMs - System.currentTimeMillis() > SportsMatcher.AHEAD_MS -> LiveText(
                     "Your channels are checked for this game from " +
-                        java.text.SimpleDateFormat(if (use24h) "EEE HH:mm" else "EEE h:mm a", java.util.Locale.getDefault())
+                        java.text.SimpleDateFormat(if (use24h) "EEE HH:mm" else "EEE HH:mm", java.util.Locale.getDefault())
                             .format(java.util.Date(ev.startMs - SportsMatcher.AHEAD_MS)) +
                         ". To search now, open Fix channel and choose Find Channels.",
                     color = SportsLook.Dim, size = 12.sp, maxLines = 3

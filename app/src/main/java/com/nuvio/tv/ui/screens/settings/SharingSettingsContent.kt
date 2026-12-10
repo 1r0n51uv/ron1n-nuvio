@@ -210,9 +210,10 @@ internal fun SharingSettingsContent(
                 }
                 SharingView.MAIN -> {
                     // ------------------------------------------------ Profiles
-                    sectionHeader(SharingSections.PROFILES, context.getString(R.string.sharing_section_profiles), context.getString(R.string.sharing_section_profiles_summary),
+                    // ron1n-tv: un solo profilo (deciso nel grill): la sezione Profili si nasconde.
+                    if (RON_SHOW_PROFILES) sectionHeader(SharingSections.PROFILES, context.getString(R.string.sharing_section_profiles), context.getString(R.string.sharing_section_profiles_summary),
                         Icons.Default.People, open, initialFocusRequester ?: sectionRequester(SharingSections.PROFILES), ::toggle)
-                    if (SharingSections.PROFILES in open) {
+                    if (RON_SHOW_PROFILES && SharingSections.PROFILES in open) {
                         if (primary) item(key = "manage") {
                             SettingsActionRow(context.getString(R.string.profile_manage_button), context.getString(R.string.sharing_manage_profiles_summary), onClick = onManageProfiles, modifier = indent)
                         }
@@ -222,7 +223,7 @@ internal fun SharingSettingsContent(
                         }
                     }
                     // ------------------------------------------------ Sync to your other devices
-                    sectionHeader(SharingSections.SYNC, context.getString(R.string.sharing_group_sync), syncStatus, Icons.Default.Sync, open, sectionRequester(SharingSections.SYNC), ::toggle)
+                    sectionHeader(SharingSections.SYNC, context.getString(R.string.sharing_group_sync), syncStatus, Icons.Default.Sync, open, if (RON_SHOW_PROFILES) sectionRequester(SharingSections.SYNC) else (initialFocusRequester ?: sectionRequester(SharingSections.SYNC)), ::toggle)
                     if (SharingSections.SYNC in open) {
                         if (cloud.available) {
                             when {
@@ -489,3 +490,5 @@ private fun SettingChoicesDialog(
     }
 }
 
+/** ron1n-tv: profili multipli nascosti. */
+private const val RON_SHOW_PROFILES = false

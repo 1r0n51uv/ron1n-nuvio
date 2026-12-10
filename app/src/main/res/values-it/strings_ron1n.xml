@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ron1n-tv: traduzioni italiane che mancano a Nuvio (file a parte, così gli aggiornamenti non vanno in conflitto). -->
+<resources>
+    <string name="cw_premiere">Prima visione</string>
+    <string name="cw_premiere_date">Prima visione %1$s</string>
+    <string name="cw_premiere_today">Prima visione oggi</string>
+    <string name="cw_premiere_tomorrow">Prima visione domani</string>
+    <string name="layout_use_episode_thumbnails_calendar">Miniature degli episodi nel Calendario</string>
+    <string name="layout_use_episode_thumbnails_calendar_sub">Le locandine non mostrano le miniature degli episodi, quindi vale solo per il calendario degli episodi. Se disattivato, usa lo sfondo.</string>
+    <string name="layout_blur_calendar">Sfoca i non visti nel Calendario</string>
+    <string name="layout_blur_calendar_sub">Le locandine non mostrano le miniature degli episodi, quindi vale solo per il calendario degli episodi.</string>
+    <string name="debrid_format_server_results">Usa per i media server</string>
+    <string name="debrid_format_server_results_description">Mostra i risultati dei media server con questi modelli invece dei dettagli soliti.</string>
+    <string name="search_placeholder_live">Cerca canali e programmi</string>
+    <string name="search_placeholder_on_demand">Cerca in On Demand</string>
+    <string name="search_placeholder_live_on_demand">Cerca canali, programmi e On Demand</string>
+    <string name="search_start_subtitle_live">Scrivi il nome o il numero di un canale, o un programma</string>
+    <string name="search_start_subtitle_on_demand">Scrivi il nome di un film o di una serie</string>
+    <string name="search_no_results_live">Nessun canale o programma trovato</string>
+    <string name="search_no_results_on_demand">Niente trovato in On Demand</string>
+    <string name="search_no_results_live_on_demand">Nessun canale, programma o titolo On Demand trovato</string>
+    <string name="calendar_title">Calendario</string>
+    <string name="calendar_today">Oggi</string>
+    <string name="calendar_tomorrow">Domani</string>
+    <string name="calendar_yesterday">Ieri</string>
+    <string name="calendar_updating">Aggiornamento…</string>
+    <string name="calendar_empty_title">Nessun episodio in arrivo</string>
+    <string name="calendar_empty_subtitle">Qui compaiono i nuovi episodi delle serie che segui e di quelle che stai guardando</string>
+    <string name="calendar_view_month">Mese</string>
+    <string name="calendar_view_agenda">Agenda</string>
+    <string name="calendar_previous_month">Mese precedente</string>
+    <string name="calendar_next_month">Mese successivo</string>
+    <string name="calendar_day_empty">Niente in onda</string>
+    <string name="calendar_aired">Andato in onda</string>
+    <string name="calendar_upcoming">In arrivo</string>
+    <string name="calendar_premiere">Prima visione</string>
+    <string name="calendar_next_airing">Prossimo: %1$s</string>
+    <string name="nav_calendar">Calendario</string>
+    <string name="web_debrid_preset_detailed">Modello dettagliato</string>
+    <string name="sharing_page_subtitle">Sincronizzazione con gli altri dispositivi e backup, tutto in un posto.</string>
+    <string name="sharing_section_backups">Backup</string>
+    <string name="sharing_section_choices">Scelte per ogni impostazione</string>
+    <string name="sharing_section_choices_summary">Quali impostazioni si condividono e quali si sincronizzano</string>
+    <string name="sharing_more">Altro</string>
+    <string name="sharing_copy_choose_label">Impostazioni da copiare</string>
+    <string name="sharing_google_drive">Google Drive</string>
+    <string name="sharing_drive_disconnect">Smetti di usare Google Drive</string>
+    <string name="live_sync_shortcut_title">Sincronizzazione e backup</string>
+    <string name="live_sync_shortcut_on">Sincronizzazione attiva</string>
+    <string name="live_sync_shortcut_off">Sincronizzazione spenta</string>
+    <string name="live_sync_shortcut_opens">Apre Impostazioni › Profili e sincronizzazione</string>
+    <string name="stream_test_local_stream">L\'ultimo flusso arrivava da questo dispositivo e si è chiuso con la riproduzione, quindi non c\'è un server da provare.</string>
+</resources>

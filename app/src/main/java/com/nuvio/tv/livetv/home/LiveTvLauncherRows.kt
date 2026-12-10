@@ -142,7 +142,7 @@ object LiveTvLauncherRows {
             ?.let { p -> if (shift == 0L) p else p.copy(startMs = p.startMs + shift, stopMs = p.stopMs + shift) }
         val recording = runCatching { entry.liveTvRecorder().recordings.value.filter { it.isRecording }.mapTo(HashSet()) { it.channelKey } }
             .getOrDefault(emptySet<String>())
-        val timeFmt = java.text.SimpleDateFormat(if (settings.use24HourClock) "HH:mm" else "h:mm a", java.util.Locale.getDefault())
+        val timeFmt = java.text.SimpleDateFormat(if (settings.use24HourClock) "HH:mm" else "HH:mm", java.util.Locale.getDefault())
 
         // Sports (when its scores are loaded): live games, and which channels show them.
         val sportsEntry = EntryPointAccessors.fromApplication(context, SportsEntryPoint::class.java)

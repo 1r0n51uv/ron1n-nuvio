@@ -116,7 +116,7 @@ internal fun ManualRecordingDialog(
         set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
     }.timeInMillis
 
-    val timeFmt = remember(use24h) { SimpleDateFormat(if (use24h) "HH:mm" else "h:mm a", Locale.getDefault()) }
+    val timeFmt = remember(use24h) { SimpleDateFormat(if (use24h) "HH:mm" else "HH:mm", Locale.getDefault()) }
     val dayFmt = remember { SimpleDateFormat("EEE d MMM", Locale.getDefault()) }
     fun dayLabel(offset: Int): String = when (offset) {
         0 -> "Today"

@@ -75,7 +75,7 @@ data class TmdbSettingsUiState(
     val enabled: Boolean = false,
     val modernHomeEnabled: Boolean = false,
     val enrichContinueWatching: Boolean = true,
-    val language: String = "en",
+    val language: String = "it", // ron1n-tv
     val useArtwork: Boolean = true,
     val useBasicInfo: Boolean = true,
     val useDetails: Boolean = true,
