@@ -27,7 +27,8 @@ import javax.inject.Singleton
 class RonItalianCatalogs @Inject constructor(
     @ApplicationContext private val context: Context,
     private val addonRepository: AddonRepository,
-    private val layoutPreferences: LayoutPreferenceDataStore
+    private val layoutPreferences: LayoutPreferenceDataStore,
+    private val playerSettings: com.nuvio.tv.data.local.PlayerSettingsDataStore
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -41,6 +42,18 @@ class RonItalianCatalogs @Inject constructor(
                     com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget.HERO_MEDIA
                 )
                 prefs.edit().putBoolean(TRAILER_KEY, true).apply()
+            }
+        }
+        // Serie: episodio successivo in automatico con la stessa fonte, precaricato verso la fine,
+        // e se una fonte non parte si passa alla successiva. Una volta sola: poi decidono le Impostazioni.
+        if (!prefs.getBoolean(PLAYBACK_KEY, false)) scope.launch {
+            runCatching {
+                playerSettings.setStreamAutoPlayNextEpisodeEnabled(true)
+                playerSettings.setStreamAutoPlayPreferBingeGroupForNextEpisode(true)
+                playerSettings.setStreamAutoPlayReuseBingeGroup(true)
+                playerSettings.setStreamAutoPlayFallbackOnFailure(true)
+                playerSettings.setPreloadNextEpisodeSources(true)
+                prefs.edit().putBoolean(PLAYBACK_KEY, true).apply()
             }
         }
         if (prefs.getBoolean(DONE_KEY, false)) return
@@ -73,6 +86,7 @@ class RonItalianCatalogs @Inject constructor(
     private companion object {
         const val DONE_KEY = "italian_catalogs_v1"
         const val TRAILER_KEY = "trailer_hero_v1"
+        const val PLAYBACK_KEY = "series_playback_v1"
         /** Addon TMDB (ElfHosted) in it-IT; la configurazione è compressa con lz-string nell'URL. */
         const val TMDB_IT_BASE = "https://tmdb.elfhosted.com/N4IgNghgdg5grhGBTEAuEBLALgWgJIAqIANCAMYRYRgD2MAzmgNqgYAmaIWAtmwEYA6LACckUNhlgkuATwAOKdNxoA3DClL0AFjQDueKAAka3RSLhIAvsVYd0PfkNHjJMaVnmKQ9JMPWNNHX0jEzNhC2tbTgdBLBo5d09OZTUNbyCDY1M0cysbTDsuXlj4xIVOHz8kAPS9TNCc8Lyo+2KBSCxqrDKvFPVpbTqQ7NRcyILoto6unorffwGM4bCIgF1NJAhhMi0AUSgIPjAkQtyQSyA"
         const val TMDB_IT_URL = "$TMDB_IT_BASE/manifest.json"
