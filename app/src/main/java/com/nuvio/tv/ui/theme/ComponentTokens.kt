@@ -132,7 +132,7 @@ object NuvioComponents {
         ),
         sidebar = NuvioSidebarComponentTokens(
             legacyCollapsedWidth = 60.dp, // ron1n-tv: barra più stretta (era 72)
-            legacyExpandedWidth = 172.dp, // ron1n-tv: era 196
+            legacyExpandedWidth = 150.dp, // ron1n-tv: era 196
             collapsedWidth = 184.dp,
             expandedWidth = 230.dp,
             itemHeight = 52.dp,

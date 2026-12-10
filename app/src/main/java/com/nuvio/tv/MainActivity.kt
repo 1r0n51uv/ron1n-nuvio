@@ -269,7 +269,7 @@ private const val RON_BACK_NEVER_EXITS = true
 
 /** ron1n-tv: icone della barra laterale a questa distanza dal bordo; sfumatura a destra quando è aperta. */
 private val RON_SIDEBAR_ICON_X = 18.dp
-private val RON_SIDEBAR_FADE = 110.dp
+private val RON_SIDEBAR_FADE = 70.dp
 private const val RON_SIDEBAR_FOCUS_NAV_MS = 450L
 
 data class DrawerItem(
