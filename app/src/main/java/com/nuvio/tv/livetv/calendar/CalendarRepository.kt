@@ -467,7 +467,7 @@ class CalendarRepository @Inject constructor(
                 val hits = try {
                     liveRepo.searchAirings(query, channelKeys, nowMs - 2 * CalendarSources.HOUR, nowMs + 7 * CalendarSources.DAY, 200)
                 } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { emptyList() }
-                val p = hits.map { it.second }.filter { it.startMs > nowMs && ronSameShow(it.title, name) }.minByOrNull { it.startMs } ?: continue
+                val p = hits.map { it.second }.filter { it.stopMs > nowMs && ronSameShow(it.title, name) }.minByOrNull { it.startMs } ?: continue
                 // Stagione ed episodio dalla guida ("S16E5", "S16 Ep5", XMLTV "15.4."), altrimenti
                 // l'ultima stagione nota da TVmaze: senza, Home non mostra la scheda in In arrivo.
                 val (gs, ge) = ronEpisodeOf(p.episode)
@@ -1660,9 +1660,9 @@ class CalendarRepository @Inject constructor(
             val status = when {
                 next != null -> null
                 data.show.status.equals("Ended", true) -> "Finita"
-                data.show.status.equals("To Be Determined", true) -> "Waiting for news of another season"
-                data.show.status.equals("Running", true) -> "No new episodes announced yet"
-                data.show.status.equals("In Development", true) -> "In development"
+                data.show.status.equals("To Be Determined", true) -> "In attesa di notizie su una nuova stagione"
+                data.show.status.equals("Running", true) -> "Ancora nessun nuovo episodio annunciato"
+                data.show.status.equals("In Development", true) -> "In lavorazione"
                 else -> null
             }
             CalendarShowInfo(nextEntry, status, upcoming.mapNotNull { e -> whenOf(e)?.let { (e.season to e.number) to it } }.toMap())
@@ -1686,10 +1686,11 @@ class CalendarRepository @Inject constructor(
         val entries = _state.value.entries.filter { it.kind == CalendarKind.EPISODE && it.contentId.startsWith("tt") }
         fun whenOf(e: CalendarEntry) = e.airMs ?: e.day.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val released = if (!s.calendarNewEpisodeCards) emptyList() else entries
-            .filter { it.followed && !it.watched && whenOf(it) <= now && !it.day.isBefore(today.minusDays(7)) }
+            .filter { it.followed && !it.watched && whenOf(it) <= now && !it.day.isBefore(today.minusDays(7)) && !ronOnAirFromGuide(it, now) }
             .groupBy { it.contentId }.map { (_, l) -> l.maxBy { whenOf(it) } }
         val upcoming = if (!s.calendarUpcomingRow) emptyList() else entries
-            .filter { whenOf(it) > now && !it.day.isAfter(today.plusDays(7)) }
+            // ron1n-tv: anche la puntata dalla guida in onda adesso, finché non finisce.
+            .filter { (whenOf(it) > now || ronOnAirFromGuide(it, now)) && !it.day.isAfter(today.plusDays(7)) }
             .groupBy { it.contentId }.map { (_, l) -> l.minBy { whenOf(it) } }
         // Movies whose bell is rung, out to watch at home in the last two weeks (and not watched).
         val movies = if (!s.calendarNewEpisodeCards) emptyList() else _state.value.entries
@@ -1824,4 +1825,11 @@ private fun ronEpisodeOf(raw: String?): Pair<Int, Int>? {
         return (m.groupValues[1].toInt() + 1) to (m.groupValues[2].toInt() + 1)
     }
     return null
+}
+
+/** ron1n-tv: una puntata presa dalla guida che è in onda adesso. */
+private fun ronOnAirFromGuide(e: CalendarEntry, now: Long): Boolean {
+    if (!e.key.startsWith("guide|")) return false
+    val start = e.airMs ?: return false
+    return now in start until start + (e.runtimeMin ?: 60) * 60_000L
 }

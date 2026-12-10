@@ -141,7 +141,7 @@ object CalendarHomeFeed {
         return when {
             now in g.startMs until g.stopMs -> "Su ${g.channelName} ora"
             aired -> null
-            g.startMs > now -> "On ${g.channelName} " +
+            g.startMs > now -> "Su ${g.channelName} alle " +
                 DateTimeFormatter.ofPattern("HH:mm").format(Instant.ofEpochMilli(g.startMs).atZone(ZoneId.systemDefault()))
             else -> null
         }
