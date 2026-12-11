@@ -106,7 +106,7 @@ class RonItalianCatalogs @Inject constructor(
     private companion object {
         const val DONE_KEY = "italian_catalogs_v1"
         const val TRAILER_KEY = "trailer_hero_v1"
-        const val PLAYBACK_KEY = "series_playback_v1"
+        const val PLAYBACK_KEY = "series_playback_v2"
         const val UPCOMING_KEY = "upcoming_row_v1"
         const val FAV_CHANNELS_KEY = "fav_channels_row_v1"
         const val MY_GAMES_KEY = "my_games_row_v1"

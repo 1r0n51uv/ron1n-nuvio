@@ -736,14 +736,20 @@ internal fun PlayerRuntimeController.fetchSkipIntervals(id: String?, season: Int
         return
     }
 
-    val imdbId = effectiveId.split(":").firstOrNull()?.takeIf { it.startsWith("tt") } ?: return
+    // ron1n-tv: i titoli dei cataloghi TMDB hanno id "tmdb:…": IntroDB vuole l'id IMDb, che si
+    // prende dalla scheda o da TMDB (prima saltava tutto e niente salta intro/riepilogo/finale).
+    val directImdb = effectiveId.split(":").firstOrNull()?.takeIf { it.startsWith("tt") } ?: metaImdbId
+    val tmdbId = if (directImdb == null && effectiveId.startsWith("tmdb:")) effectiveId.removePrefix("tmdb:").substringBefore(':').toIntOrNull() else null
+    if (directImdb == null && tmdbId == null) return
     if (season == null || episode == null) return
 
-    val key = "$imdbId:$season:$episode"
+    val key = "${directImdb ?: "tmdb:$tmdbId"}:$season:$episode"
     if (skipIntroFetchedKey == key) return
     skipIntroFetchedKey = key
 
     scope.launch {
+        val imdbId = directImdb ?: runCatching { tmdbService.tmdbToImdb(tmdbId!!, "series") }.getOrNull()
+            ?: return@launch
         val api = withTimeoutOrNull(15_000L) {
             skipIntroRepository.getSkipIntervals(imdbId, season, episode)
         } ?: emptyList()
